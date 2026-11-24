@@ -211,9 +211,8 @@ export default function ProjectsSection() {
     <section
       ref={sectionRef}
       id="projects"
-      className={`relative text-white overflow-visible ${
-        viewMode === 'wheel' ? 'p-0 min-h-screen' : 'min-h-screen pt-16 sm:pt-28 pb-16'
-      }`}
+      className={`relative text-white overflow-visible ${viewMode === 'wheel' ? 'p-0 min-h-0 lg:min-h-screen' : 'min-h-screen pt-16 sm:pt-28 pb-16'
+        }`}
     >
       {/* ================= EDITORIAL HEADER & FILTER (GRID VIEW ONLY) ================= */}
       {viewMode === 'grid' && (
@@ -226,7 +225,7 @@ export default function ProjectsSection() {
               <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/40 bg-amber-950/30 px-3.5 py-1 sm:px-4 sm:py-1.5 backdrop-blur-md shadow-[0_0_15px_rgba(245,158,11,0.2)] mb-4 sm:mb-5">
                 <Diamond className="h-3.5 w-3.5 text-amber-400" />
                 <span className="font-mono text-[10px] sm:text-[11px] font-bold tracking-widest text-amber-300 uppercase">
-                  PORTFOLIO • 3D SHAPE 04: DIAMOND STAR SHOWCASE
+                  PORTFOLIO • 3D SHAPE 04: EXPANSIVE CELESTIAL GALAXY
                 </span>
               </div>
 
@@ -249,11 +248,10 @@ export default function ProjectsSection() {
                 <button
                   type="button"
                   onClick={() => setViewMode('wheel')}
-                  className={`flex items-center gap-2 rounded-lg px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer ${
-                    viewMode === 'wheel'
+                  className={`flex items-center gap-2 rounded-lg px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer ${viewMode === 'wheel'
                       ? 'border border-[#fce89f]/60 bg-gradient-to-r from-[#b8860b] via-[#e2b755] to-[#996515] text-[#140e04] font-black shadow-[0_0_15px_rgba(212,175,55,0.4)]'
                       : 'text-slate-400 hover:text-amber-300'
-                  }`}
+                    }`}
                 >
                   <Orbit className="h-3.5 w-3.5" />
                   <span>3D Ferris Wheel (ராட்டினம்)</span>
@@ -262,11 +260,10 @@ export default function ProjectsSection() {
                 <button
                   type="button"
                   onClick={() => setViewMode('grid')}
-                  className={`flex items-center gap-2 rounded-lg px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer ${
-                    viewMode === 'grid'
+                  className={`flex items-center gap-2 rounded-lg px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer ${viewMode === 'grid'
                       ? 'border border-[#fce89f]/60 bg-gradient-to-r from-[#b8860b] via-[#e2b755] to-[#996515] text-[#140e04] font-black shadow-[0_0_15px_rgba(212,175,55,0.4)]'
                       : 'text-slate-400 hover:text-amber-300'
-                  }`}
+                    }`}
                 >
                   <LayoutGrid className="h-3.5 w-3.5" />
                   <span>2x2 Grid View</span>
@@ -282,11 +279,10 @@ export default function ProjectsSection() {
                       key={cat}
                       type="button"
                       onClick={() => setActiveCategory(cat)}
-                      className={`rounded-xl px-4 py-1.5 font-mono text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer ${
-                        isActive
+                      className={`rounded-xl px-4 py-1.5 font-mono text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer ${isActive
                           ? 'border border-[#fce89f]/60 bg-gradient-to-r from-[#b8860b] via-[#e2b755] to-[#996515] text-[#140e04] font-black shadow-[0_0_20px_rgba(212,175,55,0.4)]'
                           : 'border border-slate-800 bg-[#0a0c10]/80 text-slate-400 hover:text-white hover:border-amber-500/40'
-                      }`}
+                        }`}
                     >
                       {cat}
                     </button>

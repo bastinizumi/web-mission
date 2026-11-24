@@ -6,6 +6,8 @@ import {
   Sparkles,
   ChevronUp,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   Play,
   Pause,
   Compass,
@@ -63,19 +65,55 @@ export default function FerrisWheel3D({
   // Mouse hover tilt on active card
   const [mouseTilt, setMouseTilt] = useState({ x: 0, y: 0, glareX: 50, glareY: 50 });
 
+  // Mobile horizontal swipe track state
+  const mobileScrollRef = useRef(null);
+  const [mobileActiveIndex, setMobileActiveIndex] = useState(0);
+
+  const handleMobileScroll = () => {
+    if (!mobileScrollRef.current) return;
+    const { scrollLeft, clientWidth } = mobileScrollRef.current;
+    const cardStep = clientWidth * 0.86;
+    if (cardStep > 0) {
+      const index = Math.round(scrollLeft / cardStep);
+      setMobileActiveIndex(Math.max(0, Math.min(total - 1, index)));
+    }
+  };
+
+  const scrollToIndex = (index) => {
+    const targetIndex = Math.max(0, Math.min(total - 1, index));
+    if (mobileScrollRef.current) {
+      const cardStep = mobileScrollRef.current.clientWidth * 0.86;
+      mobileScrollRef.current.scrollTo({
+        left: targetIndex * cardStep,
+        behavior: 'smooth',
+      });
+      setMobileActiveIndex(targetIndex);
+    }
+  };
+
   // Calculate active front card index
   const normalizedIndex = Math.round(-currentAngle / angleStep) % total;
   const activeIndex = (normalizedIndex + total) % total;
 
-  // ================= 1. GSAP SCROLLTRIGGER PINNING ENGINE =================
+  // ================= 1. GSAP SCROLLTRIGGER PINNING ENGINE (DESKTOP ONLY) =================
   useEffect(() => {
     if (!pinRef.current) return;
 
-    // Create GSAP Pin: locks screen completely while user scrolls through all 5 cards
+    // Mobile check: On mobile and tablet (<1024px), DO NOT pin the screen!
+    // Gives mobile users a 100% natural, frictionless vertical scroll with silky horizontal touch-swipe!
+    if (window.innerWidth < 1024) {
+      if (triggerRef.current) {
+        triggerRef.current.kill();
+        triggerRef.current = null;
+      }
+      return;
+    }
+
+    // Create GSAP Pin: locks screen on desktop while user scrolls with mouse wheel
     const trigger = ScrollTrigger.create({
       trigger: pinRef.current,
       start: 'top top',
-      end: '+=3800', // 3800px scroll track provides generous dwell and smooth transitions for all 5 cards
+      end: '+=3800',
       pin: true,
       pinSpacing: true,
       scrub: 0.5,
@@ -84,23 +122,21 @@ export default function FerrisWheel3D({
       onUpdate: (self) => {
         const progress = Math.max(0, Math.min(1, self.progress));
 
-        // Map 0.0 -> 1.0 across total segments so every card, including the 5th card, has a dedicated center dwell duration
+        // Map 0.0 -> 1.0 across total segments so every card has a dedicated center dwell duration
         const segments = total;
         const t = progress * segments;
         const currentSegment = Math.floor(t);
 
         let continuousCardIndex = 0;
         if (currentSegment >= total - 1) {
-          // Final card (05) stays 100% locked in the center during the final scroll segment
           continuousCardIndex = total - 1;
         } else {
           const frac = t - currentSegment;
-          const holdRatio = 0.55; // 55% of each segment is hold/dwell in center
+          const holdRatio = 0.55;
 
           let easedFrac = 0;
           if (frac > holdRatio) {
             const normFrac = (frac - holdRatio) / (1 - holdRatio);
-            // Smooth Hermite cubic ease: 3x^2 - 2x^3 (smoothstep)
             easedFrac = normFrac * normFrac * (3 - 2 * normFrac);
           }
           continuousCardIndex = currentSegment + easedFrac;
@@ -113,16 +149,34 @@ export default function FerrisWheel3D({
 
     triggerRef.current = trigger;
 
+    const handleResize = () => {
+      if (window.innerWidth < 1024) {
+        if (triggerRef.current) {
+          triggerRef.current.kill();
+          triggerRef.current = null;
+        }
+      } else if (!triggerRef.current) {
+        ScrollTrigger.refresh();
+      }
+    };
+    window.addEventListener('resize', handleResize);
+
     return () => {
-      trigger.kill();
+      window.removeEventListener('resize', handleResize);
+      if (triggerRef.current) {
+        triggerRef.current.kill();
+        triggerRef.current = null;
+      }
     };
   }, [total, angleStep]);
 
   // Jump to specific card by syncing window scroll with ScrollTrigger
   const jumpToCard = useCallback(
     (index) => {
-      if (!triggerRef.current) {
+      if (!triggerRef.current || window.innerWidth < 1024) {
         targetAngleRef.current = -index * angleStep;
+        setCurrentAngle(-index * angleStep);
+        scrollToIndex(index);
         return;
       }
       const trigger = triggerRef.current;
@@ -220,7 +274,7 @@ export default function FerrisWheel3D({
   return (
     <div
       ref={pinRef}
-      className="relative w-full h-screen overflow-hidden bg-transparent select-none"
+      className="relative w-full min-h-0 lg:h-screen overflow-hidden bg-transparent select-none"
     >
       {/* ================= AMBIENT 24K GOLD SPARKLES & CELESTIAL STARDUST ================= */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
@@ -255,17 +309,172 @@ export default function FerrisWheel3D({
         </div>
       </div>
 
-      {/* ================= PINNED STAGE VIEWPORT (FROZEN IN PLACE) ================= */}
+      {/* ================= 1. MOBILE TOUCH-SWIPEABLE SHOWCASE (<1024px) ================= */}
+      {/* 100% Natural, frictionless page scroll with horizontal side-swipe card carousel */}
+      <div className="block lg:hidden w-full relative z-20 py-8 px-3 sm:px-6">
+        {/* Mobile Header Bar */}
+        <div className="flex items-center justify-between border-b border-amber-500/20 pb-3 mb-4">
+          <div className="flex items-center gap-2">
+            <span className="font-serif text-lg font-black text-white">
+              Selected <span className="bg-gradient-to-r from-[#fce89f] via-[#d4af37] to-[#aa771c] bg-clip-text text-transparent">Projects.</span>
+            </span>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <span className="font-mono text-xs font-bold text-amber-300">
+              0{mobileActiveIndex + 1} / 0{total}
+            </span>
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={() => scrollToIndex(mobileActiveIndex - 1)}
+                aria-label="Previous project"
+                className="flex h-7 w-7 items-center justify-center rounded-lg border border-amber-500/30 bg-[#0c0e14] text-amber-300 active:scale-95 transition-all shadow-[0_0_10px_rgba(245,158,11,0.2)] cursor-pointer"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollToIndex(mobileActiveIndex + 1)}
+                aria-label="Next project"
+                className="flex h-7 w-7 items-center justify-center rounded-lg border border-amber-500/30 bg-[#0c0e14] text-amber-300 active:scale-95 transition-all shadow-[0_0_10px_rgba(245,158,11,0.2)] cursor-pointer"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Mobile Horizontal Touch-Swipe Track */}
+        <div
+          ref={mobileScrollRef}
+          onScroll={handleMobileScroll}
+          className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-4 px-1 py-2 scroll-smooth select-none"
+          style={{ WebkitOverflowScrolling: 'touch' }}
+        >
+          {projects.map((project, index) => {
+            const isCurrent = mobileActiveIndex === index;
+            return (
+              <div
+                key={`mobile-proj-${project.id}`}
+                className={`snap-center shrink-0 w-[86vw] sm:w-[500px] rounded-3xl border transition-all duration-300 overflow-hidden backdrop-blur-2xl flex flex-col justify-between ${
+                  isCurrent
+                    ? 'border-amber-400/80 bg-[#080b14]/95 shadow-[0_10px_35px_rgba(212,175,55,0.25)] scale-[1.01]'
+                    : 'border-amber-500/20 bg-[#06080e]/90 opacity-80'
+                }`}
+              >
+                {/* Top Image Viewport */}
+                <div className="relative h-44 sm:h-52 w-full overflow-hidden bg-slate-950 shrink-0">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="h-full w-full object-cover transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#080b14] via-transparent to-black/30" />
+
+                  {/* Client Badge */}
+                  <div className="absolute top-3 left-3 z-10">
+                    <span className="rounded-lg border border-amber-500/40 bg-black/90 px-2.5 py-1 font-mono text-[10px] font-bold text-amber-300 backdrop-blur-md">
+                      {project.client}
+                    </span>
+                  </div>
+
+                  {/* Number Badge */}
+                  <div className="absolute bottom-3 left-3 z-10">
+                    <span className="rounded-lg border border-amber-400/50 bg-black/90 px-2.5 py-1 font-mono text-xs font-black text-white">
+                      0{project.number}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Card Narrative */}
+                <div className="p-4 sm:p-5 flex flex-col justify-between flex-1">
+                  <div>
+                    {/* Impact Pill */}
+                    <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/50 bg-amber-500/10 px-3 py-1 font-mono text-[10px] font-black text-amber-300 shadow-[0_0_12px_rgba(245,158,11,0.25)] mb-2.5">
+                      <Sparkles className="h-3 w-3 text-amber-400" />
+                      <span>{project.impactMetric}</span>
+                    </div>
+
+                    {/* Title */}
+                    <h3 className="font-serif text-lg sm:text-xl font-black text-white leading-tight">
+                      {project.title}
+                    </h3>
+
+                    {/* Description */}
+                    <p className="mt-2 font-sans text-xs text-slate-300 leading-relaxed font-medium line-clamp-2">
+                      {project.description}
+                    </p>
+
+                    {/* Tech Stack */}
+                    <div className="mt-3 flex flex-wrap gap-1.5">
+                      {project.stack?.slice(0, 3).map((st) => (
+                        <span
+                          key={st}
+                          className="rounded-md border border-slate-800 bg-[#121520] px-2 py-0.5 font-mono text-[10px] text-slate-300"
+                        >
+                          {st}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* CTA Button */}
+                  <div className="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between">
+                    <button
+                      type="button"
+                      onClick={() => onSelectProject(project)}
+                      className="inline-flex items-center gap-2 rounded-xl border border-[#fce89f]/60 bg-gradient-to-r from-[#b8860b] via-[#e2b755] to-[#996515] px-4 py-2 font-mono text-xs font-black uppercase tracking-wider text-[#140e04] shadow-[0_0_15px_rgba(212,175,55,0.4)] transition-all active:scale-95 cursor-pointer"
+                    >
+                      <span>Explore Case Study</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </button>
+
+                    <span className="font-mono text-[10px] text-amber-400/90 uppercase tracking-widest font-bold">
+                      SWIPE ⇆
+                    </span>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Mobile Pagination Dots */}
+        <div className="mt-3 flex items-center justify-between px-2 text-xs font-mono">
+          <div className="flex items-center gap-1.5">
+            {projects.map((_, i) => (
+              <button
+                key={`mobile-dot-${i}`}
+                type="button"
+                onClick={() => scrollToIndex(i)}
+                className={`h-2 rounded-full transition-all cursor-pointer ${
+                  i === mobileActiveIndex
+                    ? 'w-6 bg-gradient-to-r from-[#d4af37] via-[#fce89f] to-[#aa771c] shadow-[0_0_8px_rgba(212,175,55,0.7)]'
+                    : 'w-2 bg-slate-700 hover:bg-[#d4af37]/60'
+                }`}
+              />
+            ))}
+          </div>
+
+          <span className="text-[10px] text-slate-400 flex items-center gap-1.5 font-mono">
+            <span className="h-1.5 w-1.5 rounded-full bg-amber-400 animate-pulse" />
+            Side-Swipe to explore (0{mobileActiveIndex + 1} / 0{total})
+          </span>
+        </div>
+      </div>
+
+      {/* ================= 2. PINNED DESKTOP 3D FERRIS WHEEL (>=1024px) ================= */}
       <div
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerLeave={handlePointerUp}
-        className="h-full w-full flex flex-col justify-between pt-16 sm:pt-20 pb-4 px-3 sm:px-8 lg:px-12 relative z-20 cursor-grab active:cursor-grabbing"
+        className="hidden lg:flex h-full w-full flex-col justify-between pt-16 sm:pt-20 pb-4 px-3 sm:px-8 lg:px-12 relative z-20 cursor-grab active:cursor-grabbing"
       >
         {/* ================= TOP COMPACT HEADER & CONTROL STRIP ================= */}
         <div className="relative z-30 mx-auto w-full max-w-7xl flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-amber-500/20 pb-3">
-          
+
           {/* Left: Title & Shape Badge */}
           <div className="flex items-center gap-3">
             <div className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-amber-500/40 bg-amber-950/40 px-3 py-1 backdrop-blur-md">
@@ -285,18 +494,17 @@ export default function FerrisWheel3D({
 
           {/* Right: View Mode Toggle & Category Filters & Card Pills */}
           <div className="flex flex-wrap items-center gap-2">
-            
+
             {/* View Mode Switcher */}
             {setViewMode && (
               <div className="flex items-center gap-1 rounded-lg border border-amber-500/30 bg-[#090b10]/90 p-1">
                 <button
                   type="button"
                   onClick={() => setViewMode('wheel')}
-                  className={`flex items-center gap-1.5 rounded-md px-2.5 py-1 font-mono text-[10px] font-bold uppercase transition-all cursor-pointer ${
-                    viewMode === 'wheel'
+                  className={`flex items-center gap-1.5 rounded-md px-2.5 py-1 font-mono text-[10px] font-bold uppercase transition-all cursor-pointer ${viewMode === 'wheel'
                       ? 'border border-amber-300 bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 font-black shadow-[0_0_10px_rgba(245,158,11,0.4)]'
                       : 'text-slate-400 hover:text-white'
-                  }`}
+                    }`}
                 >
                   <Orbit className="h-3 w-3" />
                   <span>Ferris Wheel</span>
@@ -305,11 +513,10 @@ export default function FerrisWheel3D({
                 <button
                   type="button"
                   onClick={() => setViewMode('grid')}
-                  className={`flex items-center gap-1.5 rounded-md px-2.5 py-1 font-mono text-[10px] font-bold uppercase transition-all cursor-pointer ${
-                    viewMode === 'grid'
+                  className={`flex items-center gap-1.5 rounded-md px-2.5 py-1 font-mono text-[10px] font-bold uppercase transition-all cursor-pointer ${viewMode === 'grid'
                       ? 'border border-amber-300 bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 font-black shadow-[0_0_10px_rgba(245,158,11,0.4)]'
                       : 'text-slate-400 hover:text-white'
-                  }`}
+                    }`}
                 >
                   <LayoutGrid className="h-3 w-3" />
                   <span>2x2 Grid</span>
@@ -324,11 +531,10 @@ export default function FerrisWheel3D({
                   key={proj.id}
                   type="button"
                   onClick={() => jumpToCard(i)}
-                  className={`h-7 px-2.5 rounded-lg font-mono text-[10px] font-bold uppercase transition-all cursor-pointer ${
-                    i === activeIndex
+                  className={`h-7 px-2.5 rounded-lg font-mono text-[10px] font-bold uppercase transition-all cursor-pointer ${i === activeIndex
                       ? 'border border-[#fce89f]/60 bg-gradient-to-r from-[#b8860b] via-[#e2b755] to-[#996515] text-[#140e04] font-black shadow-[0_0_12px_rgba(212,175,55,0.5)] scale-105'
                       : 'border border-slate-800 bg-[#0c0e14] text-slate-400 hover:text-white hover:border-[#dfb76c]/40'
-                  }`}
+                    }`}
                 >
                   0{i + 1}
                 </button>
@@ -339,11 +545,10 @@ export default function FerrisWheel3D({
             <button
               type="button"
               onClick={() => setAutoRotate(!autoRotate)}
-              className={`flex items-center gap-1 rounded-lg border px-2 py-1 font-mono text-[10px] font-bold uppercase transition-all cursor-pointer ${
-                autoRotate
+              className={`flex items-center gap-1 rounded-lg border px-2 py-1 font-mono text-[10px] font-bold uppercase transition-all cursor-pointer ${autoRotate
                   ? 'border-emerald-400 bg-emerald-950/40 text-emerald-300 shadow-[0_0_10px_rgba(52,211,153,0.3)]'
                   : 'border-slate-800 bg-[#0c0e14] text-slate-400 hover:text-white'
-              }`}
+                }`}
             >
               {autoRotate ? (
                 <>
@@ -363,7 +568,7 @@ export default function FerrisWheel3D({
 
         {/* ================= 3D SPATIAL FERRIS WHEEL (EXACT DEAD CENTER) ================= */}
         <div className="relative z-20 flex-1 w-full max-w-6xl mx-auto flex items-center justify-center my-auto">
-          
+
           {/* 3D Perspective Stage */}
           <div
             style={{
@@ -429,11 +634,10 @@ export default function FerrisWheel3D({
                       ? 'none'
                       : 'box-shadow 0.35s ease, border-color 0.35s ease',
                   }}
-                  className={`w-[92vw] sm:w-[680px] lg:w-[750px] rounded-3xl border overflow-hidden backdrop-blur-2xl ${
-                    isFront
+                  className={`w-[92vw] sm:w-[680px] lg:w-[750px] rounded-3xl border overflow-hidden backdrop-blur-2xl ${isFront
                       ? 'border-amber-400 bg-[#070911]/80 shadow-[0_0_60px_rgba(245,158,11,0.35),0_25px_60px_rgba(0,0,0,0.95)]'
                       : 'border-amber-500/25 bg-[#06080d]/65 hover:border-amber-400/60 cursor-pointer'
-                  }`}
+                    }`}
                 >
                   {/* Dynamic 24K Gold Glare Overlay on Active Front Card */}
                   {isFront && (
@@ -447,24 +651,22 @@ export default function FerrisWheel3D({
 
                   {/* Top 24K Gold Highlight Sheen Line */}
                   <div
-                    className={`absolute top-0 left-0 right-0 h-[2px] transition-opacity duration-300 z-20 ${
-                      isFront
+                    className={`absolute top-0 left-0 right-0 h-[2px] transition-opacity duration-300 z-20 ${isFront
                         ? 'bg-gradient-to-r from-transparent via-amber-300 to-transparent opacity-100'
                         : 'opacity-0'
-                    }`}
+                      }`}
                   />
 
                   {/* Card Content Layout */}
                   <div className="flex flex-col md:flex-row items-stretch">
-                    
+
                     {/* Left: High-Impact Visual Showcase */}
                     <div className="relative h-40 sm:h-48 md:h-auto md:w-5/12 overflow-hidden bg-slate-950 shrink-0">
                       <img
                         src={project.image}
                         alt={project.title}
-                        className={`h-full w-full object-cover transition-transform duration-700 ${
-                          isFront ? 'scale-105' : 'scale-100 grayscale-[40%]'
-                        }`}
+                        className={`h-full w-full object-cover transition-transform duration-700 ${isFront ? 'scale-105' : 'scale-100 grayscale-[40%]'
+                          }`}
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#090b11] via-transparent to-transparent md:bg-gradient-to-r md:from-transparent md:to-[#090b11]" />
 

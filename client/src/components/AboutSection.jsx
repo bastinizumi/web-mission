@@ -145,7 +145,7 @@ export default function AboutSection() {
           <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/40 bg-amber-950/40 px-3.5 py-1 sm:px-4 sm:py-1.5 backdrop-blur-md shadow-[0_0_15px_rgba(245,158,11,0.2)] mb-4 sm:mb-5">
             <Network className="h-3.5 w-3.5 text-amber-400" />
             <span className="font-mono text-[10px] sm:text-[11px] font-bold tracking-widest text-amber-300 uppercase">
-              ABOUT WEB MISSION • 3D SHAPE 02: ARCHITECTURE LATTICE
+              ABOUT WEB MISSION • 3D SHAPE 02: SACRED INFINITY TORUS
             </span>
           </div>
 

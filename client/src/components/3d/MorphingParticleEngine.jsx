@@ -17,27 +17,27 @@ export const SHAPES_DATA = [
   },
   {
     id: 1,
-    name: 'Architecture Neural Lattice',
+    name: 'Sacred Infinity Torus',
     target: '#about',
     section: 'ABOUT',
     icon: Activity,
-    desc: 'Interconnected 3D grid symbolizing engineering foundation',
+    desc: 'Continuous 3D golden infinity knot of architectural precision',
   },
   {
     id: 2,
-    name: 'Layered App Viewports',
+    name: 'Faceted Diamond Prism',
     target: '#services',
     section: 'SERVICES',
     icon: Layers,
-    desc: 'Stacked digital product windows and interface planes',
+    desc: 'Crisp 3D faceted cut diamond gem echoing the Web Mission emblem',
   },
   {
     id: 3,
-    name: 'Diamond Showcase Star',
+    name: 'Expansive Celestial Galaxy',
     target: '#projects',
     section: 'PROJECTS',
     icon: Sparkles,
-    desc: 'Faceted octahedron gem with floating orbital showcase ring',
+    desc: 'Sweeping dual-arm golden spiral nebula and ambient starfield',
   },
   {
     id: 4,
@@ -126,71 +126,105 @@ function generateShapes() {
       shape0[i3 + 2] = y * Math.sin(tilt);
     }
 
-    // ================= SHAPE 1: ARCHITECTURE NEURAL LATTICE (ABOUT) =================
-    const gridX = ((i % 16) - 7.5) * 0.32 + (Math.random() - 0.5) * 0.1;
-    const gridY = (((Math.floor(i / 16)) % 16) - 7.5) * 0.32 + (Math.random() - 0.5) * 0.1;
-    const gridZ = (Math.floor(i / 256) - 9) * 0.24 + (Math.random() - 0.5) * 0.15;
-    shape1[i3] = gridX;
-    shape1[i3 + 1] = gridY;
-    shape1[i3 + 2] = gridZ;
-
-    // ================= SHAPE 2: LAYERED APP VIEWPORT FRAMES (SERVICES) =================
-    const frameIdx = i % 3;
-    const zOffset = (frameIdx - 1) * 0.85;
-    const width = 3.2;
-    const height = 2.1;
-    const perimeter = (width + height) * 2;
-    const t = Math.random() * perimeter;
-
-    let fx = 0;
-    let fy = 0;
-    if (t < width) {
-      fx = t - width / 2;
-      fy = height / 2;
-    } else if (t < width + height) {
-      fx = width / 2;
-      fy = height / 2 - (t - width);
-    } else if (t < width * 2 + height) {
-      fx = width / 2 - (t - width - height);
-      fy = -height / 2;
+    // ================= SHAPE 1: SACRED 3D INFINITY TORUS KNOT (ABOUT) =================
+    // Continuous 3D Trefoil Knot (p=2, q=3) with physical tubular volume - Zero random noise!
+    if (i < NUM_PARTICLES * 0.15) {
+      // Concentric central inner stabilizing core ring
+      const coreAngle = (i / (NUM_PARTICLES * 0.15)) * Math.PI * 2;
+      const coreR = 0.75 + (i % 3) * 0.12;
+      shape1[i3] = coreR * Math.cos(coreAngle);
+      shape1[i3 + 1] = coreR * Math.sin(coreAngle);
+      shape1[i3 + 2] = (i % 2 === 0 ? 0.12 : -0.12);
     } else {
-      fx = -width / 2;
-      fy = -height / 2 + (t - width * 2 - height);
+      // Main 3D Trefoil Knot tubular ribbon
+      const t = ((i - NUM_PARTICLES * 0.15) / (NUM_PARTICLES * 0.85)) * Math.PI * 4;
+      const p = 2;
+      const q = 3;
+      const rCurve = 1.45 + 0.55 * Math.cos(q * t);
+      const cx = rCurve * Math.cos(p * t);
+      const cy = rCurve * Math.sin(p * t);
+      const cz = -0.75 * Math.sin(q * t);
+
+      // Tube cross section
+      const tubeAngle = (i * 19.3) % (Math.PI * 2);
+      const tubeR = 0.16 + 0.06 * Math.sin(i * 0.08);
+      shape1[i3] = cx + tubeR * Math.cos(tubeAngle) * Math.cos(p * t);
+      shape1[i3 + 1] = cy + tubeR * Math.cos(tubeAngle) * Math.sin(p * t);
+      shape1[i3 + 2] = cz + tubeR * Math.sin(tubeAngle);
     }
 
-    if (Math.random() > 0.75) {
-      fx = (Math.random() - 0.5) * (width * 0.85);
-      fy = (Math.random() - 0.5) * (height * 0.85);
-    }
+    // ================= SHAPE 2: FACETED ROYAL DIAMOND PRISM (SERVICES) =================
+    // Crisp 3D Cut Octahedral Diamond Gem matching Web Mission's Crest - Razor-sharp geometric edges!
+    if (i < NUM_PARTICLES * 0.10) {
+      // 1. Concentrated luminous core brilliance at center
+      const coreAngle = Math.random() * Math.PI * 2;
+      const coreR = Math.random() * 0.45;
+      shape2[i3] = coreR * Math.cos(coreAngle);
+      shape2[i3 + 1] = (Math.random() - 0.5) * 0.6;
+      shape2[i3 + 2] = coreR * Math.sin(coreAngle);
+    } else if (i < NUM_PARTICLES * 0.35) {
+      // 2. Wide equatorial kinetic orbit halo ring
+      const haloAngle = ((i - NUM_PARTICLES * 0.10) / (NUM_PARTICLES * 0.25)) * Math.PI * 2;
+      const haloR = 2.25 + (i % 2) * 0.08;
+      const tilt = 0.32;
+      shape2[i3] = haloR * Math.cos(haloAngle);
+      shape2[i3 + 1] = haloR * Math.sin(haloAngle) * Math.cos(tilt);
+      shape2[i3 + 2] = haloR * Math.sin(haloAngle) * Math.sin(tilt);
+    } else {
+      // 3. Faceted Diamond Crown & Pavilion (8-sided bipyramid)
+      const numFacets = 8;
+      const facetIdx = i % numFacets;
+      const angle1 = (facetIdx / numFacets) * Math.PI * 2;
+      const angle2 = ((facetIdx + 1) / numFacets) * Math.PI * 2;
+      const isUpper = (i % 2 === 0);
 
-    shape2[i3] = fx + (frameIdx - 1) * 0.3;
-    shape2[i3 + 1] = fy - (frameIdx - 1) * 0.2;
-    shape2[i3 + 2] = zOffset;
-
-    // ================= SHAPE 3: DIAMOND SHOWCASE STAR & EXPANSIVE CELESTIAL STARFIELD (PROJECTS) =================
-    if (i < NUM_PARTICLES * 0.30) {
-      // 1. Faceted Diamond Star Core
       const u = Math.random();
       const v = Math.random();
-      const theta = u * 2 * Math.PI;
-      const r = Math.pow(v, 0.5) * 1.85;
-      const h = (1 - r / 1.85) * (Math.random() > 0.5 ? 2.2 : -2.2);
-      shape3[i3] = r * Math.cos(theta);
-      shape3[i3 + 1] = h;
-      shape3[i3 + 2] = r * Math.sin(theta);
-    } else if (i < NUM_PARTICLES * 0.65) {
-      // 2. Wide Orbiting Celestial Halo & Showcase Ring (Frames the screen around the cards)
-      const angle = Math.random() * Math.PI * 2;
-      const rOuter = 3.2 + Math.random() * 2.2; // Expands from 3.2 to 5.4!
-      const tilt = 0.42;
-      shape3[i3] = rOuter * Math.cos(angle);
-      shape3[i3 + 1] = rOuter * Math.sin(angle) * Math.cos(tilt);
-      shape3[i3 + 2] = rOuter * Math.sin(angle) * Math.sin(tilt);
+
+      const apexY = isUpper ? 1.85 : -1.85;
+      const girdleR = 1.65;
+      const girdleY = 0;
+
+      // Vertices of this facet
+      const p1x = girdleR * Math.cos(angle1);
+      const p1y = girdleY;
+      const p1z = girdleR * Math.sin(angle1);
+
+      const p2x = girdleR * Math.cos(angle2);
+      const p2y = girdleY;
+      const p2z = girdleR * Math.sin(angle2);
+
+      // Interpolate on triangular facet (Apex -> P1 -> P2)
+      const sqrtU = Math.sqrt(u);
+      const w0 = 1 - sqrtU;
+      const w1 = sqrtU * (1 - v);
+      const w2 = sqrtU * v;
+
+      shape2[i3] = w0 * 0 + w1 * p1x + w2 * p2x;
+      shape2[i3 + 1] = w0 * apexY + w1 * p1y + w2 * p2y;
+      shape2[i3 + 2] = w0 * 0 + w1 * p1z + w2 * p2z;
+    }
+
+    // ================= SHAPE 3: EXPANSIVE CELESTIAL GALAXY & STARFIELD (PROJECTS) =================
+    // Golden logarithmic galactic spiral arms spreading across the screen (as specifically requested)
+    if (i < NUM_PARTICLES * 0.50) {
+      // Dual-arm logarithmic galaxy spiral
+      const arm = i % 2;
+      const t = (i / (NUM_PARTICLES * 0.50)) * Math.PI * 3.2;
+      const r = 0.35 + 1.25 * Math.pow(t, 0.75); // Expands from 0.35 to ~3.8
+      const armOffset = arm * Math.PI;
+      const angle = t + armOffset;
+      const tilt = 0.45;
+
+      const scatter = (Math.random() - 0.5) * 0.28;
+      shape3[i3] = (r + scatter) * Math.cos(angle);
+      shape3[i3 + 1] = (r + scatter) * Math.sin(angle) * Math.cos(tilt);
+      shape3[i3 + 2] = (r + scatter) * Math.sin(angle) * Math.sin(tilt) + (Math.random() - 0.5) * 0.35;
     } else {
-      // 3. Ambient Starfield & Floating Golden Sparks (Spans the entire screen background)
-      const spreadX = (Math.random() - 0.5) * 11.5; // -5.75 to +5.75
-      const spreadY = (Math.random() - 0.5) * 7.8;  // -3.9 to +3.9
-      const spreadZ = (Math.random() - 0.5) * 4.0 - 0.5; // full 3D depth layer
+      // Expansive ambient cosmic starfield (spreads across the whole screen)
+      const spreadX = (Math.random() - 0.5) * 11.0;
+      const spreadY = (Math.random() - 0.5) * 7.5;
+      const spreadZ = (Math.random() - 0.5) * 4.0 - 0.6;
       shape3[i3] = spreadX;
       shape3[i3 + 1] = spreadY;
       shape3[i3 + 2] = spreadZ;
@@ -254,15 +288,21 @@ function ParticlesMesh({ scrollProgress, mousePosRef }) {
 
     // Mobile-optimized particle size: delicate stardust on mobile so typography remains 100% crisp & readable
     const targetParticleSize = isSmallMobile
-      ? 0.036
+      ? 0.030
       : isMobile
-        ? 0.044
+        ? 0.038
         : isTablet
           ? 0.068
           : 0.086;
 
-    if (pointsRef.current.material && pointsRef.current.material.size !== targetParticleSize) {
-      pointsRef.current.material.size = targetParticleSize;
+    if (pointsRef.current.material) {
+      if (pointsRef.current.material.size !== targetParticleSize) {
+        pointsRef.current.material.size = targetParticleSize;
+      }
+      const targetOpacity = (isMobile || isSmallMobile) ? 0.75 : 0.95;
+      if (pointsRef.current.material.opacity !== targetOpacity) {
+        pointsRef.current.material.opacity = targetOpacity;
+      }
     }
 
     let fromShape = shape0;
@@ -350,8 +390,8 @@ function ParticlesMesh({ scrollProgress, mousePosRef }) {
 
     groupRef.current.position.x += (targetX - groupRef.current.position.x) * 0.07;
     groupRef.current.position.y += (targetY - groupRef.current.position.y) * 0.07;
-    // On mobile, push the 3D particles slightly deeper into the background z-plane
-    const targetZ = (isMobile || isSmallMobile) ? -0.5 : 0;
+    // On mobile, push the 3D particles deeper into the background z-plane so text remains completely clear
+    const targetZ = (isMobile || isSmallMobile) ? -1.4 : 0;
     groupRef.current.position.z += (targetZ - groupRef.current.position.z) * 0.07;
 
     pointsRef.current.rotation.y = time * 0.15 + mx * 0.22;

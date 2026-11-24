@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ArrowUpRight, Sparkles } from 'lucide-react';
 import GoldIconPod from '../common/GoldIconPod';
@@ -13,9 +13,79 @@ const NAV_ITEMS = [
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
+  const isVisibleRef = useRef(true);
+  const mobileOpenRef = useRef(mobileOpen);
+
+  useEffect(() => {
+    mobileOpenRef.current = mobileOpen;
+  }, [mobileOpen]);
+
+  useEffect(() => {
+    let scrollTimeout = null;
+
+    const handleScroll = () => {
+      // Close mobile drawer if user starts scrolling
+      if (mobileOpenRef.current) {
+        setMobileOpen(false);
+      }
+
+      // If at the very top of the page, keep navbar visible immediately
+      if (window.scrollY <= 15) {
+        if (!isVisibleRef.current) {
+          isVisibleRef.current = true;
+          setIsVisible(true);
+        }
+        if (scrollTimeout) {
+          clearTimeout(scrollTimeout);
+          scrollTimeout = null;
+        }
+        return;
+      }
+
+      // Hide navbar immediately while active scrolling is happening
+      if (isVisibleRef.current) {
+        isVisibleRef.current = false;
+        setIsVisible(false);
+      }
+
+      // Clear previous timeout on each scroll tick
+      if (scrollTimeout) {
+        clearTimeout(scrollTimeout);
+      }
+
+      // When scroll stops for 200ms, bring navbar back into view
+      scrollTimeout = setTimeout(() => {
+        isVisibleRef.current = true;
+        setIsVisible(true);
+      }, 200);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (scrollTimeout) {
+        clearTimeout(scrollTimeout);
+      }
+    };
+  }, []);
+
+  const isNavVisible = isVisible || mobileOpen;
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 px-3 sm:px-8 lg:px-16 pt-3 sm:pt-5 pointer-events-none">
+    <motion.header
+      initial={{ y: 0, opacity: 1 }}
+      animate={{
+        y: isNavVisible ? 0 : -110,
+        opacity: isNavVisible ? 1 : 0,
+      }}
+      transition={{
+        duration: 0.35,
+        ease: [0.16, 1, 0.3, 1],
+      }}
+      className="fixed top-0 left-0 right-0 z-50 px-3 sm:px-8 lg:px-16 pt-3 sm:pt-5 pointer-events-none"
+    >
       <nav className="pointer-events-auto mx-auto max-w-7xl flex items-center justify-between rounded-2xl border border-amber-500/25 bg-[#090b10]/85 px-4 sm:px-6 py-2.5 sm:py-3.5 backdrop-blur-2xl shadow-[0_10px_40px_rgba(0,0,0,0.8)]">
 
         {/* Brand Mark with User's Official 24K Gold Logo */}
@@ -142,6 +212,6 @@ export default function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </motion.header>
   );
 }

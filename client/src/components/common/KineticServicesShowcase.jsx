@@ -108,6 +108,7 @@ export const CAPABILITIES_SLIDES = [
 export default function KineticServicesShowcase() {
   const containerRef = useRef(null);
   const triggerRef = useRef(null);
+  const mobileTabsRef = useRef(null);
   const [activeSlide, setActiveSlide] = useState(0);
   const [slideProgress, setSlideProgress] = useState(0); // 0.0 to 1.0 within current slide
 
@@ -115,22 +116,39 @@ export default function KineticServicesShowcase() {
   const CurrentIcon = current.icon;
   const totalSlides = CAPABILITIES_SLIDES.length;
 
-  // ================= GSAP SCROLLTRIGGER PINNING & AUTO-SELECTION =================
+  // Auto-scroll mobile horizontal tabs into view when active slide changes
+  useEffect(() => {
+    if (mobileTabsRef.current) {
+      const activeTabEl = mobileTabsRef.current.children[activeSlide];
+      if (activeTabEl) {
+        activeTabEl.scrollIntoView({
+          behavior: 'smooth',
+          block: 'nearest',
+          inline: 'center',
+        });
+      }
+    }
+  }, [activeSlide]);
+
+  // ================= GSAP SCROLLTRIGGER PINNING (DESKTOP ONLY 1024px+) =================
+  // Mobile uses completely natural, frictionless scrolling with tap & arrow navigation
   useEffect(() => {
     if (!containerRef.current) return;
 
-    // Mobile check: On mobile & tablet screens (<1024px), DO NOT PIN or hijack the scroll!
-    // Allows completely natural, frictionless page scrolling on mobile devices while keeping tap switching instant.
+    // Mobile check: On mobile and tablet (<1024px), DO NOT hijack or pin the scroll!
     if (window.innerWidth < 1024) {
-      triggerRef.current = null;
+      if (triggerRef.current) {
+        triggerRef.current.kill();
+        triggerRef.current = null;
+      }
       return;
     }
 
     // On Desktop (1024px+): Pin the showcase and drive active slide by mouse scroll
     const trigger = ScrollTrigger.create({
       trigger: containerRef.current,
-      start: 'top 80px', // locks cleanly below the fixed top navbar
-      end: '+=2500', // 2500px scroll length (500px per slide)
+      start: 'top 80px',
+      end: '+=2500',
       pin: true,
       pinSpacing: true,
       scrub: 0.35,
@@ -150,9 +168,13 @@ export default function KineticServicesShowcase() {
     triggerRef.current = trigger;
 
     const handleResize = () => {
-      if (window.innerWidth < 1024 && triggerRef.current) {
-        triggerRef.current.kill();
-        triggerRef.current = null;
+      if (window.innerWidth < 1024) {
+        if (triggerRef.current) {
+          triggerRef.current.kill();
+          triggerRef.current = null;
+        }
+      } else if (!triggerRef.current) {
+        ScrollTrigger.refresh();
       }
     };
     window.addEventListener('resize', handleResize);
@@ -171,7 +193,7 @@ export default function KineticServicesShowcase() {
     setActiveSlide(index);
     setSlideProgress(1.0);
 
-    // On desktop where ScrollTrigger is pinned, sync page scroll position
+    // Only sync page scroll on desktop where ScrollTrigger is pinned
     if (triggerRef.current && window.innerWidth >= 1024) {
       const trigger = triggerRef.current;
       const fraction = (index + 0.2) / totalSlides;
@@ -183,6 +205,14 @@ export default function KineticServicesShowcase() {
         window.scrollTo({ top: targetScroll, behavior: 'smooth' });
       }
     }
+  };
+
+  const nextSlide = () => {
+    setActiveSlide((prev) => (prev + 1) % totalSlides);
+  };
+
+  const prevSlide = () => {
+    setActiveSlide((prev) => (prev - 1 + totalSlides) % totalSlides);
   };
 
   const scrollToContact = (serviceTitle) => {
@@ -239,11 +269,85 @@ export default function KineticServicesShowcase() {
           </div>
         </div>
 
+        {/* ================= MOBILE-RESPONSIVE HORIZONTAL TABS & THUMB CONTROLS (<1024px) ================= */}
+        <div className="flex lg:hidden flex-col gap-2.5 mb-4 select-none">
+          {/* Horizontal Tabs Bar */}
+          <div
+            ref={mobileTabsRef}
+            className="flex overflow-x-auto no-scrollbar gap-2 py-1 scroll-smooth"
+          >
+            {CAPABILITIES_SLIDES.map((slide, index) => {
+              const isActive = activeSlide === index;
+              const Icon = slide.icon;
+
+              return (
+                <button
+                  key={`mobile-tab-${slide.id}`}
+                  type="button"
+                  onClick={() => jumpToSlide(index)}
+                  className={`shrink-0 flex items-center gap-2 rounded-xl px-3.5 py-2 border transition-all duration-200 font-mono text-xs cursor-pointer ${
+                    isActive
+                      ? 'border-[#dfb76c] bg-gradient-to-r from-[#d4af37]/35 via-[#161a29] to-[#0a0c12] text-[#fce89f] shadow-[0_0_15px_rgba(212,175,55,0.4)] scale-[1.02]'
+                      : 'border-slate-800/80 bg-[#090b12]/95 text-slate-300 hover:border-[#dfb76c]/40'
+                  }`}
+                >
+                  <div
+                    className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border ${
+                      isActive
+                        ? 'border-[#dfb76c] bg-amber-500/20 text-[#fce89f]'
+                        : 'border-slate-700 bg-slate-800/80 text-slate-400'
+                    }`}
+                  >
+                    <Icon className="h-3 w-3" />
+                  </div>
+                  <span className={`font-mono text-[10px] font-black ${isActive ? 'text-[#e2b755]' : 'text-slate-400'}`}>
+                    {slide.number}
+                  </span>
+                  <span className="font-serif font-bold tracking-tight text-xs whitespace-nowrap">
+                    {slide.title}
+                  </span>
+                  {isActive && (
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#fce89f] shadow-[0_0_8px_#fce89f]" />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Quick Prev / Next Navigator for mobile thumbs */}
+          <div className="flex items-center justify-between px-1 text-xs font-mono">
+            <span className="text-slate-400 text-[10px]">
+              Tap service or use arrows to view:
+            </span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={prevSlide}
+                aria-label="Previous service"
+                className="flex h-7 w-7 items-center justify-center rounded-lg border border-amber-500/30 bg-[#0c0e14] text-amber-300 transition-all hover:bg-amber-500/20 active:scale-95 cursor-pointer"
+              >
+                &larr;
+              </button>
+              <span className="font-mono text-[11px] font-bold text-amber-300 px-1">
+                0{activeSlide + 1} / 05
+              </span>
+              <button
+                type="button"
+                onClick={nextSlide}
+                aria-label="Next service"
+                className="flex h-7 w-7 items-center justify-center rounded-lg border border-amber-500/30 bg-[#0c0e14] text-amber-300 transition-all hover:bg-amber-500/20 active:scale-95 cursor-pointer"
+              >
+                &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+
         {/* ================= MAIN 2-COLUMN SPATIAL STAGE ================= */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
           
-          {/* Left Column: Interactive Staggered Service Titles */}
-          <div className="lg:col-span-6 flex flex-col justify-between space-y-2">
+          {/* Left Column (Desktop 1024px+): Interactive Staggered Service Titles */}
+          <div className="hidden lg:flex lg:col-span-6 flex-col justify-between space-y-2">
             <div className="space-y-2">
               {CAPABILITIES_SLIDES.map((slide, index) => {
                 const isActive = activeSlide === index;
@@ -255,18 +359,18 @@ export default function KineticServicesShowcase() {
                     onClick={() => jumpToSlide(index)}
                     className={`group relative flex flex-col rounded-2xl border transition-all duration-300 p-3 sm:p-3.5 cursor-pointer overflow-hidden ${
                       isActive
-                        ? 'border-[#dfb76c]/80 bg-gradient-to-r from-[#d4af37]/25 via-[#121522] to-[#0a0c10] shadow-[0_0_30px_rgba(212,175,55,0.3)] translate-x-1 sm:translate-x-2'
-                        : 'border-[#dfb76c]/15 bg-[#090b10]/60 hover:border-[#dfb76c]/40 hover:bg-[#0c0e15]'
+                        ? 'border-[#dfb76c] bg-gradient-to-r from-[#d4af37]/30 via-[#131726] to-[#0a0c12] shadow-[0_0_30px_rgba(212,175,55,0.35)] translate-x-1 sm:translate-x-2 backdrop-blur-xl'
+                        : 'border-[#dfb76c]/25 bg-[#090b12]/95 backdrop-blur-xl shadow-[0_4px_24px_rgba(0,0,0,0.7)] hover:border-[#dfb76c]/50 hover:bg-[#0e111c]'
                     }`}
                   >
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-3 sm:gap-4 overflow-hidden">
-                        {/* Active Golden Icon Pod */}
+                        {/* Active / Inactive Golden Icon Pod */}
                         <div
                           className={`flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl border transition-all ${
                             isActive
                               ? 'border-[#dfb76c] bg-gradient-to-br from-[#d4af37]/35 to-[#936a32]/30 text-[#fce89f] shadow-[0_0_15px_rgba(212,175,55,0.5)]'
-                              : 'border-slate-800 bg-slate-900/80 text-slate-400 group-hover:border-[#dfb76c]/40 group-hover:text-[#fce89f]'
+                              : 'border-amber-500/25 bg-[#0e111a] text-amber-200/90 group-hover:border-[#dfb76c]/60 group-hover:text-[#fce89f]'
                           }`}
                         >
                           <Icon className="h-4 w-4" />
@@ -277,7 +381,7 @@ export default function KineticServicesShowcase() {
                             <span className="font-mono text-[10px] sm:text-xs font-black text-[#e2b755]">
                               {slide.number} //
                             </span>
-                            <span className="font-mono text-[9px] sm:text-[10px] uppercase tracking-wider text-slate-400 truncate">
+                            <span className="font-mono text-[9px] sm:text-[10px] uppercase tracking-wider text-slate-300 font-semibold truncate group-hover:text-amber-200/80">
                               {slide.category}
                             </span>
                           </div>
@@ -291,7 +395,7 @@ export default function KineticServicesShowcase() {
                             className={`text-base sm:text-xl md:text-2xl font-serif font-black tracking-tight uppercase transition-colors duration-200 ${
                               isActive
                                 ? 'text-[#fce89f] drop-shadow-[0_0_18px_rgba(212,175,55,0.7)]'
-                                : 'text-slate-400 group-hover:text-slate-200'
+                                : 'text-slate-100 group-hover:text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]'
                             }`}
                           />
                         </div>
@@ -302,7 +406,7 @@ export default function KineticServicesShowcase() {
                         className={`h-7 w-7 sm:h-8 sm:w-8 shrink-0 rounded-lg flex items-center justify-center border transition-all ${
                           isActive
                             ? 'border-[#fce89f]/80 bg-gradient-to-br from-[#d4af37] via-[#fce89f] to-[#aa771c] text-[#1a1205] shadow-[0_0_18px_rgba(212,175,55,0.75)]'
-                            : 'border-transparent text-slate-600 group-hover:text-[#e2b755]'
+                            : 'border-slate-800/80 bg-slate-900/60 text-slate-300 group-hover:text-[#e2b755] group-hover:border-amber-500/40'
                         }`}
                       >
                         <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 font-black" />
@@ -323,15 +427,15 @@ export default function KineticServicesShowcase() {
               })}
             </div>
 
-            {/* Quick Active Metric Banner */}
-            <div className="rounded-xl border border-[#d4af37]/25 bg-[#07090e]/80 p-3 sm:p-3.5 flex items-center justify-between text-xs font-mono mt-2">
+            {/* Quick Active Metric Banner with Solid Obsidian Glass Backdrop */}
+            <div className="rounded-xl border border-[#d4af37]/35 bg-[#07090e]/95 backdrop-blur-xl p-3 sm:p-3.5 flex items-center justify-between text-xs font-mono mt-2 shadow-[0_4px_20px_rgba(0,0,0,0.7)]">
               <div className="flex items-center gap-2">
                 <Sparkles className="h-3.5 w-3.5 text-[#e2b755]" />
-                <span className="text-slate-400 text-[10px] sm:text-xs">
+                <span className="text-slate-300 font-semibold text-[10px] sm:text-xs">
                   Performance Benchmark:
                 </span>
               </div>
-              <span className="font-bold text-[#fce89f] uppercase tracking-wider text-[11px] sm:text-xs">
+              <span className="font-bold text-[#fce89f] uppercase tracking-wider text-[11px] sm:text-xs drop-shadow-[0_0_10px_rgba(212,175,55,0.5)]">
                 {current.metric}
               </span>
             </div>
@@ -354,7 +458,7 @@ export default function KineticServicesShowcase() {
             </div>
 
             {/* Smooth Cinematic Image Transition Stage with AnimatePresence */}
-            <div className="relative h-52 sm:h-64 lg:h-72 w-full overflow-hidden rounded-2xl border border-[#d4af37]/30 bg-black shadow-inner">
+            <div className="relative h-44 sm:h-60 lg:h-72 w-full overflow-hidden rounded-2xl border border-[#d4af37]/30 bg-black shadow-inner">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={current.id}

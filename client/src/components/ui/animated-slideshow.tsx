@@ -138,7 +138,7 @@ export const TextStaggerHover = React.forwardRef<
             <motion.span
               className={cn(
                 "inline-block",
-                dimmed ? "opacity-30 text-slate-400" : "opacity-100 text-amber-300 font-black"
+                dimmed ? "opacity-90 text-slate-100 font-bold" : "opacity-100 text-[#fce89f] font-black"
               )}
               initial={{ y: "0%" }}
               animate={isActive ? { y: "-110%" } : { y: "0%" }}
@@ -150,7 +150,7 @@ export const TextStaggerHover = React.forwardRef<
             <motion.span
               className={cn(
                 "absolute left-0 top-0 inline-block",
-                isActive ? "opacity-100 text-amber-300 font-black" : "opacity-0"
+                isActive ? "opacity-100 text-[#fce89f] font-black drop-shadow-[0_0_14px_rgba(212,175,55,0.7)]" : "opacity-0"
               )}
               initial={{ y: "110%" }}
               animate={isActive ? { y: "0%" } : { y: "110%" }}
