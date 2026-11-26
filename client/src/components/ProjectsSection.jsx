@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowUpRight,
@@ -149,11 +150,16 @@ export default function ProjectsSection() {
 
   const activeProject = PROJECTS[activeIdx] || PROJECTS[0];
 
-  // Lock background scroll & Lenis when Case Study modal opens
+  // Lock background scroll, Lenis, and listen for Escape key when Case Study modal opens
   useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setSelectedProject(null);
+    };
+
     if (selectedProject) {
       document.body.style.overflow = 'hidden';
       window.__lenis?.stop?.();
+      window.addEventListener('keydown', handleKeyDown);
     } else {
       document.body.style.overflow = '';
       window.__lenis?.start?.();
@@ -161,6 +167,7 @@ export default function ProjectsSection() {
     return () => {
       document.body.style.overflow = '';
       window.__lenis?.start?.();
+      window.removeEventListener('keydown', handleKeyDown);
     };
   }, [selectedProject]);
 
@@ -329,147 +336,158 @@ export default function ProjectsSection() {
         </div>
       </div>
 
-      {/* ================= CASE STUDY DETAIL MODAL ================= */}
-      <AnimatePresence>
-        {selectedProject && (
-          <div
-            data-lenis-prevent="true"
-            className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 overflow-hidden overscroll-contain"
-          >
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setSelectedProject(null)}
-              className="fixed inset-0 bg-black/85 backdrop-blur-md"
-            />
-
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 18 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 18 }}
-              transition={{ duration: 0.28, ease: 'easeOut' }}
-              data-lenis-prevent="true"
-              className="relative z-10 w-full max-w-3xl overflow-hidden rounded-3xl border border-[#d4af37]/30 bg-[#090b10] shadow-[0_30px_90px_rgba(0,0,0,0.95)] max-h-[88vh] flex flex-col text-white overscroll-contain"
-            >
-              {/* Modal Header */}
-              <div className="shrink-0 flex items-center justify-between border-b border-white/[0.08] bg-[#06070a] px-6 py-4">
-                <div className="flex items-center gap-3">
-                  <span className="font-mono text-xs font-bold text-[#fce89f] bg-[#d4af37]/15 border border-[#d4af37]/35 rounded-lg px-2.5 py-1">
-                    {selectedProject.number}
-                  </span>
-                  <span className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-300">
-                    {selectedProject.client}
-                  </span>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => setSelectedProject(null)}
-                  aria-label="Close case study"
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/5 text-slate-300 hover:border-[#fce89f] hover:text-white cursor-pointer"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-
-              {/* Scrollable Content */}
+      {/* ================= CASE STUDY DETAIL MODAL (Portaled above Navbar z-50!) ================= */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {selectedProject && (
               <div
                 data-lenis-prevent="true"
-                className="p-6 sm:p-8 overflow-y-auto space-y-6 flex-1 overscroll-contain"
+                className="fixed inset-0 z-[999] flex items-center justify-center p-3 sm:p-6 overflow-hidden overscroll-contain"
               >
-                <div className="relative h-56 sm:h-72 w-full overflow-hidden rounded-2xl border border-white/10">
-                  <img
-                    src={selectedProject.image}
-                    alt={selectedProject.title}
-                    className="h-full w-full object-cover"
-                  />
-                  <div className="absolute bottom-4 left-4 rounded-full border border-[#d4af37]/40 bg-black/85 px-4 py-1.5 font-mono text-xs font-semibold text-[#fce89f]">
-                    Impact: {selectedProject.impactMetric}
-                  </div>
-                </div>
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  onClick={() => setSelectedProject(null)}
+                  className="fixed inset-0 bg-black/85 backdrop-blur-md"
+                />
 
-                <div>
-                  <h3 className="font-display text-2xl sm:text-3xl font-medium text-white">
-                    {selectedProject.title}
-                  </h3>
-                  <p className="mt-3 font-sans text-sm text-slate-300 leading-relaxed">
-                    {selectedProject.description}
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="rounded-2xl border border-white/[0.07] bg-white/[0.02] p-5">
-                    <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#e2b755] mb-2">
-                      The Challenge
-                    </div>
-                    <p className="text-xs text-slate-300 leading-relaxed">
-                      {selectedProject.challenge}
-                    </p>
-                  </div>
-
-                  <div className="rounded-2xl border border-white/[0.07] bg-white/[0.02] p-5">
-                    <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#e2b755] mb-2">
-                      Architectural Solution
-                    </div>
-                    <p className="text-xs text-slate-300 leading-relaxed">
-                      {selectedProject.solution}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="rounded-2xl border border-[#d4af37]/25 bg-[#d4af37]/[0.06] p-5">
-                  <div className="font-mono text-xs font-bold uppercase tracking-wider text-[#fce89f] mb-3 flex items-center gap-2">
-                    <TrendingUp className="h-4 w-4 text-[#e2b755]" />
-                    <span>Measurable Business Outcomes</span>
-                  </div>
-                  <div className="space-y-2">
-                    {selectedProject.results.map((res) => (
-                      <div key={res} className="flex items-center gap-2.5 text-xs text-slate-200">
-                        <CheckCircle2 className="h-4 w-4 text-[#e2b755] shrink-0" />
-                        <span>{res}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div>
-                  <div className="font-mono text-[11px] uppercase tracking-wider text-slate-400 mb-2">
-                    Technology Stack
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {selectedProject.stack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-[11px] text-[#fce89f]"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* Footer */}
-              <div className="shrink-0 border-t border-white/[0.08] bg-[#06070a] px-6 py-4 flex items-center justify-between gap-4">
-                <span className="font-mono text-[11px] text-slate-400 hidden sm:inline">
-                  Ready to engineer your flagship platform?
-                </span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSelectedProject(null);
-                    scrollToContact();
-                  }}
-                  className="rounded-full bg-gradient-to-r from-[#b8860b] via-[#e2b755] to-[#996515] px-6 py-2.5 font-sans text-xs font-bold uppercase tracking-wider text-[#140e04] shadow-[0_0_20px_rgba(212,175,55,0.4)] cursor-pointer"
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.96, y: 18 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.96, y: 18 }}
+                  transition={{ duration: 0.28, ease: 'easeOut' }}
+                  data-lenis-prevent="true"
+                  className="relative z-10 w-full max-w-3xl overflow-hidden rounded-3xl border border-[#d4af37]/35 bg-[#090b10] shadow-[0_30px_90px_rgba(0,0,0,0.95)] max-h-[88dvh] flex flex-col text-white overscroll-contain"
                 >
-                  Start Similar Project &rarr;
-                </button>
+                  {/* Modal Header (Always cleanly visible on mobile & desktop above Navbar) */}
+                  <div className="shrink-0 flex items-center justify-between gap-3 border-b border-white/[0.08] bg-[#06070a] px-4 sm:px-6 py-3.5 sm:py-4">
+                    <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                      <span className="font-mono text-xs font-bold text-[#fce89f] bg-[#d4af37]/15 border border-[#d4af37]/35 rounded-lg px-2.5 py-1 shrink-0">
+                        {selectedProject.number}
+                      </span>
+                      <span className="font-mono text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-200 truncate">
+                        {selectedProject.client}
+                      </span>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => setSelectedProject(null)}
+                      aria-label="Close case study"
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#d4af37]/50 bg-[#141720] text-[#fce89f] shadow-[0_0_15px_rgba(212,175,55,0.2)] hover:border-[#fce89f] hover:bg-[#d4af37]/20 transition-all cursor-pointer"
+                    >
+                      <X className="h-4 w-4 stroke-[2.2]" />
+                    </button>
+                  </div>
+
+                  {/* Scrollable Content */}
+                  <div
+                    data-lenis-prevent="true"
+                    className="p-5 sm:p-8 overflow-y-auto space-y-6 flex-1 overscroll-contain"
+                  >
+                    <div className="relative h-52 sm:h-72 w-full overflow-hidden rounded-2xl border border-white/10">
+                      <img
+                        src={selectedProject.image}
+                        alt={selectedProject.title}
+                        className="h-full w-full object-cover"
+                      />
+                      <div className="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 rounded-full border border-[#d4af37]/40 bg-black/85 px-3.5 sm:px-4 py-1.5 font-mono text-[11px] sm:text-xs font-semibold text-[#fce89f]">
+                        Impact: {selectedProject.impactMetric}
+                      </div>
+                    </div>
+
+                    <div>
+                      <h3 className="font-display text-xl sm:text-3xl font-medium text-white">
+                        {selectedProject.title}
+                      </h3>
+                      <p className="mt-2.5 sm:mt-3 font-sans text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        {selectedProject.description}
+                      </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div className="rounded-2xl border border-white/[0.07] bg-white/[0.02] p-4 sm:p-5">
+                        <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#e2b755] mb-2">
+                          The Challenge
+                        </div>
+                        <p className="text-xs text-slate-300 leading-relaxed">
+                          {selectedProject.challenge}
+                        </p>
+                      </div>
+
+                      <div className="rounded-2xl border border-white/[0.07] bg-white/[0.02] p-4 sm:p-5">
+                        <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#e2b755] mb-2">
+                          Architectural Solution
+                        </div>
+                        <p className="text-xs text-slate-300 leading-relaxed">
+                          {selectedProject.solution}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="rounded-2xl border border-[#d4af37]/25 bg-[#d4af37]/[0.06] p-4 sm:p-5">
+                      <div className="font-mono text-xs font-bold uppercase tracking-wider text-[#fce89f] mb-3 flex items-center gap-2">
+                        <TrendingUp className="h-4 w-4 text-[#e2b755]" />
+                        <span>Measurable Business Outcomes</span>
+                      </div>
+                      <div className="space-y-2">
+                        {selectedProject.results.map((res) => (
+                          <div key={res} className="flex items-center gap-2.5 text-xs text-slate-200">
+                            <CheckCircle2 className="h-4 w-4 text-[#e2b755] shrink-0" />
+                            <span>{res}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div>
+                      <div className="font-mono text-[11px] uppercase tracking-wider text-slate-400 mb-2">
+                        Technology Stack
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        {selectedProject.stack.map((tech) => (
+                          <span
+                            key={tech}
+                            className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-[11px] text-[#fce89f]"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Footer */}
+                  <div className="shrink-0 border-t border-white/[0.08] bg-[#06070a] px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedProject(null)}
+                      className="sm:hidden rounded-full border border-white/15 bg-white/5 px-4 py-2 font-mono text-[11px] uppercase tracking-wider text-slate-300 cursor-pointer"
+                    >
+                      Close
+                    </button>
+                    <span className="font-mono text-[11px] text-slate-400 hidden sm:inline">
+                      Ready to engineer your flagship platform?
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedProject(null);
+                        scrollToContact();
+                      }}
+                      className="rounded-full bg-gradient-to-r from-[#b8860b] via-[#e2b755] to-[#996515] px-5 sm:px-6 py-2.5 font-sans text-xs font-bold uppercase tracking-wider text-[#140e04] shadow-[0_0_20px_rgba(212,175,55,0.4)] cursor-pointer"
+                    >
+                      Start Similar Project &rarr;
+                    </button>
+                  </div>
+                </motion.div>
               </div>
-            </motion.div>
-          </div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </section>
   );
 }
