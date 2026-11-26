@@ -124,20 +124,20 @@ export default function Navbar() {
         <a
           href="#home"
           onClick={(e) => handleLinkClick(e, '#home')}
-          className="flex items-center gap-3 group focus:outline-none"
+          className="flex items-center gap-3 sm:gap-3.5 group focus:outline-none"
         >
-          <div className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-[#d4af37]/40 bg-[#0b0d12]/90 p-1 shadow-[0_0_20px_rgba(212,175,55,0.2)] transition-transform group-hover:scale-105">
+          <div className="relative flex h-11 w-11 sm:h-13 sm:w-13 items-center justify-center rounded-xl border border-[#d4af37]/45 bg-[#0b0d12]/90 p-0.5 shadow-[0_0_24px_rgba(212,175,55,0.28)] transition-transform group-hover:scale-105 shrink-0">
             <img
               src="/images/web-mission-emblem-transparent.png"
               alt="Web Mission Crest"
-              className="h-full w-full object-contain drop-shadow-[0_0_8px_rgba(252,232,159,0.5)]"
+              className="h-full w-full object-contain drop-shadow-[0_0_10px_rgba(252,232,159,0.65)]"
             />
           </div>
           <div className="flex flex-col">
-            <span className="font-display text-sm sm:text-base font-bold tracking-[0.14em] text-white uppercase leading-none">
+            <span className="font-display text-[15px] sm:text-lg font-bold tracking-[0.14em] text-white uppercase leading-none">
               WEB MISSION
             </span>
-            <span className="mt-1 font-mono text-[8px] tracking-[0.2em] text-[#e2b755]/85 uppercase leading-none">
+            <span className="mt-1 font-mono text-[8.5px] sm:text-[9.5px] tracking-[0.18em] text-[#e2b755]/90 uppercase leading-none">
               Empowering Businesses
             </span>
           </div>
