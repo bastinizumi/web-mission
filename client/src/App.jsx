@@ -3,20 +3,22 @@ import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import MorphingParticleEngine from './components/3d/MorphingParticleEngine';
+import Preloader from './components/common/Preloader';
 import Navbar from './components/layout/Navbar';
 import HeroSection from './components/HeroSection';
-import TechMarquee from './components/common/TechMarquee';
-import AboutSection from './components/AboutSection';
 import ServicesSection from './components/ServicesSection';
 import ProjectsSection from './components/ProjectsSection';
+import TestimonialsSection from './components/TestimonialsSection';
+import TrustedHorizonSection from './components/TrustedHorizonSection';
+import CtaWaveSection from './components/CtaWaveSection';
+import AboutSection from './components/AboutSection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/layout/Footer';
-import { GoldSvgDefs } from './components/common/GoldIconPod';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function App() {
-  // Smooth kinetic scrolling via Lenis synced with GSAP ScrollTrigger
+  // Silky smooth kinetic scrolling synced cleanly with GSAP ScrollTrigger
   useEffect(() => {
     const lenis = new Lenis({
       duration: 1.15,
@@ -26,7 +28,6 @@ export default function App() {
     });
     window.__lenis = lenis;
 
-    // Sync Lenis scroll with GSAP ScrollTrigger
     lenis.on('scroll', ScrollTrigger.update);
 
     const tickerCallback = (time) => {
@@ -42,38 +43,44 @@ export default function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-[#060709] text-white font-sans selection:bg-amber-400 selection:text-black overflow-x-clip">
-      {/* 24K Gold Holographic HUD SVG Defs */}
-      <GoldSvgDefs />
+    <div className="relative min-h-screen bg-[#040507] text-white font-sans selection:bg-[#d4af37] selection:text-[#040507] overflow-x-clip">
+      {/* 00: Cinematic Frame Loader matching Video Intro */}
+      <Preloader />
 
-      {/* 3D Morphing Sparkle Particle Engine (Transforms across 5 shapes on scroll) */}
+      {/* 3D WebGL Morphing Sparkle Backdrop Engine (Hero Sphere -> 6 Services Shapes in 24K Gold) */}
       <MorphingParticleEngine />
 
-      {/* Luxury Obsidian & Gold Navbar */}
+      {/* Minimal Luxury Top Bar with Interactive Mega Dropdown */}
       <Navbar />
 
-      {/* Main Agency Experience */}
+      {/* Main Spatial Agency Flow Matching Reference Architecture */}
       <main className="relative z-10">
-        {/* 01: Hero — 3D Shape 01: Spatial Digital Tech Core & Concentric Rings */}
+        {/* 01: Hero — Colossal Brand Watermark + 3D Neural Sphere + Editorial Headline */}
         <HeroSection />
 
-        {/* 24K Golden Tech Stack Infinite Marquee */}
-        <TechMarquee />
-
-        {/* 02: About — 3D Shape 02: Interconnected Architecture Lattice Grid */}
-        <AboutSection />
-
-        {/* 03: Services — 3D Shape 03: Layered Application Window Frames */}
+        {/* 02: Our Services — Pinned 3D Sparkle Shapes (Cube, </>, Growth Chart, DNA Helix, Star Trio, Constellation Globe) */}
         <ServicesSection />
 
-        {/* 04: Projects — 3D Shape 04: Diamond Star & Orbiting Showcase Ring */}
+        {/* 03: Case Studies — Interactive Split Showcase List & High-Res Viewport */}
         <ProjectsSection />
 
-        {/* 05: Contact — 3D Shape 05: Spatial Frequency Signal Beacon & Ripples */}
+        {/* 04: Client Voices — Asymmetric Editorial Testimonials */}
+        <TestimonialsSection />
+
+        {/* 05: Trusted by Visionary Brands — Luminous 24K Gold Horizon Arc */}
+        <TrustedHorizonSection />
+
+        {/* 06: CTA Wave — Flowing 24K Liquid Gold Light Ribbon */}
+        <CtaWaveSection />
+
+        {/* 07: Company & Story — Manifesto, Chennai-to-World Dot Matrix Map, Highlights & Core Beliefs */}
+        <AboutSection />
+
+        {/* 08: Contact & Brief — Chennai HQ Channels + Brief Inquiry Form */}
         <ContactSection />
       </main>
 
-      {/* 06: Floating Pill Footer */}
+      {/* 09: Finale & Footer — "Let's Create Something That Matters" + Live Chennai IST Clock */}
       <Footer />
     </div>
   );

@@ -1,39 +1,29 @@
-import React, { useState, useEffect, useRef, useMemo } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   ArrowUpRight,
   Sparkles,
   X,
   CheckCircle2,
   TrendingUp,
-  Diamond,
-  Orbit,
-  LayoutGrid,
 } from 'lucide-react';
-import GoldIconPod from './common/GoldIconPod';
-import SpatialCard3D from './common/SpatialCard3D';
-import FerrisWheel3D from './common/FerrisWheel3D';
-
-gsap.registerPlugin(ScrollTrigger);
 
 const PROJECTS = [
   {
     id: 'catering',
     number: '01',
     title: 'Event Catering & Culinary Services',
-    client: 'AURA Gourmet & Grand Banquets',
+    client: 'Sri Annapurani / AURA Banquets',
     category: 'Hospitality',
-    tags: ['Hospitality', 'E-Commerce Booking', '3D Menu Showcase'],
+    tags: ['HOSPITALITY', 'UI/UX DESIGN', 'BOOKING ENGINE'],
     impactMetric: '+340% Booking Inquiries',
     image: '/images/proj-catering.jpg',
     description:
-      'A bespoke luxury catering and private banquet platform featuring interactive tasting menus, instant date reservation funnels, and automated quotation pipelines for luxury events.',
+      'A bespoke luxury catering and private banquet platform featuring interactive tasting menus, instant date reservation funnels, and automated quotation pipelines for grand events.',
     challenge:
-      'The client suffered from manual spreadsheet booking conflicts and a generic website that failed to convey the artistry of their high-ticket culinary experiences.',
+      'Manual spreadsheet booking conflicts and an outdated static site failed to convert high-ticket wedding and corporate banquet inquiries.',
     solution:
-      'Engineered an immersive spatial web showcase with interactive dish visualizers, automated calendar slot reservations, and instant WhatsApp booking integrations.',
+      'Engineered an immersive web flagship with interactive menu exploration, streamlined calendar booking slots, and direct WhatsApp sales automation.',
     stack: ['React 19', 'Next.js App Router', 'Tailwind CSS', 'Node.js API', 'PostgreSQL'],
     results: [
       '+340% inbound private event inquiries in 90 days',
@@ -45,21 +35,21 @@ const PROJECTS = [
     id: 'interior',
     number: '02',
     title: 'Luxury Interior & Architecture Studio',
-    client: 'Atelier Vôtre Spatial Design',
+    client: 'Twinstone / Atelier Vôtre Spatial',
     category: 'Architecture',
-    tags: ['Architecture', '3D Spatial Tours', 'Luxury Portfolio'],
+    tags: ['ARCHITECTURE', '3D SPATIAL', 'WEBGL'],
     impactMetric: '4.2x Client Retention',
     image: '/images/proj-interior.jpg',
     description:
-      'An architectural masterwork website featuring Three.js WebGL virtual space walk-throughs, smooth kinetic scroll interactions, and high-fidelity photography showcasing multimillion-dollar residential spaces.',
+      'Architectural portfolio featuring Three.js WebGL spatial walkthroughs, kinetic scroll choreography, and editorial imagery showcasing multimillion-dollar residential interiors.',
     challenge:
-      'Showcasing multimillion-dollar ultra-luxury residential properties without losing frame rate or visual fidelity across mobile and high-resolution Retina displays.',
+      'Showcasing architectural detail and 3D room concepts across mobile and Retina desktop displays without losing 60 FPS frame rates.',
     solution:
-      'Built a custom WebGL spatial environment with progressive texture streaming, custom camera panning physics, and editorial Swiss typographic layouts.',
+      'Built a custom WebGL spatial showcase with progressive asset streaming, fluid camera motion, and Swiss typographic hierarchy.',
     stack: ['Three.js', 'React Three Fiber', 'GSAP ScrollTrigger', 'GLSL Shaders', 'Vite'],
     results: [
       '4.2x longer average session duration',
-      'Rank 1 in Chennai for ultra-luxury architecture',
+      'Rank 1 in Chennai for luxury interior architecture',
       'Featured in International Spatial Web Showcases',
     ],
   },
@@ -67,89 +57,99 @@ const PROJECTS = [
     id: 'academy',
     number: '03',
     title: 'IAS Academy & Civil Services Portal',
-    client: 'Chanakya Civil Services Academy',
+    client: 'Keystone IAS Academy',
     category: 'EdTech',
-    tags: ['EdTech Platform', 'Student LMS', 'Mock Test Engine'],
+    tags: ['EDTECH', 'MERN LMS', 'HIGH SCALE'],
     impactMetric: '85,000+ Enrolled Aspirants',
     image: '/images/proj-academy.jpg',
     description:
-      'Comprehensive civil services learning management ecosystem with live video classroom streaming, timer-driven preliminary test engines, student analytics, and cloud document delivery.',
+      'Full-stack civil services learning ecosystem featuring live video classrooms, real-time prelims test engines, student rank telemetry, and daily current affairs modules.',
     challenge:
-      'Handling sudden traffic spikes of 25,000+ simultaneous test takers during all-India mock exams without database timeouts or latency.',
+      'Handling sudden spikes of 25,000+ simultaneous exam takers during national mock tests without server timeouts or latency.',
     solution:
-      'Architected an elastic MERN full-stack platform backed by Redis caching, automated horizontal container scaling, and an interactive real-time rank calculator.',
+      'Architected a distributed MERN cluster with Redis caching, WebSocket rank updates, and instant cloud CDN content delivery.',
     stack: ['MERN Stack', 'Redis Cache', 'WebSockets', 'AWS CloudFront', 'Docker'],
     results: [
       '85,000+ registered civil services aspirants',
-      'Zero downtime during peak national mock tests',
-      '99.98% overall test platform availability',
+      'Zero downtime during peak national mock exams',
+      '99.98% overall platform availability',
     ],
   },
   {
     id: 'solar',
     number: '04',
     title: 'Solar Energy & Green Power Solutions',
-    client: 'Enerjoy CleanTech Global',
+    client: 'Enerjoy Solar CleanTech',
     category: 'CleanTech',
-    tags: ['CleanTech', 'Solar Telemetry', 'Energy Portal'],
+    tags: ['CLEANTECH', '3D ROI ENGINE', 'NEXT.JS'],
     impactMetric: '+45% Quote Conversions',
     image: '/images/proj-solar.jpg',
     description:
-      'High-performance CleanTech enterprise platform engineered to educate commercial & residential buyers on solar ROI with real-time solar yield calculators and telemetry galleries.',
+      'Enterprise CleanTech showcase engineered to educate commercial buyers on solar ROI with real-time energy payback calculators and live installation telemetry.',
     challenge:
-      'Explaining complex commercial solar payback cycles to enterprise procurement teams without overwhelming them with dense engineering spreadsheets.',
+      'Translating complex commercial solar financials into an intuitive experience that drives immediate B2B quote requests.',
     solution:
-      'Engineered an interactive 3D solar array visualizer with instant kWh payback calculators, dynamic quotation pipelines, and direct WhatsApp sales triggers.',
-    stack: ['React 19', 'Next.js App Router', 'Tailwind CSS', 'Node.js', 'PostgreSQL'],
+      'Built an interactive 3D solar visualizer with instant kWh yield estimators and one-tap quotation workflows.',
+    stack: ['React 19', 'Next.js', 'Tailwind CSS', 'Node.js', 'PostgreSQL'],
     results: [
-      '+45% quote conversion lift in first 60 days',
-      'Over 14,000 commercial solar assessments performed',
-      '<0.6s Core Web Vitals load speed',
+      '+45% qualified quote conversion lift in 60 days',
+      '14,000+ commercial solar assessments completed',
+      '<0.6s First Contentful Paint globally',
     ],
   },
   {
     id: 'enterprise',
     number: '05',
-    title: 'Enterprise Business & B2B Solutions',
-    client: 'Apex Global Industrial Logistics',
+    title: 'Enterprise Business & B2B Logistics',
+    client: 'Balaji Enterprises & Apex Global',
     category: 'Enterprise',
-    tags: ['Enterprise SaaS', 'Supply Chain Portal', 'MERN Architecture'],
+    tags: ['ENTERPRISE', 'SAAS ERP', 'APIS'],
     impactMetric: '99.99% Cloud Uptime',
     image: '/images/proj-enterprise.jpg',
     description:
-      'Multi-tenant B2B enterprise resource and global shipping dashboard handling real-time freight tracking, telemetry analytics, and multi-currency invoicing across international trade corridors.',
+      'Multi-tenant B2B resource and shipping operations suite handling real-time fleet tracking, GST invoice reconciliation, and role-based telemetry across trade hubs.',
     challenge:
-      'Disjointed legacy ERP software that fragmented shipping logistics data across 14 international ports and delayed customs clearances.',
+      'Fragmented legacy spreadsheets slowed customs clearance, vendor billing, and cross-facility shipment visibility.',
     solution:
-      'Engineered a centralized real-time telemetry dashboard with role-based access control (RBAC), live shipment mapping, and automated PDF export pipelines.',
-    stack: ['React', 'Express.js', 'MongoDB Cluster', 'Tailwind CSS', 'REST API'],
+      'Engineered a unified real-time web portal with RBAC access control, live telemetry feeds, and automated PDF billing exports.',
+    stack: ['React', 'Express.js', 'MongoDB Atlas', 'Tailwind CSS', 'REST API'],
     results: [
       'Automated 68% of manual invoice reconciliations',
-      'Real-time container tracking with <50ms sync latency',
-      'Trusted across 4 continents and 14 shipping ports',
+      'Sub-50ms real-time shipment status updates',
+      'Deployed reliably across 14 distribution hubs',
+    ],
+  },
+  {
+    id: 'gaming',
+    number: '06',
+    title: 'E-Sports & Gaming Arena Portal',
+    client: 'RB Gaming Lounge',
+    category: 'Entertainment',
+    tags: ['UI DESIGN', 'UX FLOW', 'DEVELOPMENT'],
+    impactMetric: '68% Faster Booking Flow',
+    image: '/images/proj-gaming.jpg',
+    description:
+      'Kinetic esports tournament hub and arena slot-booking platform combining high-contrast arena aesthetics with instant seat reservations.',
+    challenge:
+      'Streamlining walk-in and tournament team bookings on mobile devices while conveying cutting-edge arena visuals.',
+    solution:
+      'Designed a mobile-first dark spatial booking flow synced directly with automated confirmation alerts.',
+    stack: ['React 19', 'Framer Motion', 'Tailwind CSS', 'Node.js'],
+    results: [
+      '68% faster seat reservation completion time',
+      '2.9x increase in tournament team registrations',
+      'Seamless mobile touch experience',
     ],
   },
 ];
 
-const CATEGORIES = ['All', 'Hospitality', 'Architecture', 'EdTech', 'CleanTech', 'Enterprise'];
-
 export default function ProjectsSection() {
-  const [activeCategory, setActiveCategory] = useState('All');
+  const [activeIdx, setActiveIdx] = useState(0);
   const [selectedProject, setSelectedProject] = useState(null);
-  const [viewMode, setViewMode] = useState('wheel'); // 'wheel' (3D Ferris Wheel) | 'grid'
 
-  const sectionRef = useRef(null);
-  const headerRef = useRef(null);
-  const gridRef = useRef(null);
+  const activeProject = PROJECTS[activeIdx] || PROJECTS[0];
 
-  const filteredProjects = useMemo(() => {
-    if (activeCategory === 'All') return PROJECTS;
-    return PROJECTS.filter(
-      (p) => p.category === activeCategory || p.tags.includes(activeCategory)
-    );
-  }, [activeCategory]);
-
-  // Lock background scrolling & pause Lenis when modal is active
+  // Lock background scroll & Lenis when Case Study modal opens
   useEffect(() => {
     if (selectedProject) {
       document.body.style.overflow = 'hidden';
@@ -164,248 +164,178 @@ export default function ProjectsSection() {
     };
   }, [selectedProject]);
 
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      // Header entrance animation
-      gsap.fromTo(
-        headerRef.current,
-        { opacity: 0, y: 35 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 1,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: headerRef.current,
-            start: 'top 85%',
-          },
-        }
-      );
-
-      // Projects Grid Stagger Entrance
-      if (gridRef.current) {
-        const cards = gridRef.current.children;
-        gsap.fromTo(
-          cards,
-          { opacity: 0, y: 45, scale: 0.96 },
-          {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            duration: 0.9,
-            stagger: 0.15,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: gridRef.current,
-              start: 'top 85%',
-            },
-          }
-        );
-      }
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, [filteredProjects]);
+  const scrollToContact = () => {
+    const el = document.getElementById('contact');
+    if (el) {
+      if (window.__lenis) window.__lenis.scrollTo(el, { duration: 1.1 });
+      else el.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
   return (
     <section
-      ref={sectionRef}
       id="projects"
-      className={`relative text-white overflow-visible ${viewMode === 'wheel' ? 'p-0 min-h-0 lg:min-h-screen' : 'min-h-screen pt-16 sm:pt-28 pb-16'
-        }`}
+      className="relative z-10 w-full text-white py-24 sm:py-36 px-5 sm:px-10 lg:px-16"
     >
-      {/* ================= EDITORIAL HEADER & FILTER (GRID VIEW ONLY) ================= */}
-      {viewMode === 'grid' && (
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-10 lg:px-16 mb-8 sm:mb-12">
-          <div
-            ref={headerRef}
-            className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8"
-          >
-            <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/40 bg-amber-950/30 px-3.5 py-1 sm:px-4 sm:py-1.5 backdrop-blur-md shadow-[0_0_15px_rgba(245,158,11,0.2)] mb-4 sm:mb-5">
-                <Diamond className="h-3.5 w-3.5 text-amber-400" />
-                <span className="font-mono text-[10px] sm:text-[11px] font-bold tracking-widest text-amber-300 uppercase">
-                  PORTFOLIO • 3D SHAPE 04: EXPANSIVE CELESTIAL GALAXY
-                </span>
-              </div>
+      <div className="mx-auto max-w-[1380px] w-full">
+        {/* ================= SECTION HEADER (Video 00:27 Layout + 24K Gold Highlight) ================= */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-12 sm:pb-16 border-b border-white/[0.08]">
+          <div>
+            <span className="block font-mono text-[10px] tracking-[0.25em] text-[#e2b755] uppercase mb-2.5">
+              SELECTED PORTFOLIO
+            </span>
+            <h2 className="font-display text-4xl sm:text-5xl lg:text-[3.6rem] font-normal tracking-tight text-white leading-none">
+              Case{' '}
+              <span className="bg-gradient-to-r from-[#fff2be] via-[#e2b755] to-[#d4af37] bg-clip-text text-transparent font-medium">
+                Studies
+              </span>
+            </h2>
+          </div>
 
-              <h2 className="font-serif text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.1] sm:leading-[1.08]">
-                Selected{' '}
-                <span className="bg-gradient-to-r from-[#fce89f] via-[#d4af37] to-[#aa771c] bg-clip-text text-transparent drop-shadow-[0_0_20px_rgba(212,175,55,0.35)]">
-                  Digital Flagships.
-                </span>
-              </h2>
+          <div className="flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8">
+            <p className="max-w-xs font-sans text-xs sm:text-[13px] text-slate-400 leading-relaxed">
+              Proven results, measurable impact—explore how our Chennai studio engineers high-converting digital flagships.
+            </p>
 
-              <p className="mt-4 sm:mt-5 text-sm sm:text-base md:text-lg text-slate-300 font-sans font-medium leading-relaxed">
-                As you explore our portfolio, watch how the background sparkles align into a geometric 3D Diamond Star &amp; Showcase Ring, putting our client results into focus.
-              </p>
-            </div>
-
-            {/* Controls Right Column: View Mode & Category Filter Pills */}
-            <div className="flex flex-col items-start lg:items-end gap-3.5">
-              {/* View Mode Switcher: 3D Ferris Wheel (ராட்டினம்) vs Grid */}
-              <div className="flex items-center gap-1.5 rounded-xl border border-amber-500/30 bg-[#090b10]/90 p-1 backdrop-blur-md shadow-[0_0_15px_rgba(245,158,11,0.15)]">
-                <button
-                  type="button"
-                  onClick={() => setViewMode('wheel')}
-                  className={`flex items-center gap-2 rounded-lg px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer ${viewMode === 'wheel'
-                      ? 'border border-[#fce89f]/60 bg-gradient-to-r from-[#b8860b] via-[#e2b755] to-[#996515] text-[#140e04] font-black shadow-[0_0_15px_rgba(212,175,55,0.4)]'
-                      : 'text-slate-400 hover:text-amber-300'
-                    }`}
-                >
-                  <Orbit className="h-3.5 w-3.5" />
-                  <span>3D Ferris Wheel (ராட்டினம்)</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setViewMode('grid')}
-                  className={`flex items-center gap-2 rounded-lg px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer ${viewMode === 'grid'
-                      ? 'border border-[#fce89f]/60 bg-gradient-to-r from-[#b8860b] via-[#e2b755] to-[#996515] text-[#140e04] font-black shadow-[0_0_15px_rgba(212,175,55,0.4)]'
-                      : 'text-slate-400 hover:text-amber-300'
-                    }`}
-                >
-                  <LayoutGrid className="h-3.5 w-3.5" />
-                  <span>2x2 Grid View</span>
-                </button>
-              </div>
-
-              {/* Category Filter Pills */}
-              <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
-                {CATEGORIES.map((cat) => {
-                  const isActive = activeCategory === cat;
-                  return (
-                    <button
-                      key={cat}
-                      type="button"
-                      onClick={() => setActiveCategory(cat)}
-                      className={`rounded-xl px-4 py-1.5 font-mono text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer ${isActive
-                          ? 'border border-[#fce89f]/60 bg-gradient-to-r from-[#b8860b] via-[#e2b755] to-[#996515] text-[#140e04] font-black shadow-[0_0_20px_rgba(212,175,55,0.4)]'
-                          : 'border border-slate-800 bg-[#0a0c10]/80 text-slate-400 hover:text-white hover:border-amber-500/40'
-                        }`}
-                    >
-                      {cat}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+            <button
+              type="button"
+              onClick={scrollToContact}
+              className="inline-flex items-center gap-2 self-start rounded-full border border-[#d4af37]/40 bg-[#0b0d12] px-5 py-2.5 font-sans text-xs font-medium text-[#fce89f] transition-all hover:border-[#fce89f] hover:bg-[#d4af37]/15 cursor-pointer group"
+            >
+              <span>Start a Project</span>
+              <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </button>
           </div>
         </div>
-      )}
 
-      {/* ================= CONDITIONAL: 3D FERRIS WHEEL (ராட்டினம்) VS 2X2 GRID ================= */}
-      {viewMode === 'wheel' ? (
-        <div className="relative z-10 w-full overflow-visible">
-          <FerrisWheel3D
-            projects={filteredProjects}
-            onSelectProject={setSelectedProject}
-            viewMode={viewMode}
-            setViewMode={setViewMode}
-            activeCategory={activeCategory}
-            setActiveCategory={setActiveCategory}
-            categories={CATEGORIES}
-          />
-        </div>
-      ) : (
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-10 lg:px-16">
-          <div
-            ref={gridRef}
-            className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10"
-          >
-            {filteredProjects.map((project, idx) => (
-              <SpatialCard3D
-                key={project.id}
-                tiltDirection={idx % 2 === 0 ? 'left' : 'right'}
-                maxTilt={8}
-                className="!p-0 overflow-hidden"
-              >
-                {/* Large Visual Showcase Viewport */}
-                <div className="relative h-64 sm:h-80 w-full overflow-hidden bg-slate-950">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+        {/* ================= 2-COLUMN SPLIT SHOWCASE LIST ================= */}
+        <div className="mt-10 sm:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* Left Column: Clean Interactive Project Index List */}
+          <div className="lg:col-span-6 flex flex-col divide-y divide-white/[0.08]">
+            {PROJECTS.map((project, idx) => {
+              const isActive = idx === activeIdx;
+              return (
+                <div
+                  key={project.id}
+                  onMouseEnter={() => setActiveIdx(idx)}
+                  onClick={() => {
+                    setActiveIdx(idx);
+                    setSelectedProject(project);
+                  }}
+                  className={`group relative flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-5 sm:py-6 px-3 sm:px-4 rounded-xl transition-all duration-300 cursor-pointer ${isActive
+                      ? 'bg-[#d4af37]/[0.07]'
+                      : 'hover:bg-white/[0.03]'
+                    }`}
+                >
+                  {/* Active Left 24K Gold Hairline Bar */}
+                  <div
+                    className={`absolute left-0 top-3 bottom-3 w-[2px] rounded-full transition-opacity duration-300 ${isActive ? 'bg-gradient-to-b from-[#fce89f] to-[#d4af37] opacity-100' : 'opacity-0'
+                      }`}
                   />
 
-                  {/* Gradient Dimmer */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0a0c10] via-transparent to-transparent pointer-events-none" />
-
-                  {/* Top Badge: Client & Index */}
-                  <div className="absolute top-4 left-4 right-4 flex items-center justify-between z-10">
-                    <span className="rounded-xl border border-amber-500/40 bg-black/85 px-3.5 py-1.5 font-mono text-[11px] font-bold text-amber-300 backdrop-blur-md shadow-sm">
-                      {project.client}
-                    </span>
-
-                    <span className="rounded-xl border border-amber-500/40 bg-black/85 px-3 py-1 font-mono text-xs font-black text-white backdrop-blur-md">
+                  <div className="flex items-center gap-4 sm:gap-5 min-w-0">
+                    <span
+                      className={`font-mono text-xs font-semibold tabular-nums transition-colors ${isActive ? 'text-[#fce89f]' : 'text-slate-500'
+                        }`}
+                    >
                       {project.number}
                     </span>
-                  </div>
 
-                  {/* Bottom Overlay Badge: Impact Metric */}
-                  <div className="absolute bottom-4 right-4 z-10">
-                    <div className="inline-flex items-center gap-1.5 rounded-xl border border-amber-400 bg-black/90 px-3.5 py-1.5 font-mono text-xs font-black text-amber-300 backdrop-blur-md shadow-[0_0_15px_rgba(245,158,11,0.3)]">
-                      <Sparkles className="h-3.5 w-3.5 text-amber-400" />
-                      <span>{project.impactMetric}</span>
+                    <div className="min-w-0">
+                      <h3
+                        className={`font-display text-base sm:text-xl font-medium tracking-tight truncate transition-colors ${isActive ? 'text-white' : 'text-slate-300 group-hover:text-white'
+                          }`}
+                      >
+                        {project.title}
+                      </h3>
+                      <span className="block font-sans text-[11px] text-slate-500 mt-0.5 truncate">
+                        {project.client} &bull; {project.impactMetric}
+                      </span>
                     </div>
                   </div>
-                </div>
 
-                {/* Card Content Stage */}
-                <div className="p-7 sm:p-9 flex flex-col justify-between flex-1">
-                  <div>
-                    {/* Category Tags */}
-                    <div className="flex flex-wrap gap-2 mb-4">
-                      {project.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 font-mono text-[10px] font-bold text-amber-300"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-
-                    <h3 className="font-serif text-2xl sm:text-3xl font-black text-white group-hover:text-amber-300 transition-colors">
-                      {project.title}
-                    </h3>
-
-                    <p className="mt-3 font-sans text-xs sm:text-sm text-slate-300 leading-relaxed font-medium">
-                      {project.description}
-                    </p>
-                  </div>
-
-                  {/* Card Action Strip */}
-                  <div className="mt-8 pt-6 border-t border-slate-800/80 flex items-center justify-between">
-                    <button
-                      type="button"
-                      onClick={() => setSelectedProject(project)}
-                      className="group/btn inline-flex items-center gap-2.5 rounded-xl border border-[#fce89f]/60 bg-gradient-to-r from-[#b8860b] via-[#e2b755] to-[#996515] px-6 py-2.5 font-mono text-xs font-black uppercase tracking-wider text-[#140e04] shadow-[0_0_15px_rgba(212,175,55,0.4)] transition-all hover:shadow-[0_0_25px_rgba(212,175,55,0.7)] cursor-pointer"
-                    >
-                      <span>View Project</span>
-                      <ArrowUpRight className="h-4 w-4 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
-                    </button>
-
-                    <span className="font-mono text-[11px] text-slate-400 uppercase tracking-widest hidden sm:inline font-bold">
-                      Case Study 0{project.number}
-                    </span>
+                  {/* Clean Pill Tags */}
+                  <div className="flex flex-wrap items-center gap-1.5 pl-8 sm:pl-0 shrink-0">
+                    {project.tags.slice(0, 2).map((tag) => (
+                      <span
+                        key={tag}
+                        className={`rounded-full border px-2.5 py-0.5 font-mono text-[9px] tracking-wider uppercase transition-colors ${isActive
+                            ? 'border-[#d4af37]/45 bg-[#d4af37]/15 text-[#fce89f]'
+                            : 'border-white/10 bg-white/[0.03] text-slate-400'
+                          }`}
+                      >
+                        {tag}
+                      </span>
+                    ))}
                   </div>
                 </div>
-              </SpatialCard3D>
-            ))}
+              );
+            })}
+          </div>
+
+          {/* Right Column: Sticky Framed Project Viewport (Exact Video 00:27-00:29 Preview Frame) */}
+          <div className="lg:col-span-6 lg:sticky lg:top-28">
+            <div
+              onClick={() => setSelectedProject(activeProject)}
+              className="group relative h-[320px] sm:h-[420px] w-full overflow-hidden rounded-3xl border border-white/10 bg-[#090b10] shadow-[0_30px_80px_rgba(0,0,0,0.9)] cursor-pointer"
+            >
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeProject.id}
+                  initial={{ opacity: 0, scale: 1.04 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.98 }}
+                  transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                  className="absolute inset-0"
+                >
+                  <img
+                    src={activeProject.image}
+                    alt={activeProject.title}
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 brightness-90"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#040507] via-[#040507]/35 to-transparent" />
+                </motion.div>
+              </AnimatePresence>
+
+              {/* Top Overlay Strip */}
+              <div className="relative z-10 p-5 sm:p-7 flex items-center justify-between">
+                <span className="rounded-full border border-white/15 bg-black/70 backdrop-blur-md px-3.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-[#fce89f] uppercase">
+                  {activeProject.client}
+                </span>
+
+                <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black/70 backdrop-blur-md text-white transition-all group-hover:border-[#fce89f] group-hover:bg-[#d4af37] group-hover:text-black">
+                  <ArrowUpRight className="h-4 w-4" />
+                </span>
+              </div>
+
+              {/* Bottom Editorial Caption inside Preview */}
+              <div className="absolute bottom-0 left-0 right-0 z-10 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                  <div className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#e2b755] mb-1.5">
+                    <Sparkles className="h-3 w-3" />
+                    <span>{activeProject.impactMetric}</span>
+                  </div>
+                  <h4 className="font-display text-xl sm:text-2xl font-medium text-white leading-tight">
+                    {activeProject.title}
+                  </h4>
+                </div>
+
+                <span className="shrink-0 font-mono text-[11px] font-semibold text-[#fce89f] uppercase tracking-wider group-hover:underline">
+                  View Case Study &rarr;
+                </span>
+              </div>
+            </div>
           </div>
         </div>
-      )}
+      </div>
 
-      {/* ================= INTERACTIVE CASE STUDY MODAL ================= */}
+      {/* ================= CASE STUDY DETAIL MODAL ================= */}
       <AnimatePresence>
         {selectedProject && (
           <div
             data-lenis-prevent="true"
             className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 overflow-hidden overscroll-contain"
           >
-            {/* Backdrop */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -414,22 +344,21 @@ export default function ProjectsSection() {
               className="fixed inset-0 bg-black/85 backdrop-blur-md"
             />
 
-            {/* Modal Box */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              initial={{ opacity: 0, scale: 0.96, y: 18 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              transition={{ duration: 0.3, ease: 'easeOut' }}
+              exit={{ opacity: 0, scale: 0.96, y: 18 }}
+              transition={{ duration: 0.28, ease: 'easeOut' }}
               data-lenis-prevent="true"
-              className="relative z-10 w-full max-w-3xl overflow-hidden rounded-3xl border border-amber-500/35 bg-[#0c0e14] shadow-[0_25px_80px_rgba(0,0,0,0.95)] max-h-[88vh] flex flex-col text-white overscroll-contain"
+              className="relative z-10 w-full max-w-3xl overflow-hidden rounded-3xl border border-[#d4af37]/30 bg-[#090b10] shadow-[0_30px_90px_rgba(0,0,0,0.95)] max-h-[88vh] flex flex-col text-white overscroll-contain"
             >
               {/* Modal Header */}
-              <div className="shrink-0 flex items-center justify-between border-b border-slate-800 bg-[#090b10] px-6 py-4.5">
+              <div className="shrink-0 flex items-center justify-between border-b border-white/[0.08] bg-[#06070a] px-6 py-4">
                 <div className="flex items-center gap-3">
-                  <span className="font-mono text-xs font-black text-amber-300 bg-amber-500/10 border border-amber-400/40 rounded-lg px-2.5 py-1">
+                  <span className="font-mono text-xs font-bold text-[#fce89f] bg-[#d4af37]/15 border border-[#d4af37]/35 rounded-lg px-2.5 py-1">
                     {selectedProject.number}
                   </span>
-                  <span className="font-mono text-xs font-black uppercase tracking-wider text-slate-200">
+                  <span className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-300">
                     {selectedProject.client}
                   </span>
                 </div>
@@ -437,125 +366,102 @@ export default function ProjectsSection() {
                 <button
                   type="button"
                   onClick={() => setSelectedProject(null)}
-                  className="cursor-pointer"
-                  aria-label="Close modal"
+                  aria-label="Close case study"
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/5 text-slate-300 hover:border-[#fce89f] hover:text-white cursor-pointer"
                 >
-                  <GoldIconPod
-                    icon={X}
-                    size="sm"
-                    hudCorners={false}
-                    className="!h-8 !w-8 border-slate-800 bg-[#10131c] hover:border-amber-400"
-                  />
+                  <X className="h-4 w-4" />
                 </button>
               </div>
 
-              {/* Modal Body (Scrollable Container with Lenis Prevent) */}
+              {/* Scrollable Content */}
               <div
                 data-lenis-prevent="true"
                 className="p-6 sm:p-8 overflow-y-auto space-y-6 flex-1 overscroll-contain"
               >
-                <div className="relative h-60 sm:h-72 w-full overflow-hidden rounded-2xl border border-slate-800">
+                <div className="relative h-56 sm:h-72 w-full overflow-hidden rounded-2xl border border-white/10">
                   <img
                     src={selectedProject.image}
                     alt={selectedProject.title}
                     className="h-full w-full object-cover"
                   />
-                  <div className="absolute bottom-4 left-4 rounded-xl border border-amber-400/40 bg-black/90 px-4 py-2 font-mono text-xs font-bold text-amber-300">
+                  <div className="absolute bottom-4 left-4 rounded-full border border-[#d4af37]/40 bg-black/85 px-4 py-1.5 font-mono text-xs font-semibold text-[#fce89f]">
                     Impact: {selectedProject.impactMetric}
                   </div>
                 </div>
 
                 <div>
-                  <h3 className="font-serif text-2xl sm:text-3xl font-black text-white">
+                  <h3 className="font-display text-2xl sm:text-3xl font-medium text-white">
                     {selectedProject.title}
                   </h3>
-                  <p className="mt-3 text-sm text-slate-300 font-sans leading-relaxed font-medium">
+                  <p className="mt-3 font-sans text-sm text-slate-300 leading-relaxed">
                     {selectedProject.description}
                   </p>
                 </div>
 
-                {/* Challenge & Solution Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="rounded-2xl border border-slate-800 bg-[#10131c] p-5">
-                    <div className="font-mono text-xs font-black uppercase text-amber-400 mb-2">
-                      The Challenge:
+                  <div className="rounded-2xl border border-white/[0.07] bg-white/[0.02] p-5">
+                    <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#e2b755] mb-2">
+                      The Challenge
                     </div>
-                    <p className="text-xs text-slate-300 leading-relaxed font-sans font-medium">
+                    <p className="text-xs text-slate-300 leading-relaxed">
                       {selectedProject.challenge}
                     </p>
                   </div>
 
-                  <div className="rounded-2xl border border-slate-800 bg-[#10131c] p-5">
-                    <div className="font-mono text-xs font-black uppercase text-amber-400 mb-2">
-                      Our Architectural Solution:
+                  <div className="rounded-2xl border border-white/[0.07] bg-white/[0.02] p-5">
+                    <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#e2b755] mb-2">
+                      Architectural Solution
                     </div>
-                    <p className="text-xs text-slate-300 leading-relaxed font-sans font-medium">
+                    <p className="text-xs text-slate-300 leading-relaxed">
                       {selectedProject.solution}
                     </p>
                   </div>
                 </div>
 
-                {/* Measurable Results */}
-                <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-5">
-                  <div className="font-mono text-xs font-black uppercase text-amber-300 mb-3 flex items-center gap-2.5">
-                    <GoldIconPod
-                      icon={TrendingUp}
-                      size="xs"
-                      hudCorners={false}
-                      className="!h-6 !w-6 border-amber-400/50 bg-amber-500/20"
-                    />
-                    <span>Measurable Outcomes &amp; Benchmarks</span>
+                <div className="rounded-2xl border border-[#d4af37]/25 bg-[#d4af37]/[0.06] p-5">
+                  <div className="font-mono text-xs font-bold uppercase tracking-wider text-[#fce89f] mb-3 flex items-center gap-2">
+                    <TrendingUp className="h-4 w-4 text-[#e2b755]" />
+                    <span>Measurable Business Outcomes</span>
                   </div>
-                  <div className="space-y-2.5">
-                    {selectedProject.results.map((result) => (
-                      <div
-                        key={result}
-                        className="flex items-center gap-2.5 text-xs font-sans text-slate-200 font-medium"
-                      >
-                        <GoldIconPod
-                          icon={CheckCircle2}
-                          size="xs"
-                          hudCorners={false}
-                          interactive={false}
-                          className="!h-4 !w-4 !rounded-md border-amber-400/50 bg-amber-500/10 shadow-[0_0_8px_rgba(245,158,11,0.25)]"
-                        />
-                        <span>{result}</span>
+                  <div className="space-y-2">
+                    {selectedProject.results.map((res) => (
+                      <div key={res} className="flex items-center gap-2.5 text-xs text-slate-200">
+                        <CheckCircle2 className="h-4 w-4 text-[#e2b755] shrink-0" />
+                        <span>{res}</span>
                       </div>
                     ))}
                   </div>
                 </div>
 
-                {/* Tech Stack Chips */}
                 <div>
-                  <div className="font-mono text-xs font-bold uppercase text-slate-400 mb-2.5">
-                    Technology Stack:
+                  <div className="font-mono text-[11px] uppercase tracking-wider text-slate-400 mb-2">
+                    Technology Stack
                   </div>
                   <div className="flex flex-wrap gap-2">
-                    {selectedProject.stack.map((item) => (
+                    {selectedProject.stack.map((tech) => (
                       <span
-                        key={item}
-                        className="rounded-lg border border-slate-800 bg-[#10131c] px-3 py-1 font-mono text-xs font-bold text-amber-300"
+                        key={tech}
+                        className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-[11px] text-[#fce89f]"
                       >
-                        {item}
+                        {tech}
                       </span>
                     ))}
                   </div>
                 </div>
               </div>
 
-              {/* Modal Footer */}
-              <div className="shrink-0 border-t border-slate-800 bg-[#090b10] px-6 py-4 flex flex-wrap items-center justify-between gap-4">
-                <span className="font-mono text-xs text-slate-400 font-medium">
-                  Ready to engineer a similar digital flagship?
+              {/* Footer */}
+              <div className="shrink-0 border-t border-white/[0.08] bg-[#06070a] px-6 py-4 flex items-center justify-between gap-4">
+                <span className="font-mono text-[11px] text-slate-400 hidden sm:inline">
+                  Ready to engineer your flagship platform?
                 </span>
-
                 <button
                   type="button"
                   onClick={() => {
                     setSelectedProject(null);
-                    document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
+                    scrollToContact();
                   }}
-                  className="rounded-xl border border-[#fce89f]/60 bg-gradient-to-r from-[#b8860b] via-[#e2b755] to-[#996515] px-6 py-2.5 font-mono text-xs font-black uppercase tracking-wider text-[#140e04] shadow-[0_0_15px_rgba(212,175,55,0.4)] cursor-pointer"
+                  className="rounded-full bg-gradient-to-r from-[#b8860b] via-[#e2b755] to-[#996515] px-6 py-2.5 font-sans text-xs font-bold uppercase tracking-wider text-[#140e04] shadow-[0_0_20px_rgba(212,175,55,0.4)] cursor-pointer"
                 >
                   Start Similar Project &rarr;
                 </button>
@@ -564,9 +470,6 @@ export default function ProjectsSection() {
           </div>
         )}
       </AnimatePresence>
-
-      {/* Bottom Hairline Gradient Divider */}
-      <div className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-amber-500/30 to-transparent" />
     </section>
   );
 }

@@ -1,67 +1,40 @@
 import React, { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import gsap from 'gsap';
-import {
-  ArrowRight,
-  Sparkles,
-  Compass,
-} from 'lucide-react';
-import GoldIconPod from './common/GoldIconPod';
+import { ArrowRight } from 'lucide-react';
 
 const METRICS = [
-  { value: '300+', label: 'Deployments' },
-  { value: '<0.8s', label: 'Core Vitals' },
-  { value: '4.9★', label: 'Trust Rating' },
+  { value: '300+', label: 'Platforms\nDeployed' },
+  { value: '<0.8s', label: 'Core Web\nVitals' },
+  { value: '4.9★', label: 'Client\nSatisfaction' },
 ];
 
 export default function HeroSection() {
   const heroRef = useRef(null);
-  const badgeRef = useRef(null);
-  const titleRef = useRef(null);
-  const subtitleRef = useRef(null);
-  const buttonsRef = useRef(null);
-  const metricsRef = useRef(null);
-  const rightTelemetryRef = useRef(null);
+  const line1Ref = useRef(null);
+  const line2Ref = useRef(null);
+  const bottomBarRef = useRef(null);
 
-  // GSAP Cinematic Entrance Sequence
   useEffect(() => {
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' }, delay: 0.75 });
 
       tl.fromTo(
-        badgeRef.current,
-        { opacity: 0, y: 15 },
-        { opacity: 1, y: 0, duration: 0.7, delay: 0.1 }
+        line1Ref.current,
+        { opacity: 0, y: 36 },
+        { opacity: 1, y: 0, duration: 0.9 }
       )
         .fromTo(
-          titleRef.current,
-          { opacity: 0, y: 30 },
+          line2Ref.current,
+          { opacity: 0, y: 36 },
           { opacity: 1, y: 0, duration: 0.9 },
-          '-=0.4'
+          '-=0.68'
         )
         .fromTo(
-          subtitleRef.current,
-          { opacity: 0, y: 20 },
-          { opacity: 1, y: 0, duration: 0.8 },
-          '-=0.6'
-        )
-        .fromTo(
-          buttonsRef.current,
-          { opacity: 0, y: 15 },
-          { opacity: 1, y: 0, duration: 0.7 },
-          '-=0.5'
-        )
-        .fromTo(
-          metricsRef.current,
-          { opacity: 0, y: 15 },
-          { opacity: 1, y: 0, duration: 0.7 },
-          '-=0.5'
-        )
-        .fromTo(
-          rightTelemetryRef.current,
-          { opacity: 0, scale: 0.9 },
-          { opacity: 1, scale: 1, duration: 0.9 },
-          '-=0.5'
+          bottomBarRef.current,
+          { opacity: 0, y: 24 },
+          { opacity: 1, y: 0, duration: 0.85 },
+          '-=0.55'
         );
     }, heroRef);
 
@@ -69,154 +42,85 @@ export default function HeroSection() {
   }, []);
 
   const scrollToSection = (selector) => {
-    document.querySelector(selector)?.scrollIntoView({ behavior: 'smooth' });
+    const target = document.querySelector(selector);
+    if (!target) return;
+    if (window.__lenis) {
+      window.__lenis.scrollTo(target, { duration: 1.15 });
+    } else {
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
   };
 
   return (
     <section
       ref={heroRef}
       id="home"
-      className="relative min-h-[90vh] lg:min-h-screen text-white pt-24 sm:pt-36 pb-28 sm:pb-32 lg:pb-20 px-4 sm:px-10 lg:px-16 overflow-hidden flex items-center justify-center"
+      className="relative min-h-screen w-full text-white pt-28 sm:pt-32 pb-10 sm:pb-14 px-5 sm:px-10 lg:px-16 flex flex-col justify-between overflow-hidden"
     >
-      <div className="relative z-10 mx-auto max-w-7xl w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
+      {/* Top Spacer so headline floats effortlessly across middle depth over 3D Neural Sphere */}
+      <div className="h-8 sm:h-12" />
 
-          {/* ================= LEFT COLUMN: HERO NARRATIVE ================= */}
-          <div className="lg:col-span-7 flex flex-col justify-center text-center lg:text-left relative z-20">
-
-            {/* Agency Badge */}
-            <div ref={badgeRef} className="inline-flex items-center justify-center lg:justify-start gap-2.5 mb-5 sm:mb-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/40 bg-[#0e1017] px-3.5 py-1 sm:px-4 sm:py-1.5 shadow-[0_0_15px_rgba(245,158,11,0.2)]">
-                <img
-                  src="/images/web-mission-emblem-transparent.png"
-                  alt="Web Mission Crest"
-                  className="h-4 w-4 object-contain drop-shadow-[0_0_6px_rgba(251,191,36,0.7)]"
-                />
-                <span className="font-mono text-[10px] sm:text-[11px] font-bold tracking-widest text-amber-300 uppercase">
-                  EST. 2017 • 3D SPATIAL SOFTWARE AGENCY
-                </span>
-              </div>
-            </div>
-
-            {/* Large Cinematic Headline */}
-            <h1
-              ref={titleRef}
-              className="font-serif text-3xl sm:text-5xl md:text-6xl lg:text-[5.2rem] font-black leading-[1.08] sm:leading-[1.03] tracking-tight text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.95)]"
+      {/* Center-Left Editorial Asymmetric Headline Floating Over the 3D Sparkle Sphere */}
+      <div className="relative z-10 mx-auto max-w-[1380px] w-full my-auto py-8 sm:py-12 pointer-events-none">
+        <div className="max-w-5xl mx-auto lg:mx-0 lg:ml-[8%]">
+          <h1 className="font-display tracking-tight leading-[1.06] select-none">
+            <span
+              ref={line1Ref}
+              className="block text-3xl sm:text-5xl md:text-6xl lg:text-[4.65rem] font-light text-white/90 drop-shadow-[0_6px_30px_rgba(0,0,0,0.9)]"
             >
-              We Build{' '}
-              <span className="block mt-1 sm:mt-2 bg-gradient-to-r from-[#fce89f] via-[#d4af37] to-[#aa771c] bg-clip-text text-transparent drop-shadow-[0_0_25px_rgba(212,175,55,0.45)]">
-                Digital Experiences
-              </span>
-              <span className="block mt-1 sm:mt-2 text-slate-100 font-sans tracking-tight font-extrabold drop-shadow-[0_2px_15px_rgba(0,0,0,0.95)]">
+              We Build Digital
+            </span>
+
+            <span
+              ref={line2Ref}
+              className="block mt-1.5 sm:mt-2 pl-4 sm:pl-16 md:pl-28 lg:pl-44 text-3xl sm:text-5xl md:text-6xl lg:text-[4.85rem] font-semibold tracking-tight text-white drop-shadow-[0_6px_35px_rgba(0,0,0,0.95)]"
+            >
+              Experiences{' '}
+              <span className="bg-gradient-to-r from-[#fff2be] via-[#e2b755] to-[#d4af37] bg-clip-text text-transparent drop-shadow-[0_0_25px_rgba(212,175,55,0.3)]">
                 That Inspire.
               </span>
-            </h1>
-
-            {/* Professional Subtitle */}
-            <p
-              ref={subtitleRef}
-              className="mt-4 sm:mt-6 text-sm sm:text-base md:text-lg text-slate-200 font-sans font-medium leading-relaxed max-w-xl mx-auto lg:mx-0 drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]"
-            >
-              Web Mission is a specialized web development and digital marketing agency based in Chennai. We engineer bespoke full-stack applications, conversion-driven funnels, and real-time 3D spatial web experiences tailored to scale visionary enterprises.
-            </p>
-
-            {/* Action Buttons: Explore Projects & Contact Us */}
-            <div
-              ref={buttonsRef}
-              className="mt-7 sm:mt-9 flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3 sm:gap-5"
-            >
-              {/* Primary 24K Gold Button (Web Mission Logo Palette) */}
-              <motion.button
-                type="button"
-                onClick={() => scrollToSection('#projects')}
-                whileHover={{ scale: 1.03, y: -2 }}
-                whileTap={{ scale: 0.98 }}
-                className="group relative inline-flex items-center justify-center gap-3 overflow-hidden rounded-xl border border-[#fce89f]/60 bg-gradient-to-r from-[#b8860b] via-[#e2b755] to-[#996515] px-6 sm:px-7 py-3 sm:py-3.5 font-mono text-xs sm:text-sm font-black tracking-wider uppercase text-[#140e04] shadow-[0_0_25px_rgba(212,175,55,0.45)] transition-all hover:shadow-[0_0_35px_rgba(212,175,55,0.7)] cursor-pointer"
-              >
-                <span className="relative z-10 flex items-center gap-2">
-                  <span>Explore Projects</span>
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </span>
-                <div className="absolute inset-0 bg-gradient-to-r from-white/30 via-transparent to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
-              </motion.button>
-
-              {/* Secondary Obsidian Dark Outline Button */}
-              <motion.button
-                type="button"
-                onClick={() => scrollToSection('#contact')}
-                whileHover={{ scale: 1.03, y: -2 }}
-                whileTap={{ scale: 0.98 }}
-                className="group inline-flex items-center justify-center gap-2.5 rounded-xl border border-amber-500/40 bg-[#0c0e14] px-6 sm:px-7 py-3 sm:py-3.5 font-mono text-xs sm:text-sm font-bold tracking-wider uppercase text-slate-200 shadow-[0_4px_20px_rgba(0,0,0,0.6)] transition-all hover:border-amber-400 hover:text-amber-300 hover:bg-amber-500/10 cursor-pointer active:translate-x-0.5 active:translate-y-0.5"
-              >
-                <GoldIconPod
-                  icon={Sparkles}
-                  size="xs"
-                  hudCorners={false}
-                  interactive={false}
-                  className="!h-5 !w-5 !rounded-md border-amber-400/50 bg-amber-500/15"
-                />
-                <span>Contact Us</span>
-              </motion.button>
-            </div>
-
-            {/* Metrics Telemetry Grid */}
-            <div
-              ref={metricsRef}
-              className="mt-9 sm:mt-12 pt-6 sm:pt-8 border-t border-slate-800/80 grid grid-cols-3 gap-2 sm:gap-4 max-w-lg mx-auto lg:mx-0"
-            >
-              {METRICS.map((metric) => (
-                <div key={metric.label} className="flex flex-col">
-                  <span className="font-serif text-xl sm:text-2xl md:text-3xl font-black bg-gradient-to-r from-[#fce89f] via-[#d4af37] to-[#aa771c] bg-clip-text text-transparent drop-shadow-[0_0_10px_rgba(212,175,55,0.4)]">
-                    {metric.value}
-                  </span>
-                  <span className="mt-0.5 sm:mt-1 font-mono text-[9px] sm:text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-                    {metric.label}
-                  </span>
-                </div>
-              ))}
-            </div>
-
-          </div>
-
-          {/* ================= RIGHT COLUMN: RESPONSIVE 3D SPATIAL STAGE ================= */}
-          <div
-            ref={rightTelemetryRef}
-            className="lg:col-span-5 flex flex-col items-center lg:items-end justify-start pointer-events-none relative mt-6 sm:mt-8 lg:mt-0"
-          >
-            {/* Top Spatial Status Pill */}
-            <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/35 bg-[#090b10] px-3 py-1 sm:px-3.5 sm:py-1.5 shadow-[0_0_20px_rgba(0,0,0,0.8)]">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400 shadow-[0_0_8px_#34d399]" />
-              </span>
-              <span className="font-mono text-[9px] sm:text-[10px] font-black tracking-wider text-amber-300 uppercase">
-                SHAPE 01 • SPATIAL CORE
-              </span>
-            </div>
-
-            {/* Dedicated 3D Sparkle Stage Height Window (houses the 3D Sparkle perfectly centered in view) */}
-            <div className="h-36 sm:h-44 lg:h-64 w-full" aria-hidden="true" />
-
-            {/* Interactive Touch / Cursor Hint — Pinned cleanly DIRECTLY BELOW the 3D Sparkle with zero overlap */}
-            <div className="inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-[#090b10] px-3.5 py-1.5 sm:px-4 sm:py-2 shadow-[0_0_20px_rgba(0,0,0,0.85)] text-slate-300 font-mono text-[9px] sm:text-[10px] font-bold pointer-events-auto">
-              <GoldIconPod
-                icon={Compass}
-                size="xs"
-                hudCorners={false}
-                interactive={false}
-                className="!h-5 !w-5 !rounded-md border-amber-400/50 bg-amber-500/15"
-                iconClassName="animate-spin [animation-duration:10s]"
-              />
-              <span className="hidden sm:inline">MOVE CURSOR / TOUCH TO INTERACT</span>
-              <span className="sm:hidden">TOUCH TO INTERACT</span>
-            </div>
-          </div>
-
+            </span>
+          </h1>
         </div>
       </div>
 
-      {/* Hairline Divider */}
-      <div className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-amber-500/30 to-transparent" />
+      {/* Bottom Split Anchor Strip: Description + CTA Left | Editorial 3-Metric Strip Right */}
+      <div
+        ref={bottomBarRef}
+        className="relative z-10 mx-auto max-w-[1380px] w-full grid grid-cols-1 lg:grid-cols-12 items-end gap-8 lg:gap-10 pt-8"
+      >
+        {/* Bottom-Left Narrative & Pill Action */}
+        <div className="lg:col-span-5 flex flex-col items-start gap-5">
+          <p className="max-w-md font-sans text-xs sm:text-sm text-slate-300/90 font-normal leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
+            Empowering businesses online since 2017 from Chennai. We engineer bespoke full-stack applications, growth funnels, and real-time 3D web flagships.
+          </p>
+
+          <motion.button
+            type="button"
+            onClick={() => scrollToSection('#contact')}
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.98 }}
+            className="inline-flex items-center gap-3 rounded-full border border-[#d4af37]/50 bg-gradient-to-r from-[#2c210e] via-[#4a3714] to-[#1a140b] px-6 py-2.5 sm:py-3 font-sans text-xs sm:text-[13px] font-medium text-[#fce89f] shadow-[0_0_25px_rgba(212,175,55,0.28)] transition-all hover:border-[#fce89f]/80 hover:shadow-[0_0_35px_rgba(212,175,55,0.5)] cursor-pointer group"
+          >
+            <span>Start Your Project</span>
+            <ArrowRight className="h-3.5 w-3.5 text-[#fce89f] transition-transform group-hover:translate-x-1" />
+          </motion.button>
+        </div>
+
+        {/* Bottom-Right Minimal Editorial Telemetry Metrics (No Heavy Box Borders) */}
+        <div className="lg:col-span-7 flex flex-wrap items-center justify-start lg:justify-end gap-7 sm:gap-12 lg:gap-14">
+          {METRICS.map((metric) => (
+            <div key={metric.value} className="flex items-center gap-3">
+              <span className="font-display text-2xl sm:text-3xl md:text-4xl font-normal tracking-tight bg-gradient-to-b from-white via-[#fce89f] to-[#d4af37] bg-clip-text text-transparent">
+                {metric.value}
+              </span>
+              <span className="whitespace-pre-line font-sans text-[10px] sm:text-[11px] font-normal text-slate-400 leading-tight tracking-wide">
+                {metric.label}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }
