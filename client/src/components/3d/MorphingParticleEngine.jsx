@@ -44,15 +44,15 @@ function ParticlesMesh({ mousePosRef }) {
     const isTablet = width >= 768 && width < 1024;
     const isSmallDesktop = width >= 1024 && width < 1340;
 
-    const heroBaseScale = isSmallMobile ? 0.46 : isMobile ? 0.54 : isTablet ? 0.74 : isSmallDesktop ? 0.92 : 1.02;
-    const servicesBaseScale = isSmallMobile ? 0.38 : isMobile ? 0.44 : isTablet ? 0.58 : isSmallDesktop ? 0.62 : 0.70;
+    const heroBaseScale = isSmallMobile ? 0.52 : isMobile ? 0.56 : isTablet ? 0.74 : isSmallDesktop ? 0.92 : 1.02;
+    const servicesBaseScale = isSmallMobile ? 0.42 : isMobile ? 0.46 : isTablet ? 0.58 : isSmallDesktop ? 0.62 : 0.70;
     const targetScale = heroBaseScale + (servicesBaseScale - heroBaseScale) * heroExit;
 
-    const targetPointSize = isSmallMobile ? 0.032 : isMobile ? 0.038 : isTablet ? 0.044 : isSmallDesktop ? 0.046 : 0.050;
+    const targetPointSize = isSmallMobile ? 0.046 : isMobile ? 0.048 : isTablet ? 0.046 : isSmallDesktop ? 0.046 : 0.050;
 
     if (pointsRef.current.material) {
       pointsRef.current.material.size = targetPointSize;
-      const baseOpacity = isMobile ? 0.85 : 0.94;
+      const baseOpacity = isMobile ? 0.92 : 0.94;
       pointsRef.current.material.opacity = Math.max(0, baseOpacity * (1 - postFade));
     }
 
@@ -117,7 +117,7 @@ function ParticlesMesh({ mousePosRef }) {
 
     const targetY = (!isMobile && !isTablet)
       ? (0.06 * (1 - heroExit) - 0.18 * heroExit) + postFade * 1.15
-      : (isMobile ? (0.05 * (1 - heroExit) + 0.34 * heroExit) + postFade * 0.9 : 0.1 * (1 - heroExit) + 0.25 * heroExit + postFade * 1.0);
+      : (isMobile ? (0.68 * (1 - heroExit) + 0.34 * heroExit) + postFade * 0.9 : 0.28 * (1 - heroExit) + 0.25 * heroExit + postFade * 1.0);
 
     const targetZ = isMobile ? -0.9 : 0;
 
@@ -202,8 +202,9 @@ export default function MorphingParticleEngine() {
 
         const wmEl = document.getElementById('wm-hero-watermark');
         if (wmEl) {
+          const baseOffsetY = window.innerWidth < 640 ? -vh * 0.165 : -24;
           wmEl.style.opacity = String(Math.max(0, 1 - heroExit * 1.4));
-          wmEl.style.transform = `translate3d(0, ${-heroExit * 40}px, 0)`;
+          wmEl.style.transform = `translate3d(0, ${baseOffsetY - heroExit * 40}px, 0)`;
         }
       }
 
@@ -218,6 +219,7 @@ export default function MorphingParticleEngine() {
     window.addEventListener('touchstart', handleTouch, { passive: true });
     window.addEventListener('touchmove', handleTouch, { passive: true });
     window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll, { passive: true });
     handleScroll();
 
     return () => {
@@ -225,6 +227,7 @@ export default function MorphingParticleEngine() {
       window.removeEventListener('touchstart', handleTouch);
       window.removeEventListener('touchmove', handleTouch);
       window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
     };
   }, []);
 
@@ -236,14 +239,14 @@ export default function MorphingParticleEngine() {
       {/* Fixed Obsidian Background Layer Behind Everything */}
       <div className="fixed inset-0 -z-20 bg-[#040507]" />
 
-      {/* Colossal Architectural Watermark Behind Sphere — Centered & Responsive with Full Mobile Margin so W & N never clip! */}
+      {/* Colossal Architectural Watermark Behind Sphere — Lifted above mobile headline cleanly so WEB MISSION & sparkles shine unobscured */}
       <div
         id="wm-hero-watermark"
-        className="pointer-events-none fixed inset-0 -z-10 flex items-center justify-center px-5 sm:px-8 overflow-hidden select-none transition-opacity duration-300 -translate-y-2 sm:-translate-y-6"
+        className="pointer-events-none fixed inset-0 -z-10 flex items-center justify-center px-5 sm:px-8 overflow-hidden select-none transition-opacity duration-300"
       >
         <span
-          style={{ WebkitTextStroke: '1px rgba(255, 255, 255, 0.12)' }}
-          className="font-display text-[11.2vw] sm:text-[11.8vw] lg:text-[11.2rem] font-semibold tracking-[0.03em] sm:tracking-[0.07em] bg-gradient-to-b from-white/[0.22] via-slate-200/[0.14] to-slate-400/[0.08] bg-clip-text text-transparent uppercase whitespace-nowrap leading-none text-center"
+          style={{ WebkitTextStroke: '1px rgba(255, 255, 255, 0.14)' }}
+          className="font-display text-[11vw] sm:text-[11.8vw] lg:text-[11.2rem] font-semibold tracking-[0.03em] sm:tracking-[0.07em] bg-gradient-to-b from-white/[0.24] via-slate-200/[0.15] to-slate-400/[0.08] bg-clip-text text-transparent uppercase whitespace-nowrap leading-none text-center"
         >
           WEB MISSION
         </span>

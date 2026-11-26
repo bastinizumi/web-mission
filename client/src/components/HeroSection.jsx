@@ -55,25 +55,25 @@ export default function HeroSection() {
     <section
       ref={heroRef}
       id="home"
-      className="relative min-h-screen w-full text-white pt-28 sm:pt-32 pb-10 sm:pb-14 px-5 sm:px-10 lg:px-16 flex flex-col justify-between overflow-hidden"
+      className="relative min-h-[100dvh] w-full text-white pt-24 sm:pt-32 pb-7 sm:pb-14 px-5 sm:px-10 lg:px-16 flex flex-col justify-end sm:justify-between overflow-hidden"
     >
-      {/* Top Spacer so headline floats effortlessly across middle depth over 3D Neural Sphere */}
-      <div className="h-8 sm:h-12" />
+      {/* Dedicated Upper Stage Window on Mobile so 3D Sparkle Sphere + WEB MISSION Watermark sit completely unobstructed */}
+      <div className="h-[34vh] sm:h-12 shrink-0" />
 
-      {/* Center-Left Editorial Asymmetric Headline Floating Over the 3D Sparkle Sphere */}
-      <div className="relative z-10 mx-auto max-w-[1380px] w-full my-auto py-8 sm:py-12 pointer-events-none">
+      {/* Headline — Below Sphere on Mobile (Zero Watermark/Headline Overlap), Floating Center-Left on Desktop */}
+      <div className="relative z-10 mx-auto max-w-[1380px] w-full sm:my-auto py-3 sm:py-12 pointer-events-none">
         <div className="max-w-5xl mx-auto lg:mx-0 lg:ml-[8%]">
-          <h1 className="font-display tracking-tight leading-[1.06] select-none">
+          <h1 className="font-display tracking-tight leading-[1.08] sm:leading-[1.06] select-none">
             <span
               ref={line1Ref}
-              className="block text-3xl sm:text-5xl md:text-6xl lg:text-[4.65rem] font-light text-white/90 drop-shadow-[0_6px_30px_rgba(0,0,0,0.9)]"
+              className="block text-[1.72rem] sm:text-5xl md:text-6xl lg:text-[4.65rem] font-light text-white/90 drop-shadow-[0_6px_30px_rgba(0,0,0,0.9)]"
             >
               We Build Digital
             </span>
 
             <span
               ref={line2Ref}
-              className="block mt-1.5 sm:mt-2 pl-4 sm:pl-16 md:pl-28 lg:pl-44 text-3xl sm:text-5xl md:text-6xl lg:text-[4.85rem] font-semibold tracking-tight text-white drop-shadow-[0_6px_35px_rgba(0,0,0,0.95)]"
+              className="block mt-1 sm:mt-2 pl-0 sm:pl-16 md:pl-28 lg:pl-44 text-[1.72rem] sm:text-5xl md:text-6xl lg:text-[4.85rem] font-semibold tracking-tight text-white drop-shadow-[0_6px_35px_rgba(0,0,0,0.95)]"
             >
               Experiences{' '}
               <span className="bg-gradient-to-r from-[#fff2be] via-[#e2b755] to-[#d4af37] bg-clip-text text-transparent drop-shadow-[0_0_25px_rgba(212,175,55,0.3)]">
@@ -87,10 +87,10 @@ export default function HeroSection() {
       {/* Bottom Split Anchor Strip: Description + CTA Left | Editorial 3-Metric Strip Right */}
       <div
         ref={bottomBarRef}
-        className="relative z-10 mx-auto max-w-[1380px] w-full grid grid-cols-1 lg:grid-cols-12 items-end gap-8 lg:gap-10 pt-8"
+        className="relative z-10 mx-auto max-w-[1380px] w-full grid grid-cols-1 lg:grid-cols-12 items-end gap-6 sm:gap-8 lg:gap-10 pt-3 sm:pt-8"
       >
         {/* Bottom-Left Narrative & Pill Action */}
-        <div className="lg:col-span-5 flex flex-col items-start gap-5">
+        <div className="lg:col-span-5 flex flex-col items-start gap-4 sm:gap-5">
           <p className="max-w-md font-sans text-xs sm:text-sm text-slate-300/90 font-normal leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
             Empowering businesses online since 2017 from Chennai. We engineer bespoke full-stack applications, growth funnels, and real-time 3D web flagships.
           </p>
@@ -107,14 +107,14 @@ export default function HeroSection() {
           </motion.button>
         </div>
 
-        {/* Bottom-Right Minimal Editorial Telemetry Metrics (No Heavy Box Borders) */}
-        <div className="lg:col-span-7 flex flex-wrap items-center justify-start lg:justify-end gap-7 sm:gap-12 lg:gap-14">
+        {/* Bottom-Right Minimal Editorial Telemetry Metrics (Clean 3-Column Row on Mobile, Airy Horizontal on Desktop) */}
+        <div className="lg:col-span-7 grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:items-center sm:justify-end sm:gap-12 lg:gap-14 pt-2 sm:pt-0">
           {METRICS.map((metric) => (
-            <div key={metric.value} className="flex items-center gap-3">
-              <span className="font-display text-2xl sm:text-3xl md:text-4xl font-normal tracking-tight bg-gradient-to-b from-white via-[#fce89f] to-[#d4af37] bg-clip-text text-transparent">
+            <div key={metric.value} className="flex flex-col sm:flex-row sm:items-center gap-0.5 sm:gap-3">
+              <span className="font-display text-xl sm:text-3xl md:text-4xl font-normal tracking-tight bg-gradient-to-b from-white via-[#fce89f] to-[#d4af37] bg-clip-text text-transparent">
                 {metric.value}
               </span>
-              <span className="whitespace-pre-line font-sans text-[10px] sm:text-[11px] font-normal text-slate-400 leading-tight tracking-wide">
+              <span className="whitespace-pre-line font-sans text-[9px] sm:text-[11px] font-normal text-slate-400 leading-tight tracking-wide">
                 {metric.label}
               </span>
             </div>
