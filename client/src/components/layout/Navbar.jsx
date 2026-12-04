@@ -115,30 +115,30 @@ export default function Navbar() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled
-          ? 'bg-[#040507]/80 backdrop-blur-xl border-b border-white/[0.06] py-3.5'
-          : 'bg-transparent py-5 sm:py-6'
+        ? 'bg-[#040507]/80 backdrop-blur-xl border-b border-white/[0.06] py-3.5'
+        : 'bg-transparent py-5 sm:py-6'
         }`}
     >
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16 flex items-center justify-between">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-10 lg:px-16 flex items-center justify-between gap-2">
         {/* Left: Official Web Mission Crest & Clean Wordmark */}
         <a
           href="#home"
           onClick={(e) => handleLinkClick(e, '#home')}
-          className="flex items-center gap-3 sm:gap-3.5 group focus:outline-none"
+          className="flex items-center gap-2.5 sm:gap-3.5 min-w-0 group focus:outline-none"
         >
-          <div className="relative flex h-11 w-11 sm:h-13 sm:w-13 items-center justify-center rounded-xl border border-[#d4af37]/45 bg-[#0b0d12]/90 p-0.5 shadow-[0_0_24px_rgba(212,175,55,0.28)] transition-transform group-hover:scale-105 shrink-0">
+          <div className="relative flex h-10 w-10 sm:h-14 sm:w-14 items-center justify-center rounded-xl border border-[#d4af37]/50 bg-[#0b0d12]/95 p-1 shadow-[0_0_28px_rgba(212,175,55,0.35)] transition-transform group-hover:scale-105 shrink-0">
             <img
               src="/images/web-mission-emblem-transparent.png"
               alt="Web Mission Crest"
-              className="h-full w-full object-contain drop-shadow-[0_0_10px_rgba(252,232,159,0.65)]"
+              className="h-full w-full object-contain drop-shadow-[0_0_12px_rgba(252,232,159,0.75)]"
             />
           </div>
-          <div className="flex flex-col">
-            <span className="font-display text-[15px] sm:text-lg font-bold tracking-[0.14em] text-white uppercase leading-none">
+          <div className="flex flex-col min-w-0">
+            <span className="font-display text-[15px] sm:text-xl font-bold tracking-[0.12em] sm:tracking-[0.14em] text-white uppercase leading-none truncate">
               WEB MISSION
             </span>
-            <span className="mt-1 font-mono text-[8.5px] sm:text-[9.5px] tracking-[0.18em] text-[#e2b755]/90 uppercase leading-none">
-              Empowering Businesses
+            <span className="mt-1 font-mono text-[8px] sm:text-[10px] font-medium tracking-[0.10em] sm:tracking-[0.18em] text-[#fce89f] uppercase leading-none truncate">
+              Empowering Businesses Online
             </span>
           </div>
         </a>
@@ -156,7 +156,7 @@ export default function Navbar() {
                 <a
                   href={item.href}
                   onClick={(e) => handleLinkClick(e, item.href)}
-                  className="inline-flex items-center gap-1.5 font-sans text-xs lg:text-[13px] font-medium tracking-wide text-slate-300 hover:text-[#fce89f] transition-colors py-2"
+                  className="inline-flex items-center gap-1.5 font-sans text-[13px] lg:text-sm font-medium tracking-wide text-slate-100 hover:text-[#fce89f] transition-colors py-2"
                 >
                   <span>{item.label}</span>
                   <ChevronDown
@@ -199,7 +199,7 @@ export default function Navbar() {
                               Atelier Vôtre Spatial
                             </h4>
                           </div>
-                          <span className="mt-3 inline-flex items-center gap-1 font-mono text-[10px] text-slate-400 group-hover/card:text-white">
+                          <span className="mt-3 inline-flex items-center gap-1 font-mono text-[11px] text-slate-200 group-hover/card:text-white">
                             Explore case studies &rarr;
                           </span>
                         </div>
@@ -222,7 +222,7 @@ export default function Navbar() {
                                   <div className="font-display text-xs font-semibold text-white group-hover/item:text-[#fce89f] truncate">
                                     {svc.title}
                                   </div>
-                                  <p className="mt-0.5 text-[10px] text-slate-400 line-clamp-2 leading-snug">
+                                  <p className="mt-0.5 text-[11px] text-slate-300 line-clamp-2 leading-snug">
                                     {svc.desc}
                                   </p>
                                 </div>
@@ -240,7 +240,7 @@ export default function Navbar() {
                 key={item.label}
                 href={item.href}
                 onClick={(e) => handleLinkClick(e, item.href)}
-                className="font-sans text-xs lg:text-[13px] font-medium tracking-wide text-slate-300 hover:text-[#fce89f] transition-colors"
+                className="font-sans text-[13px] lg:text-sm font-medium tracking-wide text-slate-100 hover:text-[#fce89f] transition-colors"
               >
                 {item.label}
               </a>

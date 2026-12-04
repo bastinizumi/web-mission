@@ -58,16 +58,16 @@ export default function TestimonialsSection() {
               <span className="block font-serif text-5xl leading-none text-[#d4af37]/60 select-none mb-5">
                 &ldquo;
               </span>
-              <p className="font-sans text-sm sm:text-base text-slate-200 leading-relaxed">
+              <p className="font-sans text-sm sm:text-base text-slate-100 leading-relaxed">
                 {TESTIMONIALS.featured.quote}
               </p>
             </div>
 
             <div className="mt-8 pt-5 border-t border-white/[0.06]">
-              <div className="font-display text-sm font-medium text-[#fce89f]">
+              <div className="font-display text-[15px] font-semibold text-[#fce89f]">
                 {TESTIMONIALS.featured.author}
               </div>
-              <div className="font-sans text-xs text-slate-500 mt-0.5">
+              <div className="font-sans text-xs sm:text-[13px] text-slate-300 mt-0.5">
                 {TESTIMONIALS.featured.role}
               </div>
             </div>
@@ -84,15 +84,15 @@ export default function TestimonialsSection() {
                 transition={{ duration: 0.65, delay: 0.1 * (idx + 1) }}
                 className="flex-1 rounded-2xl border border-white/[0.08] bg-[#090b10]/90 p-7 sm:p-9 flex flex-col justify-between hover:border-[#d4af37]/35 transition-colors"
               >
-                <p className="font-sans text-sm sm:text-base text-slate-200 leading-relaxed">
+                <p className="font-sans text-sm sm:text-base text-slate-100 leading-relaxed">
                   &ldquo;{item.quote}&rdquo;
                 </p>
 
                 <div className="mt-6 pt-4 border-t border-white/[0.06]">
-                  <div className="font-display text-sm font-medium text-[#fce89f]">
+                  <div className="font-display text-[15px] font-semibold text-[#fce89f]">
                     {item.author}
                   </div>
-                  <div className="font-sans text-xs text-slate-500 mt-0.5">
+                  <div className="font-sans text-xs sm:text-[13px] text-slate-300 mt-0.5">
                     {item.role}
                   </div>
                 </div>

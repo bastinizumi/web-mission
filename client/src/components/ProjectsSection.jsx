@@ -200,7 +200,7 @@ export default function ProjectsSection() {
           </div>
 
           <div className="flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8">
-            <p className="max-w-xs font-sans text-xs sm:text-[13px] text-slate-400 leading-relaxed">
+            <p className="max-w-xs font-sans text-sm text-slate-200 leading-relaxed">
               Proven results, measurable impact—explore how our Chennai studio engineers high-converting digital flagships.
             </p>
 
@@ -230,8 +230,8 @@ export default function ProjectsSection() {
                     setSelectedProject(project);
                   }}
                   className={`group relative flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-5 sm:py-6 px-3 sm:px-4 rounded-xl transition-all duration-300 cursor-pointer ${isActive
-                      ? 'bg-[#d4af37]/[0.07]'
-                      : 'hover:bg-white/[0.03]'
+                    ? 'bg-[#d4af37]/[0.07]'
+                    : 'hover:bg-white/[0.03]'
                     }`}
                 >
                   {/* Active Left 24K Gold Hairline Bar */}
@@ -242,7 +242,7 @@ export default function ProjectsSection() {
 
                   <div className="flex items-center gap-4 sm:gap-5 min-w-0">
                     <span
-                      className={`font-mono text-xs font-semibold tabular-nums transition-colors ${isActive ? 'text-[#fce89f]' : 'text-slate-500'
+                      className={`font-mono text-xs font-semibold tabular-nums transition-colors ${isActive ? 'text-[#fce89f]' : 'text-slate-300'
                         }`}
                     >
                       {project.number}
@@ -250,12 +250,12 @@ export default function ProjectsSection() {
 
                     <div className="min-w-0">
                       <h3
-                        className={`font-display text-base sm:text-xl font-medium tracking-tight truncate transition-colors ${isActive ? 'text-white' : 'text-slate-300 group-hover:text-white'
+                        className={`font-display text-base sm:text-xl font-medium tracking-tight truncate transition-colors ${isActive ? 'text-white' : 'text-slate-100 group-hover:text-white'
                           }`}
                       >
                         {project.title}
                       </h3>
-                      <span className="block font-sans text-[11px] text-slate-500 mt-0.5 truncate">
+                      <span className="block font-sans text-xs text-slate-300 mt-0.5 truncate">
                         {project.client} &bull; {project.impactMetric}
                       </span>
                     </div>
@@ -266,9 +266,9 @@ export default function ProjectsSection() {
                     {project.tags.slice(0, 2).map((tag) => (
                       <span
                         key={tag}
-                        className={`rounded-full border px-2.5 py-0.5 font-mono text-[9px] tracking-wider uppercase transition-colors ${isActive
-                            ? 'border-[#d4af37]/45 bg-[#d4af37]/15 text-[#fce89f]'
-                            : 'border-white/10 bg-white/[0.03] text-slate-400'
+                        className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] tracking-wider uppercase transition-colors ${isActive
+                          ? 'border-[#d4af37]/45 bg-[#d4af37]/15 text-[#fce89f]'
+                          : 'border-white/15 bg-white/[0.04] text-slate-200'
                           }`}
                       >
                         {tag}
@@ -402,40 +402,40 @@ export default function ProjectsSection() {
                       <h3 className="font-display text-xl sm:text-3xl font-medium text-white">
                         {selectedProject.title}
                       </h3>
-                      <p className="mt-2.5 sm:mt-3 font-sans text-xs sm:text-sm text-slate-300 leading-relaxed">
+                      <p className="mt-2.5 sm:mt-3 font-sans text-sm sm:text-[15px] text-slate-100 leading-relaxed">
                         {selectedProject.description}
                       </p>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div className="rounded-2xl border border-white/[0.07] bg-white/[0.02] p-4 sm:p-5">
-                        <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#e2b755] mb-2">
+                      <div className="rounded-2xl border border-white/[0.08] bg-white/[0.03] p-4 sm:p-5">
+                        <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#fce89f] mb-2">
                           The Challenge
                         </div>
-                        <p className="text-xs text-slate-300 leading-relaxed">
+                        <p className="text-[13px] text-slate-100 leading-relaxed">
                           {selectedProject.challenge}
                         </p>
                       </div>
 
-                      <div className="rounded-2xl border border-white/[0.07] bg-white/[0.02] p-4 sm:p-5">
-                        <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#e2b755] mb-2">
+                      <div className="rounded-2xl border border-white/[0.08] bg-white/[0.03] p-4 sm:p-5">
+                        <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#fce89f] mb-2">
                           Architectural Solution
                         </div>
-                        <p className="text-xs text-slate-300 leading-relaxed">
+                        <p className="text-[13px] text-slate-100 leading-relaxed">
                           {selectedProject.solution}
                         </p>
                       </div>
                     </div>
 
-                    <div className="rounded-2xl border border-[#d4af37]/25 bg-[#d4af37]/[0.06] p-4 sm:p-5">
+                    <div className="rounded-2xl border border-[#d4af37]/30 bg-[#d4af37]/[0.08] p-4 sm:p-5">
                       <div className="font-mono text-xs font-bold uppercase tracking-wider text-[#fce89f] mb-3 flex items-center gap-2">
                         <TrendingUp className="h-4 w-4 text-[#e2b755]" />
                         <span>Measurable Business Outcomes</span>
                       </div>
                       <div className="space-y-2">
                         {selectedProject.results.map((res) => (
-                          <div key={res} className="flex items-center gap-2.5 text-xs text-slate-200">
-                            <CheckCircle2 className="h-4 w-4 text-[#e2b755] shrink-0" />
+                          <div key={res} className="flex items-center gap-2.5 text-[13px] text-slate-100">
+                            <CheckCircle2 className="h-4 w-4 text-[#fce89f] shrink-0" />
                             <span>{res}</span>
                           </div>
                         ))}
@@ -443,7 +443,7 @@ export default function ProjectsSection() {
                     </div>
 
                     <div>
-                      <div className="font-mono text-[11px] uppercase tracking-wider text-slate-400 mb-2">
+                      <div className="font-mono text-[11px] uppercase tracking-wider text-slate-200 mb-2">
                         Technology Stack
                       </div>
                       <div className="flex flex-wrap gap-2">

@@ -64,13 +64,13 @@ export default function Preloader({ onComplete }) {
                 {progress}%
               </span>
 
-              <div className="flex items-center gap-2.5 opacity-80">
+              <div className="flex items-center gap-2.5 opacity-95">
                 <img
                   src="/images/web-mission-emblem-transparent.png"
                   alt="Web Mission Emblem"
-                  className="h-7 w-7 object-contain drop-shadow-[0_0_12px_rgba(212,175,55,0.6)]"
+                  className="h-8 w-8 object-contain drop-shadow-[0_0_12px_rgba(212,175,55,0.75)]"
                 />
-                <span className="font-mono text-[10px] tracking-[0.25em] text-[#fce89f] uppercase hidden sm:inline">
+                <span className="font-mono text-[11px] font-medium tracking-[0.22em] text-[#fce89f] uppercase hidden sm:inline">
                   WEB MISSION STUDIO
                 </span>
               </div>
@@ -80,12 +80,12 @@ export default function Preloader({ onComplete }) {
             <div className="relative z-10 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#fce89f] animate-pulse shadow-[0_0_8px_#d4af37]" />
-                <span className="font-mono text-[11px] font-medium tracking-[0.25em] text-slate-300 uppercase">
+                <span className="font-mono text-[11px] font-medium tracking-[0.25em] text-slate-100 uppercase">
                   LOADING...
                 </span>
               </div>
 
-              <span className="font-mono text-[10px] text-slate-500 uppercase tracking-widest">
+              <span className="font-mono text-[11px] text-slate-300 uppercase tracking-widest">
                 SPATIAL ENGINE READY
               </span>
             </div>

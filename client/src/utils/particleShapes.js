@@ -8,19 +8,94 @@ export const NUM_PARTICLES = 9000;
  */
 export function createCrispSparkleTexture() {
   const canvas = document.createElement('canvas');
-  canvas.width = 64;
-  canvas.height = 64;
+  canvas.width = 96;
+  canvas.height = 96;
   const ctx = canvas.getContext('2d');
+  const c = 48;
 
-  const gradient = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+  // Radiant gold bloom halo
+  const gradient = ctx.createRadialGradient(c, c, 0, c, c, 46);
   gradient.addColorStop(0, 'rgba(255, 255, 255, 1)');
-  gradient.addColorStop(0.14, 'rgba(252, 232, 159, 0.98)');
-  gradient.addColorStop(0.32, 'rgba(212, 175, 55, 0.65)');
-  gradient.addColorStop(0.58, 'rgba(147, 106, 50, 0.16)');
+  gradient.addColorStop(0.14, 'rgba(255, 246, 205, 1)');
+  gradient.addColorStop(0.32, 'rgba(242, 207, 120, 0.82)');
+  gradient.addColorStop(0.58, 'rgba(212, 175, 55, 0.24)');
   gradient.addColorStop(1, 'rgba(0, 0, 0, 0)');
-
   ctx.fillStyle = gradient;
-  ctx.fillRect(0, 0, 64, 64);
+  ctx.fillRect(0, 0, 96, 96);
+
+  // Sharp 4-point crystalline sparkle flares so every point glints visibly
+  ctx.save();
+  ctx.translate(c, c);
+  const drawRay = (angle, len, thick, alpha) => {
+    ctx.save();
+    ctx.rotate(angle);
+    const rg = ctx.createLinearGradient(-len, 0, len, 0);
+    rg.addColorStop(0, 'rgba(255,255,255,0)');
+    rg.addColorStop(0.38, `rgba(252,232,159,${alpha * 0.55})`);
+    rg.addColorStop(0.5, `rgba(255,255,255,${alpha})`);
+    rg.addColorStop(0.62, `rgba(252,232,159,${alpha * 0.55})`);
+    rg.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = rg;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, len, thick, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  };
+  drawRay(0, 42, 2.2, 0.92);
+  drawRay(Math.PI / 2, 42, 2.2, 0.92);
+  drawRay(Math.PI / 4, 24, 1.4, 0.45);
+  drawRay(-Math.PI / 4, 24, 1.4, 0.45);
+  ctx.restore();
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.needsUpdate = true;
+  return texture;
+}
+
+/**
+ * Generates a dedicated high-contrast 4-point diamond star flare texture
+ * for visibly twinkling 3D ambient sparkles.
+ */
+export function createStarburstFlareTexture() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 128;
+  canvas.height = 128;
+  const ctx = canvas.getContext('2d');
+  const c = 64;
+
+  const glow = ctx.createRadialGradient(c, c, 0, c, c, 44);
+  glow.addColorStop(0, 'rgba(255, 255, 255, 1)');
+  glow.addColorStop(0.16, 'rgba(255, 248, 210, 0.98)');
+  glow.addColorStop(0.36, 'rgba(242, 207, 120, 0.55)');
+  glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, 128, 128);
+
+  ctx.save();
+  ctx.translate(c, c);
+  const drawDiamondArm = (rot, len, halfThick, a) => {
+    ctx.save();
+    ctx.rotate(rot);
+    const g = ctx.createLinearGradient(-len, 0, len, 0);
+    g.addColorStop(0, 'rgba(255,255,255,0)');
+    g.addColorStop(0.28, `rgba(252,232,159,${a * 0.72})`);
+    g.addColorStop(0.5, `rgba(255,255,255,${a})`);
+    g.addColorStop(0.72, `rgba(252,232,159,${a * 0.72})`);
+    g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.moveTo(-len, 0);
+    ctx.quadraticCurveTo(0, -halfThick, len, 0);
+    ctx.quadraticCurveTo(0, halfThick, -len, 0);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  };
+  drawDiamondArm(0, 62, 5.8, 1);
+  drawDiamondArm(Math.PI / 2, 62, 5.8, 1);
+  drawDiamondArm(Math.PI / 4, 34, 3.2, 0.7);
+  drawDiamondArm(-Math.PI / 4, 34, 3.2, 0.7);
+  ctx.restore();
 
   const texture = new THREE.CanvasTexture(canvas);
   texture.needsUpdate = true;
@@ -84,11 +159,11 @@ export function generateAllShapes() {
   const colors = new Float32Array(NUM_PARTICLES * 3);
   const phases = new Float32Array(NUM_PARTICLES);
 
-  const colBrightGold = new THREE.Color('#d4af37');
-  const colRoyalGold = new THREE.Color('#e2b755');
+  const colBrightGold = new THREE.Color('#e6c24a');
+  const colRoyalGold = new THREE.Color('#f2ce6b');
   const colChampagne = new THREE.Color('#fce89f');
-  const colIvoryStar = new THREE.Color('#fff7d6');
-  const colBronze = new THREE.Color('#936a32');
+  const colIvoryStar = new THREE.Color('#fffdf0');
+  const colBronze = new THREE.Color('#c89844');
 
   const S = 0.94;
   const rawVerts = [
@@ -160,10 +235,10 @@ export function generateAllShapes() {
 
     const cr = Math.random();
     let col = colBrightGold;
-    if (cr > 0.88) col = colIvoryStar;
-    else if (cr > 0.65) col = colChampagne;
-    else if (cr > 0.35) col = colRoyalGold;
-    else if (cr < 0.12) col = colBronze;
+    if (cr > 0.78) col = colIvoryStar;
+    else if (cr > 0.48) col = colChampagne;
+    else if (cr > 0.18) col = colRoyalGold;
+    else if (cr < 0.08) col = colBronze;
 
     colors[i3] = col.r;
     colors[i3 + 1] = col.g;

@@ -38,7 +38,7 @@ export default function TrustedHorizonSection() {
             Visionary Brands
           </span>
         </h2>
-        <p className="mt-2 font-sans text-xs sm:text-sm text-slate-400">
+        <p className="mt-2.5 font-sans text-sm sm:text-[15px] text-slate-200">
           Powering digital flagships and 3D experiences across Chennai, India, and global markets since 2017.
         </p>
       </div>
@@ -64,7 +64,7 @@ export default function TrustedHorizonSection() {
                 return (
                   <div
                     key={`${item.name}-${idx}`}
-                    className="mx-6 sm:mx-10 flex items-center gap-2.5 text-slate-300/80 hover:text-[#fce89f] transition-colors"
+                    className="mx-6 sm:mx-10 flex items-center gap-2.5 text-slate-100 hover:text-[#fce89f] transition-colors"
                   >
                     <Icon className="h-4 w-4 text-[#d4af37]/80" />
                     <span className="font-display text-sm sm:text-base font-medium tracking-wide whitespace-nowrap">

@@ -276,7 +276,7 @@ export default function ServicesSection() {
             {/* Left empty/subtle stage badge spacing above 3D sparkle canvas */}
             <div className="lg:col-span-5 hidden lg:flex items-center gap-3 pb-1">
               <span className="h-1.5 w-1.5 rounded-full bg-[#fce89f] animate-pulse shadow-[0_0_8px_#d4af37]" />
-              <span className="font-mono text-[10px] tracking-[0.22em] text-slate-400 uppercase">
+              <span className="font-mono text-[11px] tracking-[0.22em] text-slate-200 uppercase">
                 0{activeIndex + 1} / 0{total} &bull; {SERVICES_SHOWCASE_DATA[activeIndex].shapeLabel}
               </span>
             </div>
@@ -294,7 +294,7 @@ export default function ServicesSection() {
                   </span>
                 </h2>
               </div>
-              <p className="max-w-xs font-sans text-xs sm:text-[13px] text-slate-400 leading-relaxed">
+              <p className="max-w-xs font-sans text-sm text-slate-200 leading-relaxed">
                 We offer comprehensive digital solutions that transform your business into an unforgettable 3D web flagship.
               </p>
             </div>
@@ -328,7 +328,7 @@ export default function ServicesSection() {
                     />
                   ))}
                 </div>
-                <span className="font-mono text-[10px] text-slate-500 uppercase tracking-widest">
+                <span className="font-mono text-[11px] text-slate-300 uppercase tracking-widest">
                   Scroll or click card
                 </span>
               </div>
@@ -347,7 +347,7 @@ export default function ServicesSection() {
                       onClick={() => jumpToService(idx)}
                       className={`shrink-0 flex items-center gap-2 rounded-full border px-4 py-2 font-sans text-xs transition-all cursor-pointer ${isCurrent
                           ? 'border-[#e2b755] bg-[#d4af37]/20 text-[#fce89f] shadow-[0_0_20px_rgba(212,175,55,0.25)]'
-                          : 'border-white/10 bg-[#090b10]/80 text-slate-400'
+                          : 'border-white/15 bg-[#090b10]/90 text-slate-200'
                         }`}
                     >
                       <span className="font-mono text-[10px] opacity-70">{svc.number}</span>
@@ -413,7 +413,7 @@ export default function ServicesSection() {
                               </button>
                             </div>
 
-                            <p className="mt-4 font-sans text-xs sm:text-[13px] text-slate-200/90 leading-relaxed">
+                            <p className="mt-4 font-sans text-sm text-slate-100 leading-relaxed">
                               {svc.description}
                             </p>
 
@@ -423,9 +423,9 @@ export default function ServicesSection() {
                                 {svc.deliverables.map((item) => (
                                   <li
                                     key={item}
-                                    className="flex items-center gap-2 font-sans text-[11px] text-slate-300"
+                                    className="flex items-center gap-2 font-sans text-xs text-slate-100 font-medium"
                                   >
-                                    <Check className="h-3 w-3 text-[#e2b755] shrink-0" />
+                                    <Check className="h-3.5 w-3.5 text-[#fce89f] shrink-0" />
                                     <span className="truncate">{item}</span>
                                   </li>
                                 ))}
@@ -437,13 +437,13 @@ export default function ServicesSection() {
                                   {svc.badges.map((BadgeIcon, bIdx) => (
                                     <div
                                       key={bIdx}
-                                      className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-black/50 text-[#fce89f]/90"
+                                      className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/15 bg-black/50 text-[#fce89f]"
                                     >
                                       <BadgeIcon className="h-3.5 w-3.5" />
                                     </div>
                                   ))}
                                 </div>
-                                <span className="font-mono text-[9px] text-slate-400 uppercase tracking-widest">
+                                <span className="font-mono text-[10px] text-slate-300 uppercase tracking-widest">
                                   #{svc.number}
                                 </span>
                               </div>
@@ -453,18 +453,18 @@ export default function ServicesSection() {
                           /* ================= COLLAPSED UPCOMING CARD VIEW ================= */
                           <>
                             <div className="flex items-start justify-between">
-                              <span className="font-display text-4xl font-light text-white/85 tracking-tight">
+                              <span className="font-display text-4xl font-light text-white tracking-tight">
                                 {svc.number}
                               </span>
-                              <ArrowUpRight className="h-4 w-4 text-slate-500" />
+                              <ArrowUpRight className="h-4 w-4 text-slate-300" />
                             </div>
 
                             <div className="mt-auto">
-                              <div className="flex items-center gap-2 mb-2 text-[#d4af37]/75">
+                              <div className="flex items-center gap-2 mb-2 text-[#e2b755]">
                                 <Icon className="h-4 w-4" />
-                                <span className="h-px flex-1 bg-white/10" />
+                                <span className="h-px flex-1 bg-white/15" />
                               </div>
-                              <h4 className="font-display text-base font-medium text-slate-200 leading-snug">
+                              <h4 className="font-display text-base font-medium text-white leading-snug">
                                 {svc.title}
                               </h4>
                             </div>
@@ -501,14 +501,14 @@ export default function ServicesSection() {
                         </button>
                       </div>
 
-                      <p className="mt-3 font-sans text-xs text-slate-300 leading-relaxed">
+                      <p className="mt-3 font-sans text-[13px] text-slate-100 leading-relaxed">
                         {svc.description}
                       </p>
 
                       <div className="mt-5 pt-4 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-2">
                         {svc.deliverables.map((item) => (
-                          <div key={item} className="flex items-center gap-2 text-xs text-slate-200">
-                            <Check className="h-3.5 w-3.5 text-[#e2b755] shrink-0" />
+                          <div key={item} className="flex items-center gap-2 text-xs text-slate-100 font-medium">
+                            <Check className="h-3.5 w-3.5 text-[#fce89f] shrink-0" />
                             <span>{item}</span>
                           </div>
                         ))}

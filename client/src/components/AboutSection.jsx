@@ -63,10 +63,10 @@ export default function AboutSection() {
         {/* ================= 1. EDITORIAL MANIFESTO INTRO (Matches Video 00:40 - 00:42) ================= */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-3 pt-2">
-            <p className="font-mono text-[10px] tracking-[0.22em] text-slate-500 uppercase leading-relaxed">
+            <p className="font-mono text-[11px] tracking-[0.2em] text-slate-300 uppercase leading-relaxed">
               Companies build websites.
               <br />
-              <span className="text-[#e2b755]">Web Mission creates impact.</span>
+              <span className="text-[#fce89f] font-semibold">Web Mission creates impact.</span>
             </p>
           </div>
 
@@ -175,12 +175,12 @@ export default function AboutSection() {
                 <circle cx="69.5" cy="30.5" r="0.95" fill="#fce89f" />
               </svg>
 
-              <div className="mt-4 flex items-center justify-between text-[11px] font-mono text-slate-400 border-t border-white/[0.06] pt-3">
+              <div className="mt-4 flex items-center justify-between text-xs font-mono text-slate-200 border-t border-white/[0.08] pt-3">
                 <span className="flex items-center gap-2 text-[#fce89f]">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#fce89f] animate-pulse" />
                   Chennai HQ &bull; 13.0827&deg; N, 80.2707&deg; E
                 </span>
-                <span className="hidden sm:inline text-slate-500 uppercase tracking-wider">
+                <span className="hidden sm:inline text-slate-300 uppercase tracking-wider">
                   India &bull; Global Clients
                 </span>
               </div>
@@ -188,22 +188,22 @@ export default function AboutSection() {
 
             {/* Right Story Narrative */}
             <div className="lg:col-span-5 space-y-6">
-              <p className="font-sans text-sm sm:text-base text-slate-300 leading-relaxed">
-                Founded in <strong className="text-white font-medium">Chennai in 2017</strong> by builders, spatial designers, and full-stack engineers, <strong className="text-[#fce89f] font-medium">Web Mission</strong> was created to make high-converting web platforms and 3D digital experiences accessible and deeply effective for ambitious businesses.
+              <p className="font-sans text-sm sm:text-base text-slate-100 leading-relaxed">
+                Founded in <strong className="text-white font-semibold">Chennai in 2017</strong> by builders, spatial designers, and full-stack engineers, <strong className="text-[#fce89f] font-semibold">Web Mission</strong> was created to make high-converting web platforms and 3D digital experiences accessible and deeply effective for ambitious businesses.
               </p>
 
               {/* Compact Studio Preview Strip */}
-              <div className="flex items-center gap-4 rounded-2xl border border-white/[0.07] bg-[#090b10] p-3.5">
+              <div className="flex items-center gap-4 rounded-2xl border border-white/[0.08] bg-[#090b10] p-3.5">
                 <img
                   src="/images/chennai-hq-lab.jpg"
                   alt="Web Mission Chennai Studio"
                   className="h-14 w-20 rounded-xl object-cover shrink-0 border border-white/10"
                 />
                 <div className="min-w-0">
-                  <div className="font-display text-sm font-medium text-white">
+                  <div className="font-display text-sm font-semibold text-white">
                     Chennai Digital Studio
                   </div>
-                  <div className="font-mono text-[10px] text-slate-400 mt-0.5 truncate">
+                  <div className="font-mono text-[11px] text-slate-300 mt-0.5 truncate">
                     Padi, Chennai &bull; Est. 2017 &bull; Active Sprints
                   </div>
                 </div>
@@ -245,7 +245,7 @@ export default function AboutSection() {
                   </span>
                 </div>
 
-                <p className="mt-8 font-sans text-xs sm:text-sm text-slate-400 leading-relaxed">
+                <p className="mt-8 font-sans text-sm text-slate-200 leading-relaxed">
                   {item.description}
                 </p>
               </motion.div>
@@ -262,7 +262,7 @@ export default function AboutSection() {
                 Think
               </span>
             </h3>
-            <p className="mt-2.5 font-sans text-xs sm:text-sm text-slate-400">
+            <p className="mt-2.5 font-sans text-sm sm:text-[15px] text-slate-200">
               We don&apos;t just craft digital products &mdash; we build momentum.
             </p>
           </div>
@@ -284,7 +284,7 @@ export default function AboutSection() {
                       {lead}
                     </span>
                     {rest.length > 0 && (
-                      <span className="text-slate-400"> &mdash; {rest.join(' — ')}</span>
+                      <span className="text-slate-200"> &mdash; {rest.join(' — ')}</span>
                     )}
                   </div>
                 );

@@ -153,27 +153,24 @@ export default function Footer() {
         <div className="pt-14 sm:pt-16 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-start">
           {/* Left Column: Brand Contact + Giant Live Ticking Digital Clock */}
           <div className="lg:col-span-6 flex flex-col justify-between space-y-8">
-            <div className="space-y-2">
-              <div className="flex items-center gap-3 mb-4">
+            <div className="space-y-3">
+              <div className="mb-5">
                 <img
-                  src="/images/web-mission-emblem-transparent.png"
-                  alt="Web Mission Emblem"
-                  className="h-7 w-7 object-contain drop-shadow-[0_0_8px_rgba(212,175,55,0.6)]"
+                  src="/images/web-mission-logo-full-transparent.png"
+                  alt="Web Mission Official Logo"
+                  className="h-24 sm:h-28 w-auto object-contain drop-shadow-[0_0_14px_rgba(212,175,55,0.45)]"
                 />
-                <span className="font-display text-sm font-bold tracking-[0.16em] text-white uppercase">
-                  WEB MISSION
-                </span>
               </div>
 
               <a
                 href="mailto:hello@webmissions.in"
-                className="block font-sans text-sm text-slate-300 hover:text-[#fce89f] transition-colors"
+                className="block font-sans text-sm sm:text-[15px] text-slate-100 hover:text-[#fce89f] transition-colors"
               >
                 hello@webmissions.in
               </a>
               <a
                 href="tel:+918637662360"
-                className="block font-sans text-sm text-slate-400 hover:text-[#fce89f] transition-colors"
+                className="block font-sans text-sm sm:text-[15px] text-slate-200 hover:text-[#fce89f] transition-colors"
               >
                 +91 86376 62360 &bull; Chennai, India
               </a>
@@ -181,7 +178,7 @@ export default function Footer() {
 
             {/* Live Studio Location & Giant Monospace Clock (Exact Video 00:36 Signature!) */}
             <div className="pt-4">
-              <span className="block font-mono text-[10px] tracking-[0.2em] text-slate-500 uppercase mb-2">
+              <span className="block font-mono text-[11px] tracking-[0.2em] text-slate-300 uppercase mb-2">
                 Padi, Chennai HQ &bull; IST Time
               </span>
               <div className="flex items-baseline gap-2.5 tabular-nums select-none">
@@ -199,7 +196,7 @@ export default function Footer() {
           <div className="lg:col-span-6 grid grid-cols-2 sm:grid-cols-3 gap-8">
             {/* Services */}
             <div>
-              <span className="block font-mono text-[10px] tracking-[0.2em] text-slate-500 uppercase mb-4">
+              <span className="block font-mono text-[11px] tracking-[0.2em] text-slate-300 uppercase mb-4">
                 Services
               </span>
               <ul className="space-y-2.5">
@@ -214,7 +211,7 @@ export default function Footer() {
                           scrollToSection('#services');
                         }
                       }}
-                      className="font-sans text-xs sm:text-[13px] text-slate-400 hover:text-[#fce89f] transition-colors text-left cursor-pointer"
+                      className="font-sans text-[13px] sm:text-sm text-slate-200 hover:text-[#fce89f] transition-colors text-left cursor-pointer"
                     >
                       {item.label}
                     </button>
@@ -225,7 +222,7 @@ export default function Footer() {
 
             {/* Company */}
             <div>
-              <span className="block font-mono text-[10px] tracking-[0.2em] text-slate-500 uppercase mb-4">
+              <span className="block font-mono text-[11px] tracking-[0.2em] text-slate-300 uppercase mb-4">
                 Company
               </span>
               <ul className="space-y-2.5">
@@ -237,7 +234,7 @@ export default function Footer() {
                         e.preventDefault();
                         scrollToSection(item.href);
                       }}
-                      className="font-sans text-xs sm:text-[13px] text-slate-400 hover:text-[#fce89f] transition-colors"
+                      className="font-sans text-[13px] sm:text-sm text-slate-200 hover:text-[#fce89f] transition-colors"
                     >
                       {item.label}
                     </a>
@@ -248,7 +245,7 @@ export default function Footer() {
 
             {/* Connect */}
             <div>
-              <span className="block font-mono text-[10px] tracking-[0.2em] text-slate-500 uppercase mb-4">
+              <span className="block font-mono text-[11px] tracking-[0.2em] text-slate-300 uppercase mb-4">
                 Connect
               </span>
               <ul className="space-y-2.5">
@@ -258,10 +255,10 @@ export default function Footer() {
                       href={item.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 font-sans text-xs sm:text-[13px] text-slate-400 hover:text-[#fce89f] transition-colors"
+                      className="inline-flex items-center gap-1 font-sans text-[13px] sm:text-sm text-slate-200 hover:text-[#fce89f] transition-colors"
                     >
                       <span>{item.label}</span>
-                      <ArrowUpRight className="h-3 w-3 opacity-60" />
+                      <ArrowUpRight className="h-3.5 w-3.5 opacity-80" />
                     </a>
                   </li>
                 ))}
@@ -271,11 +268,11 @@ export default function Footer() {
         </div>
 
         {/* ================= 3. BOTTOM LEGAL BAR ================= */}
-        <div className="mt-14 pt-6 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[10px] text-slate-500">
+        <div className="mt-14 pt-6 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[11px] text-slate-300">
           <span>
             Web Mission &copy; {new Date().getFullYear()}. All rights reserved. Pioneering since 2017.
           </span>
-          <span className="text-slate-400">
+          <span className="text-slate-200">
             Empowering Businesses Online &bull; Chennai, Tamil Nadu
           </span>
         </div>

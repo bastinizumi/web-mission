@@ -57,6 +57,12 @@ export default function HeroSection() {
       id="home"
       className="relative min-h-[100dvh] w-full text-white pt-24 sm:pt-32 pb-7 sm:pb-14 px-5 sm:px-10 lg:px-16 flex flex-col justify-end sm:justify-between overflow-hidden"
     >
+      {/* Left-Side Subtle Obsidian Readability Backdrop (Keeps headline ultra-crisp against 3D Sparkles) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none hidden sm:block absolute inset-y-0 left-0 w-[62%] bg-gradient-to-r from-[#040507]/80 via-[#040507]/45 to-transparent z-[5]"
+      />
+
       {/* Dedicated Upper Stage Window on Mobile so 3D Sparkle Sphere + WEB MISSION Watermark sit completely unobstructed */}
       <div className="h-[34vh] sm:h-12 shrink-0" />
 
@@ -66,14 +72,14 @@ export default function HeroSection() {
           <h1 className="font-display tracking-tight leading-[1.08] sm:leading-[1.06] select-none">
             <span
               ref={line1Ref}
-              className="block text-[1.72rem] sm:text-5xl md:text-6xl lg:text-[4.65rem] font-light text-white/90 drop-shadow-[0_6px_30px_rgba(0,0,0,0.9)]"
+              className="block text-[1.62rem] sm:text-5xl md:text-6xl lg:text-[4.65rem] font-light text-white drop-shadow-[0_6px_30px_rgba(0,0,0,0.98)]"
             >
               We Build Digital
             </span>
 
             <span
               ref={line2Ref}
-              className="block mt-1 sm:mt-2 pl-0 sm:pl-16 md:pl-28 lg:pl-44 text-[1.72rem] sm:text-5xl md:text-6xl lg:text-[4.85rem] font-semibold tracking-tight text-white drop-shadow-[0_6px_35px_rgba(0,0,0,0.95)]"
+              className="block mt-1 sm:mt-2 pl-0 sm:pl-16 md:pl-28 lg:pl-44 text-[1.62rem] sm:text-5xl md:text-6xl lg:text-[4.85rem] font-semibold tracking-tight text-white drop-shadow-[0_6px_35px_rgba(0,0,0,0.98)]"
             >
               Experiences{' '}
               <span className="bg-gradient-to-r from-[#fff2be] via-[#e2b755] to-[#d4af37] bg-clip-text text-transparent drop-shadow-[0_0_25px_rgba(212,175,55,0.3)]">
@@ -91,7 +97,7 @@ export default function HeroSection() {
       >
         {/* Bottom-Left Narrative & Pill Action */}
         <div className="lg:col-span-5 flex flex-col items-start gap-4 sm:gap-5">
-          <p className="max-w-md font-sans text-xs sm:text-sm text-slate-300/90 font-normal leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
+          <p className="max-w-md font-sans text-[13px] sm:text-[15px] text-slate-100 font-normal leading-relaxed drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
             Empowering businesses online since 2017 from Chennai. We engineer bespoke full-stack applications, growth funnels, and real-time 3D web flagships.
           </p>
 
@@ -111,10 +117,10 @@ export default function HeroSection() {
         <div className="lg:col-span-7 grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:items-center sm:justify-end sm:gap-12 lg:gap-14 pt-2 sm:pt-0">
           {METRICS.map((metric) => (
             <div key={metric.value} className="flex flex-col sm:flex-row sm:items-center gap-0.5 sm:gap-3">
-              <span className="font-display text-xl sm:text-3xl md:text-4xl font-normal tracking-tight bg-gradient-to-b from-white via-[#fce89f] to-[#d4af37] bg-clip-text text-transparent">
+              <span className="font-display text-xl sm:text-3xl md:text-4xl font-medium tracking-tight bg-gradient-to-b from-white via-[#fce89f] to-[#d4af37] bg-clip-text text-transparent">
                 {metric.value}
               </span>
-              <span className="whitespace-pre-line font-sans text-[9px] sm:text-[11px] font-normal text-slate-400 leading-tight tracking-wide">
+              <span className="whitespace-pre-line font-sans text-[10px] sm:text-xs font-medium text-slate-100 leading-tight tracking-wide drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
                 {metric.label}
               </span>
             </div>

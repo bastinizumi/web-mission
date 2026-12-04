@@ -116,7 +116,7 @@ export default function ContactSection() {
               digital future?
             </span>
           </h2>
-          <p className="mt-4 font-sans text-sm text-slate-400 leading-relaxed">
+          <p className="mt-4 font-sans text-sm sm:text-[15px] text-slate-200 leading-relaxed">
             Share your project brief below or connect directly with our Chennai headquarters via WhatsApp, email, or telephone.
           </p>
         </div>
@@ -136,15 +136,15 @@ export default function ContactSection() {
                   <MessageSquare className="h-4 w-4" />
                 </div>
                 <div>
-                  <div className="font-mono text-[10px] uppercase tracking-wider text-slate-500">
+                  <div className="font-mono text-[11px] uppercase tracking-wider text-slate-300">
                     Instant WhatsApp
                   </div>
-                  <div className="font-display text-sm font-medium text-white group-hover:text-emerald-300 transition-colors">
+                  <div className="font-display text-[15px] font-medium text-white group-hover:text-emerald-300 transition-colors">
                     +91 86376 62360
                   </div>
                 </div>
               </div>
-              <ArrowUpRight className="h-4 w-4 text-slate-500 group-hover:text-emerald-400 transition-colors" />
+              <ArrowUpRight className="h-4 w-4 text-slate-300 group-hover:text-emerald-400 transition-colors" />
             </a>
 
             <a
@@ -156,15 +156,15 @@ export default function ContactSection() {
                   <Mail className="h-4 w-4" />
                 </div>
                 <div>
-                  <div className="font-mono text-[10px] uppercase tracking-wider text-slate-500">
+                  <div className="font-mono text-[11px] uppercase tracking-wider text-slate-300">
                     Official Inquiries
                   </div>
-                  <div className="font-display text-sm font-medium text-white group-hover:text-[#fce89f] transition-colors">
+                  <div className="font-display text-[15px] font-medium text-white group-hover:text-[#fce89f] transition-colors">
                     hello@webmissions.in
                   </div>
                 </div>
               </div>
-              <ArrowUpRight className="h-4 w-4 text-slate-500 group-hover:text-[#fce89f] transition-colors" />
+              <ArrowUpRight className="h-4 w-4 text-slate-300 group-hover:text-[#fce89f] transition-colors" />
             </a>
 
             <a
@@ -176,15 +176,15 @@ export default function ContactSection() {
                   <Phone className="h-4 w-4" />
                 </div>
                 <div>
-                  <div className="font-mono text-[10px] uppercase tracking-wider text-slate-500">
+                  <div className="font-mono text-[11px] uppercase tracking-wider text-slate-300">
                     Studio Hotline
                   </div>
-                  <div className="font-display text-sm font-medium text-white group-hover:text-[#fce89f] transition-colors">
+                  <div className="font-display text-[15px] font-medium text-white group-hover:text-[#fce89f] transition-colors">
                     +91 86376 62360
                   </div>
                 </div>
               </div>
-              <ArrowUpRight className="h-4 w-4 text-slate-500 group-hover:text-[#fce89f] transition-colors" />
+              <ArrowUpRight className="h-4 w-4 text-slate-300 group-hover:text-[#fce89f] transition-colors" />
             </a>
 
             {/* Chennai Headquarters Card (Editable) */}
@@ -247,16 +247,16 @@ export default function ContactSection() {
                   </div>
                 </div>
               ) : (
-                <div className="font-sans text-xs sm:text-sm text-slate-300 leading-relaxed">
-                  <p className="font-medium text-white">Web Mission Digital Studio</p>
-                  <p className="mt-1 text-slate-400">{addressData.street}</p>
-                  <p className="text-slate-400">
+                <div className="font-sans text-sm text-slate-200 leading-relaxed">
+                  <p className="font-semibold text-white">Web Mission Digital Studio</p>
+                  <p className="mt-1 text-slate-200">{addressData.street}</p>
+                  <p className="text-slate-200">
                     {addressData.city} - {addressData.pincode}, {addressData.country}
                   </p>
                 </div>
               )}
 
-              <div className="mt-5 pt-4 border-t border-white/[0.06] flex items-center justify-between font-mono text-[11px] text-slate-400">
+              <div className="mt-5 pt-4 border-t border-white/[0.06] flex items-center justify-between font-mono text-xs text-slate-200">
                 <span className="flex items-center gap-2">
                   <Clock className="h-3.5 w-3.5 text-[#e2b755]" />
                   <span>Mon - Sat: 9:30 AM - 7:30 PM IST</span>
@@ -283,7 +283,7 @@ export default function ContactSection() {
                 Training Courses &amp; Official Internship Certificates
               </h3>
 
-              <p className="mt-2 font-sans text-xs text-slate-300 leading-relaxed">
+              <p className="mt-2 font-sans text-[13px] text-slate-100 leading-relaxed">
                 We provide hands-on industry training courses and real-time studio internships in Full-Stack Web Development (MERN), UI/UX Design, 3D WebGL, and Digital Marketing—complete with an official verified Internship Certificate upon completion.
               </p>
 
@@ -314,7 +314,7 @@ export default function ContactSection() {
                 <h3 className="font-display text-2xl font-medium text-white">
                   Send Us a Project Brief
                 </h3>
-                <p className="mt-1.5 font-sans text-xs sm:text-sm text-slate-400">
+                <p className="mt-1.5 font-sans text-sm text-slate-200">
                   Whether you are launching a digital flagship or joining our training &amp; internship courses, our Chennai studio responds within 24 hours.
                 </p>
               </div>
@@ -326,8 +326,8 @@ export default function ContactSection() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -8 }}
                     className={`mb-6 p-4 rounded-xl border flex items-center gap-3 text-xs ${status.type === 'success'
-                        ? 'bg-emerald-950/35 border-emerald-500/40 text-emerald-200'
-                        : 'bg-rose-950/35 border-rose-500/40 text-rose-200'
+                      ? 'bg-emerald-950/35 border-emerald-500/40 text-emerald-200'
+                      : 'bg-rose-950/35 border-rose-500/40 text-rose-200'
                       }`}
                   >
                     {status.type === 'success' ? (
@@ -343,7 +343,7 @@ export default function ContactSection() {
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block font-mono text-[10px] uppercase tracking-wider text-slate-400 mb-2">
+                    <label className="block font-mono text-[11px] uppercase tracking-wider text-slate-200 mb-2">
                       Your Name <span className="text-[#e2b755]">*</span>
                     </label>
                     <input
@@ -352,12 +352,12 @@ export default function ContactSection() {
                       placeholder="e.g. Anand Sundaram"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full rounded-xl border border-white/10 bg-[#0d1017] px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-[#d4af37] transition-colors"
+                      className="w-full rounded-xl border border-white/15 bg-[#0d1017] px-4 py-3 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-[#d4af37] transition-colors"
                     />
                   </div>
 
                   <div>
-                    <label className="block font-mono text-[10px] uppercase tracking-wider text-slate-400 mb-2">
+                    <label className="block font-mono text-[11px] uppercase tracking-wider text-slate-200 mb-2">
                       Email Address <span className="text-[#e2b755]">*</span>
                     </label>
                     <input
@@ -366,14 +366,14 @@ export default function ContactSection() {
                       placeholder="e.g. anand@company.com"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full rounded-xl border border-white/10 bg-[#0d1017] px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-[#d4af37] transition-colors"
+                      className="w-full rounded-xl border border-white/15 bg-[#0d1017] px-4 py-3 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-[#d4af37] transition-colors"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block font-mono text-[10px] uppercase tracking-wider text-slate-400 mb-2">
+                    <label className="block font-mono text-[11px] uppercase tracking-wider text-slate-200 mb-2">
                       Phone Number
                     </label>
                     <input
@@ -381,18 +381,18 @@ export default function ContactSection() {
                       placeholder="e.g. +91 98400 12345"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      className="w-full rounded-xl border border-white/10 bg-[#0d1017] px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-[#d4af37] transition-colors"
+                      className="w-full rounded-xl border border-white/15 bg-[#0d1017] px-4 py-3 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-[#d4af37] transition-colors"
                     />
                   </div>
 
                   <div>
-                    <label className="block font-mono text-[10px] uppercase tracking-wider text-slate-400 mb-2">
+                    <label className="block font-mono text-[11px] uppercase tracking-wider text-slate-200 mb-2">
                       Service Needed
                     </label>
                     <select
                       value={formData.service}
                       onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                      className="w-full rounded-xl border border-white/10 bg-[#0d1017] px-4 py-3 text-sm text-white focus:outline-none focus:border-[#d4af37] transition-colors cursor-pointer"
+                      className="w-full rounded-xl border border-white/15 bg-[#0d1017] px-4 py-3 text-sm text-white focus:outline-none focus:border-[#d4af37] transition-colors cursor-pointer"
                     >
                       {SERVICES_OPTIONS.map((opt) => (
                         <option key={opt} value={opt} className="bg-[#0d1017] text-white">
@@ -404,7 +404,7 @@ export default function ContactSection() {
                 </div>
 
                 <div>
-                  <label className="block font-mono text-[10px] uppercase tracking-wider text-slate-400 mb-2">
+                  <label className="block font-mono text-[11px] uppercase tracking-wider text-slate-200 mb-2">
                     Project Overview <span className="text-[#e2b755]">*</span>
                   </label>
                   <textarea
