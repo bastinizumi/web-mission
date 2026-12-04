@@ -126,7 +126,7 @@ export default function Navbar() {
           onClick={(e) => handleLinkClick(e, '#home')}
           className="flex items-center gap-2.5 sm:gap-3.5 min-w-0 group focus:outline-none"
         >
-          <div className="relative flex h-10 w-10 sm:h-14 sm:w-14 items-center justify-center rounded-xl border border-[#d4af37]/50 bg-[#0b0d12]/95 p-1 shadow-[0_0_28px_rgba(212,175,55,0.35)] transition-transform group-hover:scale-105 shrink-0">
+          <div className="relative flex h-11 w-11 sm:h-15 sm:w-15 items-center justify-center rounded-xl border border-[#d4af37]/50 bg-[#0b0d12]/95 p-0.5 shadow-[0_0_28px_rgba(212,175,55,0.35)] transition-transform group-hover:scale-105 shrink-0">
             <img
               src="/images/web-mission-emblem-transparent.png"
               alt="Web Mission Crest"

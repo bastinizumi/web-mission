@@ -137,12 +137,12 @@ export default function Footer() {
               <motion.div
                 animate={{ y: [-7, 7, -7] }}
                 transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-                className="relative z-10 flex h-28 w-28 sm:h-32 sm:w-32 items-center justify-center rounded-full border border-[#fce89f]/45 bg-gradient-to-b from-[#17130a] to-[#060709] p-5 shadow-[0_0_45px_rgba(212,175,55,0.28)]"
+                className="relative z-10 flex h-32 w-32 sm:h-36 sm:w-36 items-center justify-center rounded-full border border-[#fce89f]/45 bg-gradient-to-b from-[#17130a] to-[#060709] p-3 shadow-[0_0_45px_rgba(212,175,55,0.32)]"
               >
                 <img
                   src="/images/web-mission-emblem-transparent.png"
                   alt="Web Mission 24K Gold Crest"
-                  className="h-full w-full object-contain drop-shadow-[0_0_16px_rgba(252,232,159,0.7)]"
+                  className="h-full w-full object-contain drop-shadow-[0_0_18px_rgba(252,232,159,0.75)]"
                 />
               </motion.div>
             </div>
@@ -156,9 +156,9 @@ export default function Footer() {
             <div className="space-y-3">
               <div className="mb-5">
                 <img
-                  src="/images/web-mission-logo-full-transparent.png"
+                  src="/images/web-mission-logo-full-transparent.webp"
                   alt="Web Mission Official Logo"
-                  className="h-24 sm:h-28 w-auto object-contain drop-shadow-[0_0_14px_rgba(212,175,55,0.45)]"
+                  className="h-36 sm:h-44 lg:h-48 w-auto object-contain drop-shadow-[0_0_18px_rgba(212,175,55,0.5)]"
                 />
               </div>
 
