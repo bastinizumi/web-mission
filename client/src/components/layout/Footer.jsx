@@ -20,7 +20,7 @@ const COMPANY_COL = [
 ];
 
 const CONNECT_COL = [
-  { label: 'WhatsApp Studio', href: 'https://wa.me/9186376623600', external: true },
+  { label: 'WhatsApp Studio', href: 'https://wa.me/918637662360', external: true },
   { label: 'Instagram', href: 'https://instagram.com', external: true },
   { label: 'LinkedIn', href: 'https://linkedin.com', external: true },
   { label: 'GitHub', href: 'https://github.com/bastinizumi/web-mission', external: true },
@@ -172,10 +172,10 @@ export default function Footer() {
                 hello@webmissions.in
               </a>
               <a
-                href="tel:+9186376623600"
+                href="tel:+918637662360"
                 className="block font-sans text-sm text-slate-400 hover:text-[#fce89f] transition-colors"
               >
-                +91 86376 623600 &bull; Chennai, India
+                +91 86376 62360 &bull; Chennai, India
               </a>
             </div>
 

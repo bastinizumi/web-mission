@@ -12,6 +12,7 @@ import {
   ArrowUpRight,
   Edit3,
   Check,
+  GraduationCap,
 } from 'lucide-react';
 
 const SERVICES_OPTIONS = [
@@ -21,6 +22,7 @@ const SERVICES_OPTIONS = [
   'Web Applications',
   'Branding & Cloud',
   'Digital Marketing & SEO',
+  'Internship & Training Courses',
 ];
 
 export default function ContactSection() {
@@ -124,7 +126,7 @@ export default function ContactSection() {
           {/* Left Column: Direct Channels & Chennai Headquarters */}
           <div className="lg:col-span-5 space-y-4">
             <a
-              href="https://wa.me/9186376623600?text=Hi%20Web%20Mission%2C%20I%20would%20like%20to%20discuss%20a%20project%20with%20your%20agency."
+              href="https://wa.me/918637662360?text=Hi%20Web%20Mission%2C%20I%20would%20like%20to%20enquire%20about%20your%20services%20or%20training%20programs."
               target="_blank"
               rel="noreferrer"
               className="group flex items-center justify-between rounded-2xl border border-white/[0.08] bg-[#090b10] p-5 transition-colors hover:border-[#d4af37]/45"
@@ -138,7 +140,7 @@ export default function ContactSection() {
                     Instant WhatsApp
                   </div>
                   <div className="font-display text-sm font-medium text-white group-hover:text-emerald-300 transition-colors">
-                    +91 86376 623600
+                    +91 86376 62360
                   </div>
                 </div>
               </div>
@@ -166,7 +168,7 @@ export default function ContactSection() {
             </a>
 
             <a
-              href="tel:+9186376623600"
+              href="tel:+918637662360"
               className="group flex items-center justify-between rounded-2xl border border-white/[0.08] bg-[#090b10] p-5 transition-colors hover:border-[#d4af37]/45"
             >
               <div className="flex items-center gap-4">
@@ -178,7 +180,7 @@ export default function ContactSection() {
                     Studio Hotline
                   </div>
                   <div className="font-display text-sm font-medium text-white group-hover:text-[#fce89f] transition-colors">
-                    +91 86376 623600
+                    +91 86376 62360
                   </div>
                 </div>
               </div>
@@ -262,17 +264,58 @@ export default function ContactSection() {
                 <span className="text-emerald-400 font-semibold">Open</span>
               </div>
             </div>
+
+            {/* Internship Certificate & Training Courses Card */}
+            <div className="rounded-2xl border border-[#d4af37]/30 bg-gradient-to-br from-[#d4af37]/[0.09] via-[#090b10] to-[#090b10] p-6">
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <div className="flex items-center gap-2.5">
+                  <GraduationCap className="h-4 w-4 text-[#fce89f]" />
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#fce89f]">
+                    Training &amp; Internships
+                  </span>
+                </div>
+                <span className="rounded-full border border-[#d4af37]/40 bg-[#d4af37]/15 px-2.5 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-wider text-[#fce89f]">
+                  Certified
+                </span>
+              </div>
+
+              <h3 className="font-display text-base font-medium text-white leading-snug">
+                Training Courses &amp; Official Internship Certificates
+              </h3>
+
+              <p className="mt-2 font-sans text-xs text-slate-300 leading-relaxed">
+                We provide hands-on industry training courses and real-time studio internships in Full-Stack Web Development (MERN), UI/UX Design, 3D WebGL, and Digital Marketing—complete with an official verified Internship Certificate upon completion.
+              </p>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setFormData((prev) => ({
+                    ...prev,
+                    service: 'Internship & Training Courses',
+                  }));
+                  document.getElementById('contact-brief-form')?.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'center',
+                  });
+                }}
+                className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-[#e2b755] hover:text-[#fce89f] transition-colors cursor-pointer group"
+              >
+                <span>Apply for Training / Internship</span>
+                <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </button>
+            </div>
           </div>
 
           {/* Right Column: Minimal Project Brief Form */}
-          <div className="lg:col-span-7">
+          <div id="contact-brief-form" className="lg:col-span-7">
             <div className="rounded-3xl border border-white/[0.08] bg-[#090b10] p-6 sm:p-10 shadow-[0_25px_70px_rgba(0,0,0,0.85)]">
               <div className="mb-7">
                 <h3 className="font-display text-2xl font-medium text-white">
                   Send Us a Project Brief
                 </h3>
                 <p className="mt-1.5 font-sans text-xs sm:text-sm text-slate-400">
-                  We respond with technical scope insights and transparent estimates within 24 hours.
+                  Whether you are launching a digital flagship or joining our training &amp; internship courses, our Chennai studio responds within 24 hours.
                 </p>
               </div>
 

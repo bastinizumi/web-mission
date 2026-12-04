@@ -37,7 +37,7 @@ const BRAND_INFO = {
   since: 2017,
   city: 'Chennai',
   address: 'No: 13, 2nd Floor, Appadurai St, TMP Nagar, Padi, Chennai, Tamil Nadu 600050',
-  phone: '+91 86376 623600',
+  phone: '+91 86376 62360',
   emails: ['hello@webmissions.in', 'webmissionsss@gmail.com'],
   socials: {
     linkedin: 'https://www.linkedin.com',
