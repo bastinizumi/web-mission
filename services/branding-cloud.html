@@ -11,7 +11,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./services.css" />
   </head>
-  <body>
+  <body data-shape="globe">
+    <div id="wm-3d-backdrop" aria-hidden="true"></div>
     <canvas id="gold-particles" aria-hidden="true"></canvas>
     <div class="ambient-glow" aria-hidden="true"></div>
 
@@ -126,6 +127,21 @@
 
       <section class="section">
         <div class="container">
+          <div class="section-header reveal">
+            <span class="eyebrow">Brand &amp; Cloud Roadmap</span>
+            <h2 class="section-title">Built to Impress &amp; Scale Effortlessly</h2>
+          </div>
+          <div class="process-grid">
+            <div class="process-step reveal"><span class="step-num">01 / IDENTITY</span><h3>Brand Foundation</h3><p>Logo suite, color palette, typography, and corporate stationery guidelines.</p></div>
+            <div class="process-step reveal"><span class="step-num">02 / AI AGENTS</span><h3>Workflow Automation</h3><p>WhatsApp lead bots, AI support assistants, and automated CRM follow-ups.</p></div>
+            <div class="process-step reveal"><span class="step-num">03 / CLOUD</span><h3>Server &amp; CDN Setup</h3><p>Cloudflare CDN, SSL certificates, CI/CD Git deploys, and edge caching.</p></div>
+            <div class="process-step reveal"><span class="step-num">04 / PROTECT</span><h3>Uptime &amp; Backups</h3><p>Automated daily backups, firewall rules, and 24/7 uptime monitoring.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
           <div class="cta-box reveal">
             <div>
               <h2>Ready to Scale Your Brand &amp; Tech Stack?</h2>
@@ -145,6 +161,8 @@
         </div>
       </div>
     </footer>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.min.js" defer></script>
+    <script defer src="./sparkle-3d.js"></script>
     <script defer src="./services.js"></script>
   </body>
 </html>

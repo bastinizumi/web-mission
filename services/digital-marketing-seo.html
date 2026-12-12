@@ -11,7 +11,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./services.css" />
   </head>
-  <body>
+  <body data-shape="chart">
+    <div id="wm-3d-backdrop" aria-hidden="true"></div>
     <canvas id="gold-particles" aria-hidden="true"></canvas>
     <div class="ambient-glow" aria-hidden="true"></div>
 
@@ -126,6 +127,21 @@
 
       <section class="section">
         <div class="container">
+          <div class="section-header reveal">
+            <span class="eyebrow">Growth Playbook</span>
+            <h2 class="section-title">Measurable Traffic &amp; Lead Generation</h2>
+          </div>
+          <div class="process-grid">
+            <div class="process-step reveal"><span class="step-num">01 / AUDIT</span><h3>Site &amp; Keyword Audit</h3><p>Deep crawl for technical SEO errors, speed gaps, and high-intent buyer keywords.</p></div>
+            <div class="process-step reveal"><span class="step-num">02 / OPTIMIZE</span><h3>On-Page &amp; Local SEO</h3><p>Meta architecture, schema markup, Google Business Profile, and local citations.</p></div>
+            <div class="process-step reveal"><span class="step-num">03 / CAMPAIGNS</span><h3>Social &amp; Content</h3><p>Targeted Instagram, LinkedIn, and Google campaigns with conversion landing pages.</p></div>
+            <div class="process-step reveal"><span class="step-num">04 / SCALE</span><h3>Analytics &amp; ROI</h3><p>Monthly ranking reports, heatmaps, and continuous funnel A/B improvements.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
           <div class="cta-box reveal">
             <div>
               <h2>Want Page-1 Google Rankings &amp; Qualified Leads?</h2>
@@ -145,6 +161,8 @@
         </div>
       </div>
     </footer>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.min.js" defer></script>
+    <script defer src="./sparkle-3d.js"></script>
     <script defer src="./services.js"></script>
   </body>
 </html>

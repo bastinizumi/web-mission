@@ -73,9 +73,9 @@
     setInterval(updateClock, 15000);
   }
 
-  // 6. Lightweight 24K Gold Ambient Particle Canvas (lag-free on mobile & laptop)
+  // 6. Lightweight 2D Fallback Canvas (only if 3D WebGL engine is unavailable)
   const canvas = document.getElementById('gold-particles');
-  if (canvas) {
+  if (canvas && typeof THREE === 'undefined') {
     const ctx = canvas.getContext('2d');
     const isMobile = window.innerWidth < 768;
     const count = isMobile ? 32 : 65;

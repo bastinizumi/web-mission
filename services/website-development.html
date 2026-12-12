@@ -11,7 +11,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./services.css" />
   </head>
-  <body>
+  <body data-shape="code">
+    <div id="wm-3d-backdrop" aria-hidden="true"></div>
     <canvas id="gold-particles" aria-hidden="true"></canvas>
     <div class="ambient-glow" aria-hidden="true"></div>
 
@@ -126,6 +127,21 @@
 
       <section class="section">
         <div class="container">
+          <div class="section-header reveal">
+            <span class="eyebrow">Engineering Workflow</span>
+            <h2 class="section-title">Built for Speed, SEO &amp; Scale</h2>
+          </div>
+          <div class="process-grid">
+            <div class="process-step reveal"><span class="step-num">01 / ARCHITECTURE</span><h3>Tech Stack Selection</h3><p>Choosing the optimal stack — Static HTML/JS, React/Next.js, Shopify, or WordPress.</p></div>
+            <div class="process-step reveal"><span class="step-num">02 / DEVELOPMENT</span><h3>Responsive Build</h3><p>Pixel-accurate mobile, tablet, and desktop layouts with smooth micro-interactions.</p></div>
+            <div class="process-step reveal"><span class="step-num">03 / INTEGRATIONS</span><h3>Payments &amp; APIs</h3><p>Razorpay, Stripe, WhatsApp lead routing, CRM webhooks, and Google Analytics.</p></div>
+            <div class="process-step reveal"><span class="step-num">04 / DEPLOY</span><h3>Speed &amp; SSL Launch</h3><p>Core Web Vitals tuning, Gzip/CDN caching, and zero-downtime domain launch.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
           <div class="cta-box reveal">
             <div>
               <h2>Ready to Upgrade Your Web Presence?</h2>
@@ -145,6 +161,8 @@
         </div>
       </div>
     </footer>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.min.js" defer></script>
+    <script defer src="./sparkle-3d.js"></script>
     <script defer src="./services.js"></script>
   </body>
 </html>

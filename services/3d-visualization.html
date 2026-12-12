@@ -11,7 +11,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./services.css" />
   </head>
-  <body>
+  <body data-shape="torus">
+    <div id="wm-3d-backdrop" aria-hidden="true"></div>
     <canvas id="gold-particles" aria-hidden="true"></canvas>
     <div class="ambient-glow" aria-hidden="true"></div>
 
@@ -116,6 +117,21 @@
 
       <section class="section">
         <div class="container">
+          <div class="section-header reveal">
+            <span class="eyebrow">Spatial 3D Pipeline</span>
+            <h2 class="section-title">Real-Time 3D Crafted for Smooth FPS</h2>
+          </div>
+          <div class="process-grid">
+            <div class="process-step reveal"><span class="step-num">01 / CONCEPT</span><h3>3D Storyboarding</h3><p>Mapping camera paths, lighting mood, and scroll-triggered 3D transitions.</p></div>
+            <div class="process-step reveal"><span class="step-num">02 / MODELING</span><h3>Assets &amp; Shaders</h3><p>Lightweight GLB/GLTF 3D models, PBR materials, and custom GLSL shaders.</p></div>
+            <div class="process-step reveal"><span class="step-num">03 / OPTIMIZE</span><h3>60 FPS Tuning</h3><p>DPR capping, instanced particle geometry, and mobile GPU fallbacks.</p></div>
+            <div class="process-step reveal"><span class="step-num">04 / INTEGRATE</span><h3>WebGL + GSAP</h3><p>Seamless integration with Lenis smooth scroll and interactive UI overlays.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
           <div class="cta-box reveal">
             <div>
               <h2>Want an Unforgettable 3D Website?</h2>
@@ -135,6 +151,8 @@
         </div>
       </div>
     </footer>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.min.js" defer></script>
+    <script defer src="./sparkle-3d.js"></script>
     <script defer src="./services.js"></script>
   </body>
 </html>

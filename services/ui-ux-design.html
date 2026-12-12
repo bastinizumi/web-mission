@@ -11,7 +11,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./services.css" />
   </head>
-  <body>
+  <body data-shape="cube">
+    <div id="wm-3d-backdrop" aria-hidden="true"></div>
     <canvas id="gold-particles" aria-hidden="true"></canvas>
     <div class="ambient-glow" aria-hidden="true"></div>
 
@@ -116,6 +117,21 @@
 
       <section class="section">
         <div class="container">
+          <div class="section-header reveal">
+            <span class="eyebrow">Our Design Process</span>
+            <h2 class="section-title">How Web Mission Crafts Experiences</h2>
+          </div>
+          <div class="process-grid">
+            <div class="process-step reveal"><span class="step-num">01 / RESEARCH</span><h3>UX Audit &amp; Flows</h3><p>Competitor benchmarking, user persona mapping, and conversion bottleneck analysis.</p></div>
+            <div class="process-step reveal"><span class="step-num">02 / WIREFRAME</span><h3>Structure &amp; Hierarchy</h3><p>Low-fidelity blueprints prioritizing clarity, mobile thumb-reach, and fast scanning.</p></div>
+            <div class="process-step reveal"><span class="step-num">03 / DESIGN SYSTEM</span><h3>Figma UI &amp; Tokens</h3><p>Luxury typography, 24K dark/light color systems, and reusable UI components.</p></div>
+            <div class="process-step reveal"><span class="step-num">04 / HANDOFF</span><h3>Interactive Prototype</h3><p>Developer-ready specs, motion guidelines, and responsive breakpoints.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
           <div class="cta-box reveal">
             <div>
               <h2>Need a High-Converting UI/UX Redesign?</h2>
@@ -135,6 +151,8 @@
         </div>
       </div>
     </footer>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.min.js" defer></script>
+    <script defer src="./sparkle-3d.js"></script>
     <script defer src="./services.js"></script>
   </body>
 </html>
