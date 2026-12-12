@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <title>Branding, AI Automation &amp; Cloud — Web Mission</title>
+    <link rel="icon" type="image/png" href="../images/web-mission-emblem-transparent.png" />
+    <meta name="description" content="Web Mission Branding, AI & Cloud: Brand identity, logos & brochures, AI workflow automation, and resilient cloud architecture." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./services.css" />
+  </head>
+  <body>
+    <canvas id="gold-particles" aria-hidden="true"></canvas>
+    <div class="ambient-glow" aria-hidden="true"></div>
+
+    <header class="wm-nav">
+      <div class="container wm-nav-inner">
+        <a href="../index.html" class="wm-brand">
+          <img src="../images/web-mission-emblem-transparent.png" alt="Web Mission Emblem" />
+          <span class="wm-brand-text">Web Mission</span>
+        </a>
+        <ul class="wm-nav-links">
+          <li><a href="../index.html#projects">Work</a></li>
+          <li><a href="../index.html#about">Company</a></li>
+          <li class="wm-dropdown">
+            <button type="button" class="wm-dropdown-btn active">Services ▾</button>
+            <div class="wm-dropdown-menu">
+              <a href="../services.html" class="wm-dropdown-item"><strong>All Services</strong><span>Complete Digital Agency Overview</span></a>
+              <a href="./ui-ux-design.html" class="wm-dropdown-item"><strong>UI/UX Design</strong><span>Figma Systems &amp; Graphic Design</span></a>
+              <a href="./website-development.html" class="wm-dropdown-item"><strong>Website Development</strong><span>Custom, E-Commerce &amp; CMS Builds</span></a>
+              <a href="./digital-marketing-seo.html" class="wm-dropdown-item"><strong>Digital Marketing &amp; SEO</strong><span>SEO, Social Media &amp; Funnels</span></a>
+              <a href="./web-mobile-apps.html" class="wm-dropdown-item"><strong>Web &amp; Mobile Apps</strong><span>Android, iOS, ERP &amp; CRM</span></a>
+              <a href="./3d-visualization.html" class="wm-dropdown-item"><strong>3D Visualization</strong><span>Three.js, WebGL &amp; Interactive 3D</span></a>
+              <a href="./branding-cloud.html" class="wm-dropdown-item active"><strong>Branding &amp; Cloud</strong><span>Identity, AI Automation &amp; Cloud</span></a>
+            </div>
+          </li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+        <a href="../index.html#contact" class="btn-gold wm-nav-cta">Start a Project</a>
+        <button type="button" id="wm-hamburger" class="wm-hamburger" aria-label="Toggle Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <div id="wm-mobile-menu" class="wm-mobile-menu">
+      <div class="wm-mobile-links">
+        <a href="../index.html">Home (3D Experience)</a>
+        <a href="../services.html">All Services</a>
+        <a href="./ui-ux-design.html">01. UI/UX Design</a>
+        <a href="./website-development.html">02. Website Development</a>
+        <a href="./digital-marketing-seo.html">03. Digital Marketing &amp; SEO</a>
+        <a href="./web-mobile-apps.html">04. Web &amp; Mobile Apps</a>
+        <a href="./3d-visualization.html">05. 3D Visualization</a>
+        <a href="./branding-cloud.html" class="active">06. Branding &amp; Cloud</a>
+        <a href="../index.html#contact">Contact Chennai HQ</a>
+      </div>
+    </div>
+
+    <main>
+      <section class="service-hero">
+        <div class="container">
+          <div class="breadcrumb">
+            <a href="../index.html">Home</a><span class="sep">/</span>
+            <a href="../services.html">Services</a><span class="sep">/</span>
+            <span>Branding &amp; Cloud</span>
+          </div>
+          <span class="eyebrow">Service 06 • Authority, AI &amp; Infrastructure</span>
+          <h1 class="hero-title">Branding, AI &amp; <span class="gold-gradient">Cloud Systems</span></h1>
+          <p class="hero-subtitle">
+            Build unmistakable visual authority with complete brand identity, automate operations with custom AI workflows, and deploy on fast, secure cloud infrastructure.
+          </p>
+          <div class="hero-actions">
+            <a href="../index.html#contact" class="btn-gold">Consult Our Architects</a>
+            <a href="../services.html" class="btn-outline">All Services</a>
+          </div>
+          <div class="service-switcher">
+            <a href="./ui-ux-design.html" class="service-pill">UI/UX Design</a>
+            <a href="./website-development.html" class="service-pill">Website Development</a>
+            <a href="./digital-marketing-seo.html" class="service-pill">Digital Marketing &amp; SEO</a>
+            <a href="./web-mobile-apps.html" class="service-pill">Web &amp; Mobile Apps</a>
+            <a href="./3d-visualization.html" class="service-pill">3D Visualization</a>
+            <a href="./branding-cloud.html" class="service-pill active">Branding &amp; Cloud</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="grid-3">
+            <div class="card reveal">
+              <span class="card-num">01 / VISUAL IDENTITY</span>
+              <h3>Logos, Brochures &amp; Brand Kits</h3>
+              <p>Memorable brand marks, typography guidelines, corporate brochures, and cohesive visual identity systems.</p>
+              <ul class="feature-list">
+                <li>Logo Design &amp; Brand Style Guides</li>
+                <li>Corporate Brochures &amp; Packaging</li>
+                <li>Rebranding for Modern Markets</li>
+              </ul>
+            </div>
+            <div class="card reveal">
+              <span class="card-num">02 / AI AUTOMATION</span>
+              <h3>AI Consultancy &amp; Workflows</h3>
+              <p>Integrate AI chatbots, lead-qualification agents, and automated business workflows to save hours every day.</p>
+              <ul class="feature-list">
+                <li>Custom AI Assistants &amp; Chatbots</li>
+                <li>WhatsApp &amp; CRM Lead Automation</li>
+                <li>Document &amp; Data Pipeline Automation</li>
+              </ul>
+            </div>
+            <div class="card reveal">
+              <span class="card-num">03 / CLOUD INFRA</span>
+              <h3>Cloud Hosting &amp; Security</h3>
+              <p>SSL, CDN caching, CI/CD pipelines, and high-availability cloud deployments built for 99.9% uptime.</p>
+              <ul class="feature-list">
+                <li>AWS, Vercel &amp; Managed Cloud Setup</li>
+                <li>Speed Optimization &amp; CDN Caching</li>
+                <li>Automated Backups &amp; Security Audits</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="cta-box reveal">
+            <div>
+              <h2>Ready to Scale Your Brand &amp; Tech Stack?</h2>
+              <p>Let Web Mission align your visual identity, AI automation, and cloud infrastructure.</p>
+            </div>
+            <a href="../index.html#contact" class="btn-gold">Book Strategy Call</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wm-footer">
+      <div class="container">
+        <div class="wm-footer-bottom">
+          <span>Web Mission © 2026 • Brand &amp; Cloud Studio, Chennai</span>
+          <span id="ist-time">--:-- <span>IST</span></span>
+        </div>
+      </div>
+    </footer>
+    <script defer src="./services.js"></script>
+  </body>
+</html>
