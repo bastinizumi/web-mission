@@ -1,15 +1,14 @@
-// Web Mission — High-Visibility 3D WebGL 24K Gold Sparkle Engine for Multi-Page Services
+// Web Mission — High-Visibility 3D WebGL 24K Gold Sparkle Engine (with Scroll Shape Morphing)
 (function () {
   const container = document.getElementById('wm-3d-backdrop');
   if (!container || typeof THREE === 'undefined') return;
 
-  const shapeType = document.body.dataset.shape || 'sphere';
+  const initialShape = document.body.dataset.shape || 'sphere';
   const isMobile = window.innerWidth < 768;
   const SHAPE_COUNT = isMobile ? 950 : 1750;
   const DUST_COUNT = isMobile ? 220 : 420;
   const TOTAL_COUNT = SHAPE_COUNT + DUST_COUNT;
 
-  // 4-point diamond star + radial 24K gold flare texture (matches main site sparkle engine)
   function createSparkleTexture() {
     const c = document.createElement('canvas');
     c.width = 128;
@@ -26,7 +25,6 @@
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, 128, 128);
 
-    // Crisp 4-point star sparkle rays
     ctx.save();
     ctx.translate(center, center);
     for (let r = 0; r < 2; r++) {
@@ -49,17 +47,26 @@
     return tex;
   }
 
-  function generateShapePositions(type, shapeCount, totalCount) {
-    const pos = new Float32Array(totalCount * 3);
-    for (let i = 0; i < shapeCount; i++) {
+  // Shared ambient dust coordinates so dust stays calm during shape morphing
+  const dustOffsets = new Float32Array(DUST_COUNT * 3);
+  for (let i = 0; i < DUST_COUNT; i++) {
+    const idx = i * 3;
+    dustOffsets[idx] = (Math.random() - 0.5) * 10.5;
+    dustOffsets[idx + 1] = (Math.random() - 0.5) * 6.5;
+    dustOffsets[idx + 2] = (Math.random() - 0.5) * 3.8;
+  }
+
+  function generateShapePositions(type) {
+    const pos = new Float32Array(TOTAL_COUNT * 3);
+    for (let i = 0; i < SHAPE_COUNT; i++) {
       const idx = i * 3;
-      const t = i / shapeCount;
+      const t = i / SHAPE_COUNT;
       let x = 0, y = 0, z = 0;
 
       if (type === 'cube') {
-        const side = Math.floor(Math.random() * 6);
-        const u = (Math.random() - 0.5) * 2.55;
-        const v = (Math.random() - 0.5) * 2.55;
+        const side = i % 6;
+        const u = (((i * 37) % 100) / 100 - 0.5) * 2.55;
+        const v = (((i * 73) % 100) / 100 - 0.5) * 2.55;
         const d = 1.28;
         if (side === 0) { x = d; y = u; z = v; }
         else if (side === 1) { x = -d; y = u; z = v; }
@@ -69,8 +76,8 @@
         else { x = u; y = v; z = -d; }
       } else if (type === 'code') {
         const part = i % 3;
-        const s = (Math.random() - 0.5) * 1.55;
-        const depth = (Math.random() - 0.5) * 0.4;
+        const s = (((i * 43) % 100) / 100 - 0.5) * 1.55;
+        const depth = (((i * 19) % 100) / 100 - 0.5) * 0.4;
         if (part === 0) {
           x = -1.55 + Math.abs(s) * 0.78;
           y = s;
@@ -86,23 +93,22 @@
         }
       } else if (type === 'chart') {
         const bar = i % 5;
-        const bx = (bar - 2) * 0.68 + (Math.random() - 0.5) * 0.28;
+        const bx = (bar - 2) * 0.68 + (((i * 29) % 100) / 100 - 0.5) * 0.28;
         const maxH = 0.65 + bar * 0.45;
-        const by = Math.random() * maxH - 1.15;
-        const bz = (Math.random() - 0.5) * 0.42;
+        const by = (((i * 53) % 100) / 100) * maxH - 1.15;
+        const bz = (((i * 61) % 100) / 100 - 0.5) * 0.42;
         x = bx; y = by; z = bz;
       } else if (type === 'helix') {
         const strand = i % 2 === 0 ? 1 : -1;
         const angle = t * Math.PI * 6 + (strand === -1 ? Math.PI : 0);
         const radius = 1.02;
-        x = Math.cos(angle) * radius + (Math.random() - 0.5) * 0.14;
+        x = Math.cos(angle) * radius + (((i * 17) % 100) / 100 - 0.5) * 0.14;
         y = (t - 0.5) * 3.25;
-        z = Math.sin(angle) * radius + (Math.random() - 0.5) * 0.14;
+        z = Math.sin(angle) * radius + (((i * 23) % 100) / 100 - 0.5) * 0.14;
       } else {
-        // Services Hub: 3D Neural Sphere
-        const phi = Math.acos(1 - 2 * ((i + 0.5) / shapeCount));
+        const phi = Math.acos(1 - 2 * ((i + 0.5) / SHAPE_COUNT));
         const theta = Math.PI * (1 + Math.sqrt(5)) * i;
-        const r = 1.68 + (Math.random() - 0.5) * 0.2;
+        const r = 1.65;
         x = r * Math.sin(phi) * Math.cos(theta);
         y = r * Math.sin(phi) * Math.sin(theta);
         z = r * Math.cos(phi);
@@ -113,15 +119,25 @@
       pos[idx + 2] = z;
     }
 
-    // Ambient full-screen floating sparkle dust so sparkles shine across whole viewport
-    for (let i = shapeCount; i < totalCount; i++) {
-      const idx = i * 3;
-      pos[idx] = (Math.random() - 0.5) * 10.5;
-      pos[idx + 1] = (Math.random() - 0.5) * 6.5;
-      pos[idx + 2] = (Math.random() - 0.5) * 3.8;
+    for (let i = 0; i < DUST_COUNT; i++) {
+      const src = i * 3;
+      const dst = (SHAPE_COUNT + i) * 3;
+      pos[dst] = dustOffsets[src];
+      pos[dst + 1] = dustOffsets[src + 1];
+      pos[dst + 2] = dustOffsets[src + 2];
     }
     return pos;
   }
+
+  const shapeCache = {
+    sphere: generateShapePositions('sphere'),
+    code: generateShapePositions('code'),
+    chart: generateShapePositions('chart'),
+    helix: generateShapePositions('helix'),
+    cube: generateShapePositions('cube'),
+  };
+
+  let targetPositions = shapeCache[initialShape] || shapeCache.sphere;
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.1, 100);
@@ -132,7 +148,6 @@
   renderer.setSize(window.innerWidth, window.innerHeight);
   container.appendChild(renderer.domElement);
 
-  const targetPositions = generateShapePositions(shapeType, SHAPE_COUNT, TOTAL_COUNT);
   const currentPositions = new Float32Array(TOTAL_COUNT * 3);
   const colors = new Float32Array(TOTAL_COUNT * 3);
   const baseColors = new Float32Array(TOTAL_COUNT * 3);
@@ -170,7 +185,37 @@
 
   const points = new THREE.Points(geometry, material);
   points.position.x = isMobile ? 0 : 1.15;
+  points.position.y = isMobile ? 0.45 : 0;
   scene.add(points);
+
+  // Scroll-driven shape morphing when cards with data-service-shape exist (services.html)
+  const scrollCards = Array.from(document.querySelectorAll('[data-service-shape]'));
+  if (scrollCards.length > 0) {
+    const updateActiveScrollShape = () => {
+      if (window.scrollY < 160) {
+        targetPositions = shapeCache[initialShape] || shapeCache.sphere;
+        return;
+      }
+      const vh = window.innerHeight * 0.48;
+      let bestCard = null;
+      let bestDist = Infinity;
+      scrollCards.forEach((card) => {
+        const rect = card.getBoundingClientRect();
+        const center = rect.top + rect.height * 0.5;
+        const dist = Math.abs(center - vh);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestCard = card;
+        }
+      });
+      if (bestCard) {
+        const nextShape = bestCard.getAttribute('data-service-shape');
+        if (shapeCache[nextShape]) targetPositions = shapeCache[nextShape];
+      }
+    };
+    window.addEventListener('scroll', updateActiveScrollShape, { passive: true });
+    updateActiveScrollShape();
+  }
 
   let mouseX = 0, mouseY = 0;
   window.addEventListener(
@@ -190,6 +235,7 @@
       camera.position.z = mobileNow ? 6.2 : 5.1;
       camera.updateProjectionMatrix();
       points.position.x = mobileNow ? 0 : 1.15;
+      points.position.y = mobileNow ? 0.45 : 0;
       material.size = mobileNow ? 0.145 : 0.16;
       renderer.setSize(window.innerWidth, window.innerHeight);
     },
@@ -217,7 +263,6 @@
       arr[idx + 1] += (ty - arr[idx + 1]) * 0.065;
       arr[idx + 2] += (tz - arr[idx + 2]) * 0.065;
 
-      // Live sparkle twinkle pulse
       const twinkle = 0.72 + 0.42 * Math.sin(t * 3.4 + i * 0.77);
       colArr[idx] = Math.min(1, baseColors[idx] * twinkle);
       colArr[idx + 1] = Math.min(1, baseColors[idx + 1] * twinkle);
