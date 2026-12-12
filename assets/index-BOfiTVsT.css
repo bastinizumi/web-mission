@@ -36,3 +36,11 @@
 .min-h-\[195px\]{min-height:195px}
 .pb-3{padding-bottom:.75rem}
 @media (min-width:640px){.sm\:inline-flex{display:inline-flex}.sm\:min-h-\[260px\]{min-height:260px}}
+.min-h-\[205px\]{min-height:205px}
+.pl-3{padding-left:.75rem}
+.py-1{padding-top:.25rem;padding-bottom:.25rem}
+.px-3\.5{padding-left:.875rem;padding-right:.875rem}
+.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}
+.mb-1{margin-bottom:.25rem}
+.mt-2{margin-top:.5rem}
+@media (min-width:640px){.sm\:min-h-\[245px\]{min-height:245px}}

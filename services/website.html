@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="./services.css" />
+    <link rel="stylesheet" href="./services.css?v=20261212d" />
   </head>
   <body data-shape="code">
     <div id="wm-3d-backdrop" aria-hidden="true"></div>
@@ -46,12 +46,18 @@
 
     <div id="wm-mobile-menu" class="wm-mobile-menu">
       <div class="wm-mobile-links">
-        <a href="../index.html">Home (3D Experience)</a>
-        <a href="../services.html">All Services</a>
-        <a href="./website.html" class="active">01. Website</a>
-        <a href="./digital-marketing.html">02. Digital Marketing</a>
-        <a href="./mobile-application.html">03. Mobile Application</a>
-        <a href="./erp-crm-software.html">04. ERP &amp; CRM Software</a>
+        <a href="../index.html#projects">Work</a>
+        <a href="../index.html#about">Company</a>
+        <button type="button" id="wm-mob-svc-toggle" class="wm-mob-accordion-btn open">
+          <span>Services</span><span class="chev">▾</span>
+        </button>
+        <div id="wm-mob-svc-list" class="wm-mob-sublist open">
+          <a href="../services.html">All Services</a>
+          <a href="./website.html" class="active">Website</a>
+          <a href="./digital-marketing.html">Digital Marketing</a>
+          <a href="./mobile-application.html">Mobile Application</a>
+          <a href="./erp-crm-software.html">ERP &amp; CRM Software</a>
+        </div>
         <a href="../index.html#contact">Contact Chennai HQ</a>
       </div>
     </div>
@@ -64,7 +70,7 @@
             <a href="../services.html">Services</a><span class="sep">/</span>
             <span>Website</span>
           </div>
-          <span class="eyebrow">Service 01 • Web Engineering</span>
+          <span class="eyebrow">Web Engineering</span>
           <h1 class="hero-title">Website <span class="gold-gradient">Solutions</span></h1>
           <p class="hero-subtitle">
             From bespoke corporate websites and high-converting landing pages to full-scale e-commerce storefronts, CMS platforms, website redesigns, and ongoing maintenance — built for speed and growth.
@@ -102,14 +108,14 @@
       <section class="section">
         <div class="container">
           <div class="section-header reveal">
-            <span class="eyebrow">06 Website Offerings</span>
+            <span class="eyebrow">Website Offerings</span>
             <h2 class="section-title">What We Build Under Website Services</h2>
           </div>
 
           <div class="grid-3">
             <article class="card reveal">
               <div>
-                <span class="card-num">01 / CUSTOM BUILD</span>
+                <span class="card-num">CUSTOM BUILD</span>
                 <h3>Web Design and Development</h3>
                 <p>Bespoke responsive websites designed from scratch to reflect your brand identity and convert visitors into customers.</p>
                 <ul class="tag-list"><li>Custom UI</li><li>HTML / React</li><li>Responsive</li></ul>
@@ -119,7 +125,7 @@
 
             <article class="card reveal">
               <div>
-                <span class="card-num">02 / MODERNIZATION</span>
+                <span class="card-num">MODERNIZATION</span>
                 <h3>Redesigning Website</h3>
                 <p>Transform outdated, slow websites into modern, mobile-friendly, high-converting digital experiences without losing SEO value.</p>
                 <ul class="tag-list"><li>UX Upgrade</li><li>Speed Boost</li><li>Modern UI</li></ul>
@@ -129,7 +135,7 @@
 
             <article class="card reveal">
               <div>
-                <span class="card-num">03 / ONLINE STORE</span>
+                <span class="card-num">ONLINE STORE</span>
                 <h3>E-Commerce Website</h3>
                 <p>Complete online stores with product catalogs, cart &amp; checkout, Razorpay/Stripe payments, and order management.</p>
                 <ul class="tag-list"><li>Shopify / Custom</li><li>Payment Gateway</li><li>Inventory</li></ul>
@@ -139,7 +145,7 @@
 
             <article class="card reveal">
               <div>
-                <span class="card-num">04 / DYNAMIC CMS</span>
+                <span class="card-num">DYNAMIC CMS</span>
                 <h3>CMS Website Design</h3>
                 <p>Easy-to-manage WordPress and headless CMS websites so your team can update pages, blogs, and media anytime.</p>
                 <ul class="tag-list"><li>WordPress</li><li>Admin Panel</li><li>Blog Ready</li></ul>
@@ -149,7 +155,7 @@
 
             <article class="card reveal">
               <div>
-                <span class="card-num">05 / LEAD CAPTURE</span>
+                <span class="card-num">LEAD CAPTURE</span>
                 <h3>Landing Website Design</h3>
                 <p>High-impact single-page and campaign landing pages engineered specifically for Google Ads, Meta Ads, and lead generation.</p>
                 <ul class="tag-list"><li>High Conversion</li><li>Ad-Ready</li><li>Fast Load</li></ul>
@@ -159,7 +165,7 @@
 
             <article class="card reveal">
               <div>
-                <span class="card-num">06 / CARE &amp; SECURITY</span>
+                <span class="card-num">CARE &amp; SECURITY</span>
                 <h3>Website Maintenance</h3>
                 <p>Regular backups, security patches, uptime monitoring, content updates, and speed optimization to keep your site running 24/7.</p>
                 <ul class="tag-list"><li>Backups</li><li>Security</li><li>Updates</li></ul>
@@ -193,7 +199,7 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.min.js" defer></script>
-    <script defer src="./sparkle-3d.js"></script>
-    <script defer src="./services.js"></script>
+    <script defer src="./sparkle-3d.js?v=20261212d"></script>
+    <script defer src="./services.js?v=20261212d"></script>
   </body>
 </html>

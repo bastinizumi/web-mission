@@ -337,6 +337,43 @@ img {
   color: var(--gold-light);
 }
 
+.wm-mob-accordion-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-gold);
+  background: rgba(212, 175, 55, 0.08);
+  color: var(--gold-light);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.wm-mob-accordion-btn .chev {
+  transition: transform 0.22s ease;
+}
+
+.wm-mob-accordion-btn.open .chev {
+  transform: rotate(180deg);
+}
+
+.wm-mob-sublist {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 12px;
+  border-left: 1px solid var(--border-gold);
+  margin: 4px 0;
+}
+
+.wm-mob-sublist.open {
+  display: flex;
+}
+
 /* Hero Section for Service Pages */
 .service-hero {
   padding: 138px 0 64px;

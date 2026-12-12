@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="./services.css" />
+    <link rel="stylesheet" href="./services.css?v=20261212d" />
   </head>
   <body data-shape="chart">
     <div id="wm-3d-backdrop" aria-hidden="true"></div>
@@ -46,12 +46,18 @@
 
     <div id="wm-mobile-menu" class="wm-mobile-menu">
       <div class="wm-mobile-links">
-        <a href="../index.html">Home (3D Experience)</a>
-        <a href="../services.html">All Services</a>
-        <a href="./website.html">01. Website</a>
-        <a href="./digital-marketing.html" class="active">02. Digital Marketing</a>
-        <a href="./mobile-application.html">03. Mobile Application</a>
-        <a href="./erp-crm-software.html">04. ERP &amp; CRM Software</a>
+        <a href="../index.html#projects">Work</a>
+        <a href="../index.html#about">Company</a>
+        <button type="button" id="wm-mob-svc-toggle" class="wm-mob-accordion-btn open">
+          <span>Services</span><span class="chev">▾</span>
+        </button>
+        <div id="wm-mob-svc-list" class="wm-mob-sublist open">
+          <a href="../services.html">All Services</a>
+          <a href="./website.html">Website</a>
+          <a href="./digital-marketing.html" class="active">Digital Marketing</a>
+          <a href="./mobile-application.html">Mobile Application</a>
+          <a href="./erp-crm-software.html">ERP &amp; CRM Software</a>
+        </div>
         <a href="../index.html#contact">Contact Chennai HQ</a>
       </div>
     </div>
@@ -64,7 +70,7 @@
             <a href="../services.html">Services</a><span class="sep">/</span>
             <span>Digital Marketing</span>
           </div>
-          <span class="eyebrow">Service 02 • Growth &amp; Visibility</span>
+          <span class="eyebrow">Growth &amp; Visibility</span>
           <h1 class="hero-title">Digital <span class="gold-gradient">Marketing</span></h1>
           <p class="hero-subtitle">
             Dominate local search, capture high-intent buyers through Google AdWords &amp; SEM, grow your brand across social media, and engage audiences with compelling branding videos.
@@ -102,14 +108,14 @@
       <section class="section">
         <div class="container">
           <div class="section-header reveal">
-            <span class="eyebrow">06 Growth Channels</span>
+            <span class="eyebrow">Growth Channels</span>
             <h2 class="section-title">Our Digital Marketing Services</h2>
           </div>
 
           <div class="grid-3">
             <article class="card reveal">
               <div>
-                <span class="card-num">01 / LOCAL GROWTH</span>
+                <span class="card-num">LOCAL GROWTH</span>
                 <h3>Local SEO</h3>
                 <p>Rank at the top of Google Maps and local search results so nearby customers find and call your business first.</p>
                 <ul class="tag-list"><li>Google Business</li><li>Map Pack</li><li>Local Citations</li></ul>
@@ -119,7 +125,7 @@
 
             <article class="card reveal">
               <div>
-                <span class="card-num">02 / PAID SEARCH</span>
+                <span class="card-num">PAID SEARCH</span>
                 <h3>Search Engine Marketing</h3>
                 <p>Strategic paid search campaigns structured to capture high-intent traffic and maximize conversion ROI.</p>
                 <ul class="tag-list"><li>SEM Strategy</li><li>Landing Funnels</li><li>ROI Tracking</li></ul>
@@ -129,7 +135,7 @@
 
             <article class="card reveal">
               <div>
-                <span class="card-num">03 / GOOGLE ADS</span>
+                <span class="card-num">GOOGLE ADS</span>
                 <h3>Google AdWords</h3>
                 <p>Targeted Search, Display, Shopping, and YouTube campaigns managed with tight keyword bidding and ad copy optimization.</p>
                 <ul class="tag-list"><li>Search Ads</li><li>Display Ads</li><li>Lead Gen</li></ul>
@@ -139,7 +145,7 @@
 
             <article class="card reveal">
               <div>
-                <span class="card-num">04 / ORGANIC RANKING</span>
+                <span class="card-num">ORGANIC RANKING</span>
                 <h3>Search Engine Optimization</h3>
                 <p>On-page, technical, and off-page SEO to build long-term organic Google rankings and consistent free traffic.</p>
                 <ul class="tag-list"><li>Technical SEO</li><li>On-Page</li><li>Link Building</li></ul>
@@ -149,7 +155,7 @@
 
             <article class="card reveal">
               <div>
-                <span class="card-num">05 / SOCIAL REACH</span>
+                <span class="card-num">SOCIAL REACH</span>
                 <h3>Social Media Marketing</h3>
                 <p>Engaging reels, creatives, and paid social campaigns across Instagram, Facebook, and LinkedIn to grow brand loyalty.</p>
                 <ul class="tag-list"><li>Instagram &amp; Meta</li><li>LinkedIn</li><li>Content Grid</li></ul>
@@ -159,7 +165,7 @@
 
             <article class="card reveal">
               <div>
-                <span class="card-num">06 / VIDEO STORYTELLING</span>
+                <span class="card-num">VIDEO STORYTELLING</span>
                 <h3>Branding Videos</h3>
                 <p>Promotional brand films, product explainers, and motion-graphics reels crafted to captivate audiences and boost trust.</p>
                 <ul class="tag-list"><li>Brand Films</li><li>Reels &amp; Shorts</li><li>Motion Ads</li></ul>
@@ -193,7 +199,7 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.min.js" defer></script>
-    <script defer src="./sparkle-3d.js"></script>
-    <script defer src="./services.js"></script>
+    <script defer src="./sparkle-3d.js?v=20261212d"></script>
+    <script defer src="./services.js?v=20261212d"></script>
   </body>
 </html>

@@ -10,9 +10,17 @@
     onScroll();
   }
 
-  // 2. Mobile menu drawer
+  // 2. Mobile menu drawer + Services accordion toggle
   const hamburger = document.getElementById('wm-hamburger');
   const mobileMenu = document.getElementById('wm-mobile-menu');
+  const mobSvcToggle = document.getElementById('wm-mob-svc-toggle');
+  const mobSvcList = document.getElementById('wm-mob-svc-list');
+  if (mobSvcToggle && mobSvcList) {
+    mobSvcToggle.addEventListener('click', () => {
+      const open = mobSvcList.classList.toggle('open');
+      mobSvcToggle.classList.toggle('open', open);
+    });
+  }
   if (hamburger && mobileMenu) {
     hamburger.addEventListener('click', () => {
       mobileMenu.classList.toggle('open');

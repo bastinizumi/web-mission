@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="./services.css" />
+    <link rel="stylesheet" href="./services.css?v=20261212d" />
   </head>
   <body data-shape="cube">
     <div id="wm-3d-backdrop" aria-hidden="true"></div>
@@ -46,12 +46,18 @@
 
     <div id="wm-mobile-menu" class="wm-mobile-menu">
       <div class="wm-mobile-links">
-        <a href="../index.html">Home (3D Experience)</a>
-        <a href="../services.html">All Services</a>
-        <a href="./website.html">01. Website</a>
-        <a href="./digital-marketing.html">02. Digital Marketing</a>
-        <a href="./mobile-application.html">03. Mobile Application</a>
-        <a href="./erp-crm-software.html" class="active">04. ERP &amp; CRM Software</a>
+        <a href="../index.html#projects">Work</a>
+        <a href="../index.html#about">Company</a>
+        <button type="button" id="wm-mob-svc-toggle" class="wm-mob-accordion-btn open">
+          <span>Services</span><span class="chev">▾</span>
+        </button>
+        <div id="wm-mob-svc-list" class="wm-mob-sublist open">
+          <a href="../services.html">All Services</a>
+          <a href="./website.html">Website</a>
+          <a href="./digital-marketing.html">Digital Marketing</a>
+          <a href="./mobile-application.html">Mobile Application</a>
+          <a href="./erp-crm-software.html" class="active">ERP &amp; CRM Software</a>
+        </div>
         <a href="../index.html#contact">Contact Chennai HQ</a>
       </div>
     </div>
@@ -64,7 +70,7 @@
             <a href="../services.html">Services</a><span class="sep">/</span>
             <span>ERP &amp; CRM Software</span>
           </div>
-          <span class="eyebrow">Service 04 • Enterprise Software</span>
+          <span class="eyebrow">Enterprise Software</span>
           <h1 class="hero-title">ERP &amp; CRM <span class="gold-gradient">Software</span></h1>
           <p class="hero-subtitle">
             Streamline sales, inventory, GST billing, HR, and multi-branch operations with custom-built ERP &amp; CRM software tailored to your exact business workflow.
@@ -109,7 +115,7 @@
           <div class="grid-3">
             <article class="card reveal">
               <div>
-                <span class="card-num">01 / CRM PIPELINE</span>
+                <span class="card-num">CRM PIPELINE</span>
                 <h3>Custom CRM Software</h3>
                 <p>Track leads from website, WhatsApp, and ads in one place with follow-up reminders, quotation builder, and sales analytics.</p>
                 <ul class="tag-list"><li>Lead Tracking</li><li>WhatsApp Sync</li><li>Sales Pipeline</li></ul>
@@ -119,7 +125,7 @@
 
             <article class="card reveal">
               <div>
-                <span class="card-num">02 / OPERATIONS ERP</span>
+                <span class="card-num">OPERATIONS ERP</span>
                 <h3>Custom ERP Solutions</h3>
                 <p>Unify procurement, inventory, stock movement, GST invoicing, and multi-branch accounting under one secure platform.</p>
                 <ul class="tag-list"><li>Inventory</li><li>GST Billing</li><li>Multi-Branch</li></ul>
@@ -129,7 +135,7 @@
 
             <article class="card reveal">
               <div>
-                <span class="card-num">03 / TEAM &amp; CLOUD</span>
+                <span class="card-num">TEAM &amp; CLOUD</span>
                 <h3>HR, Portals &amp; Cloud Sync</h3>
                 <p>Attendance, payroll, staff task portals, and automated cloud backups with custom APIs connecting your existing tools.</p>
                 <ul class="tag-list"><li>HR &amp; Payroll</li><li>Staff Portal</li><li>Cloud API</li></ul>
@@ -163,7 +169,7 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.min.js" defer></script>
-    <script defer src="./sparkle-3d.js"></script>
-    <script defer src="./services.js"></script>
+    <script defer src="./sparkle-3d.js?v=20261212d"></script>
+    <script defer src="./services.js?v=20261212d"></script>
   </body>
 </html>

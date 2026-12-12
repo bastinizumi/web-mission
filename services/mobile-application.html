@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="./services.css" />
+    <link rel="stylesheet" href="./services.css?v=20261212d" />
   </head>
   <body data-shape="helix">
     <div id="wm-3d-backdrop" aria-hidden="true"></div>
@@ -46,12 +46,18 @@
 
     <div id="wm-mobile-menu" class="wm-mobile-menu">
       <div class="wm-mobile-links">
-        <a href="../index.html">Home (3D Experience)</a>
-        <a href="../services.html">All Services</a>
-        <a href="./website.html">01. Website</a>
-        <a href="./digital-marketing.html">02. Digital Marketing</a>
-        <a href="./mobile-application.html" class="active">03. Mobile Application</a>
-        <a href="./erp-crm-software.html">04. ERP &amp; CRM Software</a>
+        <a href="../index.html#projects">Work</a>
+        <a href="../index.html#about">Company</a>
+        <button type="button" id="wm-mob-svc-toggle" class="wm-mob-accordion-btn open">
+          <span>Services</span><span class="chev">▾</span>
+        </button>
+        <div id="wm-mob-svc-list" class="wm-mob-sublist open">
+          <a href="../services.html">All Services</a>
+          <a href="./website.html">Website</a>
+          <a href="./digital-marketing.html">Digital Marketing</a>
+          <a href="./mobile-application.html" class="active">Mobile Application</a>
+          <a href="./erp-crm-software.html">ERP &amp; CRM Software</a>
+        </div>
         <a href="../index.html#contact">Contact Chennai HQ</a>
       </div>
     </div>
@@ -64,7 +70,7 @@
             <a href="../services.html">Services</a><span class="sep">/</span>
             <span>Mobile Application</span>
           </div>
-          <span class="eyebrow">Service 03 • Mobile Engineering</span>
+          <span class="eyebrow">Mobile Engineering</span>
           <h1 class="hero-title">Mobile <span class="gold-gradient">Application</span></h1>
           <p class="hero-subtitle">
             Native Android, sleek iOS, and cost-effective Hybrid mobile applications built for smooth performance, secure APIs, and effortless Play Store &amp; App Store launch.
@@ -102,14 +108,14 @@
       <section class="section">
         <div class="container">
           <div class="section-header reveal">
-            <span class="eyebrow">03 Mobile Platforms</span>
+            <span class="eyebrow">Mobile Platforms</span>
             <h2 class="section-title">Mobile App Development Services</h2>
           </div>
 
           <div class="grid-3">
             <article class="card reveal">
               <div>
-                <span class="card-num">01 / GOOGLE PLAY</span>
+                <span class="card-num">GOOGLE PLAY</span>
                 <h3>Android App Development</h3>
                 <p>High-performance native Android applications built with Kotlin/Java, optimized across all Android screen sizes and OS versions.</p>
                 <ul class="tag-list"><li>Kotlin / Java</li><li>Material UI</li><li>Play Store</li></ul>
@@ -119,7 +125,7 @@
 
             <article class="card reveal">
               <div>
-                <span class="card-num">02 / APPLE APP STORE</span>
+                <span class="card-num">APPLE APP STORE</span>
                 <h3>iOS App Development</h3>
                 <p>Refined, ultra-smooth iPhone &amp; iPad apps following Apple Human Interface Guidelines with rock-solid security.</p>
                 <ul class="tag-list"><li>Swift / iOS</li><li>Apple Pay</li><li>App Store</li></ul>
@@ -129,7 +135,7 @@
 
             <article class="card reveal">
               <div>
-                <span class="card-num">03 / CROSS-PLATFORM</span>
+                <span class="card-num">CROSS-PLATFORM</span>
                 <h3>Hybrid App Development</h3>
                 <p>Single-codebase Flutter &amp; React Native apps that run seamlessly on both Android and iOS — faster launch, lower cost.</p>
                 <ul class="tag-list"><li>Flutter</li><li>React Native</li><li>iOS + Android</li></ul>
@@ -163,7 +169,7 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.min.js" defer></script>
-    <script defer src="./sparkle-3d.js"></script>
-    <script defer src="./services.js"></script>
+    <script defer src="./sparkle-3d.js?v=20261212d"></script>
+    <script defer src="./services.js?v=20261212d"></script>
   </body>
 </html>
