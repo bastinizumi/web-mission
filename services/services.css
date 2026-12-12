@@ -376,18 +376,40 @@ img {
 
 .hero-title {
   font-family: var(--font-display);
-  font-size: clamp(2.2rem, 5vw, 4.1rem);
+  font-size: clamp(2.35rem, 5.2vw, 4.35rem);
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.02em;
   margin-bottom: 20px;
+  color: #fff8dc;
+  text-shadow: 0 0 32px rgba(212, 175, 55, 0.28);
+}
+
+.hero-title::after {
+  content: '';
+  display: block;
+  width: 96px;
+  height: 3px;
+  margin-top: 16px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #fce89f 0%, #d4af37 65%, transparent 100%);
+  box-shadow: 0 0 18px rgba(252, 232, 159, 0.75);
+}
+
+@keyframes goldShimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
 .gold-gradient {
-  background: linear-gradient(135deg, #ffffff 0%, #fce89f 45%, #d4af37 100%);
+  background: linear-gradient(120deg, #fff8d6 0%, #fce89f 28%, #d4af37 55%, #fff2b2 78%, #b88a1e 100%);
+  background-size: 220% auto;
+  animation: goldShimmer 5s ease-in-out infinite;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  filter: drop-shadow(0 0 16px rgba(212, 175, 55, 0.4));
 }
 
 .hero-subtitle {
@@ -442,9 +464,14 @@ img {
 
 .section-title {
   font-family: var(--font-heading);
-  font-size: clamp(1.65rem, 3vw, 2.5rem);
+  font-size: clamp(1.7rem, 3.2vw, 2.6rem);
   font-weight: 700;
   margin-bottom: 10px;
+  background: linear-gradient(120deg, #ffffff 0%, #fce89f 48%, #d4af37 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 14px rgba(212, 175, 55, 0.22));
 }
 
 .section-desc {
@@ -493,10 +520,14 @@ img {
 
 .card h3 {
   font-family: var(--font-heading);
-  font-size: 20px;
+  font-size: 21px;
   font-weight: 700;
   margin-bottom: 10px;
-  color: var(--text);
+  background: linear-gradient(125deg, #fff7d6 0%, #fce89f 55%, #d4af37 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.25));
 }
 
 .card p {

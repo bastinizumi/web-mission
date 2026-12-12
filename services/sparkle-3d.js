@@ -1,45 +1,66 @@
-// Web Mission — 3D WebGL 24K Gold Sparkle Engine for Multi-Page Services
+// Web Mission — High-Visibility 3D WebGL 24K Gold Sparkle Engine for Multi-Page Services
 (function () {
   const container = document.getElementById('wm-3d-backdrop');
   if (!container || typeof THREE === 'undefined') return;
 
   const shapeType = document.body.dataset.shape || 'sphere';
   const isMobile = window.innerWidth < 768;
-  const PARTICLE_COUNT = isMobile ? 750 : 1400;
+  const SHAPE_COUNT = isMobile ? 950 : 1750;
+  const DUST_COUNT = isMobile ? 220 : 420;
+  const TOTAL_COUNT = SHAPE_COUNT + DUST_COUNT;
 
-  // Radial gold star-sparkle texture matching main Web Mission 3D engine
+  // 4-point diamond star + radial 24K gold flare texture (matches main site sparkle engine)
   function createSparkleTexture() {
     const c = document.createElement('canvas');
-    c.width = 96;
-    c.height = 96;
+    c.width = 128;
+    c.height = 128;
     const ctx = c.getContext('2d');
-    const center = 48;
-    const grad = ctx.createRadialGradient(center, center, 0, center, center, 46);
+    const center = 64;
+
+    const grad = ctx.createRadialGradient(center, center, 0, center, center, 60);
     grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
-    grad.addColorStop(0.16, 'rgba(255, 246, 205, 0.95)');
-    grad.addColorStop(0.35, 'rgba(242, 207, 120, 0.72)');
-    grad.addColorStop(0.62, 'rgba(212, 175, 55, 0.2)');
+    grad.addColorStop(0.14, 'rgba(255, 248, 210, 0.98)');
+    grad.addColorStop(0.32, 'rgba(242, 207, 120, 0.85)');
+    grad.addColorStop(0.62, 'rgba(212, 175, 55, 0.28)');
     grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
     ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, 96, 96);
+    ctx.fillRect(0, 0, 128, 128);
+
+    // Crisp 4-point star sparkle rays
+    ctx.save();
+    ctx.translate(center, center);
+    for (let r = 0; r < 2; r++) {
+      ctx.rotate(Math.PI / 2);
+      const rayGrad = ctx.createLinearGradient(-56, 0, 56, 0);
+      rayGrad.addColorStop(0, 'rgba(252, 232, 159, 0)');
+      rayGrad.addColorStop(0.45, 'rgba(255, 248, 220, 0.85)');
+      rayGrad.addColorStop(0.5, 'rgba(255, 255, 255, 1)');
+      rayGrad.addColorStop(0.55, 'rgba(255, 248, 220, 0.85)');
+      rayGrad.addColorStop(1, 'rgba(252, 232, 159, 0)');
+      ctx.fillStyle = rayGrad;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 56, 3.2, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+
     const tex = new THREE.CanvasTexture(c);
     tex.needsUpdate = true;
     return tex;
   }
 
-  function generateShapePositions(type, count) {
-    const pos = new Float32Array(count * 3);
-    for (let i = 0; i < count; i++) {
+  function generateShapePositions(type, shapeCount, totalCount) {
+    const pos = new Float32Array(totalCount * 3);
+    for (let i = 0; i < shapeCount; i++) {
       const idx = i * 3;
-      const t = i / count;
+      const t = i / shapeCount;
       let x = 0, y = 0, z = 0;
 
       if (type === 'cube') {
-        // 3D Cube wireframe + surface particles (UI/UX Design)
         const side = Math.floor(Math.random() * 6);
-        const u = (Math.random() - 0.5) * 2.4;
-        const v = (Math.random() - 0.5) * 2.4;
-        const d = 1.2;
+        const u = (Math.random() - 0.5) * 2.55;
+        const v = (Math.random() - 0.5) * 2.55;
+        const d = 1.28;
         if (side === 0) { x = d; y = u; z = v; }
         else if (side === 1) { x = -d; y = u; z = v; }
         else if (side === 2) { x = u; y = d; z = v; }
@@ -47,71 +68,41 @@
         else if (side === 4) { x = u; y = v; z = d; }
         else { x = u; y = v; z = -d; }
       } else if (type === 'code') {
-        // 3D Code Brackets </> (Website Development)
         const part = i % 3;
-        const s = (Math.random() - 0.5) * 1.4;
-        const depth = (Math.random() - 0.5) * 0.35;
+        const s = (Math.random() - 0.5) * 1.55;
+        const depth = (Math.random() - 0.5) * 0.4;
         if (part === 0) {
-          // '<'
-          x = -1.45 + Math.abs(s) * 0.75;
+          x = -1.55 + Math.abs(s) * 0.78;
           y = s;
           z = depth;
         } else if (part === 1) {
-          // '/'
           x = s * 0.45;
-          y = s * 1.2;
+          y = s * 1.28;
           z = depth;
         } else {
-          // '>'
-          x = 1.45 - Math.abs(s) * 0.75;
+          x = 1.55 - Math.abs(s) * 0.78;
           y = s;
           z = depth;
         }
       } else if (type === 'chart') {
-        // 3D Rising Growth Bars / Wave (Digital Marketing & SEO)
         const bar = i % 5;
-        const bx = (bar - 2) * 0.65 + (Math.random() - 0.5) * 0.28;
-        const maxH = 0.6 + bar * 0.42;
-        const by = Math.random() * maxH - 1.1;
-        const bz = (Math.random() - 0.5) * 0.38;
+        const bx = (bar - 2) * 0.68 + (Math.random() - 0.5) * 0.28;
+        const maxH = 0.65 + bar * 0.45;
+        const by = Math.random() * maxH - 1.15;
+        const bz = (Math.random() - 0.5) * 0.42;
         x = bx; y = by; z = bz;
       } else if (type === 'helix') {
-        // 3D Double DNA Helix (Web & Mobile Apps)
         const strand = i % 2 === 0 ? 1 : -1;
         const angle = t * Math.PI * 6 + (strand === -1 ? Math.PI : 0);
-        const radius = 0.95;
+        const radius = 1.02;
         x = Math.cos(angle) * radius + (Math.random() - 0.5) * 0.14;
-        y = (t - 0.5) * 3.1;
+        y = (t - 0.5) * 3.25;
         z = Math.sin(angle) * radius + (Math.random() - 0.5) * 0.14;
-      } else if (type === 'torus') {
-        // 3D Torus Knot (3D Visualization)
-        const p = 2, q = 3;
-        const a = t * Math.PI * 2 * 3;
-        const r = 0.95 + 0.35 * Math.cos(q * a);
-        x = r * Math.cos(p * a) + (Math.random() - 0.5) * 0.16;
-        y = r * Math.sin(p * a) + (Math.random() - 0.5) * 0.16;
-        z = 0.48 * Math.sin(q * a) + (Math.random() - 0.5) * 0.16;
-      } else if (type === 'globe') {
-        // 3D Constellation Ringed Globe (Branding & Cloud)
-        if (i < count * 0.72) {
-          const phi = Math.acos(1 - 2 * ((i + 0.5) / (count * 0.72)));
-          const theta = Math.PI * (1 + Math.sqrt(5)) * i;
-          const r = 1.28;
-          x = r * Math.sin(phi) * Math.cos(theta);
-          y = r * Math.sin(phi) * Math.sin(theta);
-          z = r * Math.cos(phi);
-        } else {
-          const ang = Math.random() * Math.PI * 2;
-          const rr = 1.65 + (Math.random() - 0.5) * 0.22;
-          x = Math.cos(ang) * rr;
-          y = Math.sin(ang) * rr * 0.28;
-          z = Math.sin(ang) * rr * 0.7;
-        }
       } else {
-        // Default: 3D Neural Sphere (Services Hub)
-        const phi = Math.acos(1 - 2 * ((i + 0.5) / count));
+        // Services Hub: 3D Neural Sphere
+        const phi = Math.acos(1 - 2 * ((i + 0.5) / shapeCount));
         const theta = Math.PI * (1 + Math.sqrt(5)) * i;
-        const r = 1.55 + (Math.random() - 0.5) * 0.18;
+        const r = 1.68 + (Math.random() - 0.5) * 0.2;
         x = r * Math.sin(phi) * Math.cos(theta);
         y = r * Math.sin(phi) * Math.sin(theta);
         z = r * Math.cos(phi);
@@ -121,38 +112,46 @@
       pos[idx + 1] = y;
       pos[idx + 2] = z;
     }
+
+    // Ambient full-screen floating sparkle dust so sparkles shine across whole viewport
+    for (let i = shapeCount; i < totalCount; i++) {
+      const idx = i * 3;
+      pos[idx] = (Math.random() - 0.5) * 10.5;
+      pos[idx + 1] = (Math.random() - 0.5) * 6.5;
+      pos[idx + 2] = (Math.random() - 0.5) * 3.8;
+    }
     return pos;
   }
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.1, 100);
-  camera.position.set(0, 0, isMobile ? 6.4 : 5.4);
+  camera.position.set(0, 0, isMobile ? 6.2 : 5.1);
 
   const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
   renderer.setSize(window.innerWidth, window.innerHeight);
   container.appendChild(renderer.domElement);
 
-  const targetPositions = generateShapePositions(shapeType, PARTICLE_COUNT);
-  const currentPositions = new Float32Array(PARTICLE_COUNT * 3);
-  const colors = new Float32Array(PARTICLE_COUNT * 3);
+  const targetPositions = generateShapePositions(shapeType, SHAPE_COUNT, TOTAL_COUNT);
+  const currentPositions = new Float32Array(TOTAL_COUNT * 3);
+  const colors = new Float32Array(TOTAL_COUNT * 3);
+  const baseColors = new Float32Array(TOTAL_COUNT * 3);
 
+  const cWhiteGold = new THREE.Color('#fff9dc');
   const cGoldLight = new THREE.Color('#fce89f');
   const cGoldMid = new THREE.Color('#d4af37');
-  const cGoldDeep = new THREE.Color('#b88a1e');
 
-  for (let i = 0; i < PARTICLE_COUNT; i++) {
+  for (let i = 0; i < TOTAL_COUNT; i++) {
     const idx = i * 3;
-    // Start slightly scattered and smoothly morph into the target 3D shape
-    currentPositions[idx] = (Math.random() - 0.5) * 7;
-    currentPositions[idx + 1] = (Math.random() - 0.5) * 7;
+    currentPositions[idx] = (Math.random() - 0.5) * 8;
+    currentPositions[idx + 1] = (Math.random() - 0.5) * 8;
     currentPositions[idx + 2] = (Math.random() - 0.5) * 5;
 
     const mix = Math.random();
-    const col = mix > 0.65 ? cGoldLight : mix > 0.25 ? cGoldMid : cGoldDeep;
-    colors[idx] = col.r;
-    colors[idx + 1] = col.g;
-    colors[idx + 2] = col.b;
+    const col = mix > 0.72 ? cWhiteGold : mix > 0.3 ? cGoldLight : cGoldMid;
+    baseColors[idx] = colors[idx] = col.r;
+    baseColors[idx + 1] = colors[idx + 1] = col.g;
+    baseColors[idx + 2] = colors[idx + 2] = col.b;
   }
 
   const geometry = new THREE.BufferGeometry();
@@ -160,26 +159,25 @@
   geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
 
   const material = new THREE.PointsMaterial({
-    size: isMobile ? 0.085 : 0.095,
+    size: isMobile ? 0.145 : 0.16,
     map: createSparkleTexture(),
     vertexColors: true,
     transparent: true,
-    opacity: 0.9,
+    opacity: 1.0,
     depthWrite: false,
     blending: THREE.AdditiveBlending,
   });
 
   const points = new THREE.Points(geometry, material);
-  // Shift slightly right on desktop so left-aligned hero text stays super legible
-  points.position.x = isMobile ? 0 : 1.35;
+  points.position.x = isMobile ? 0 : 1.15;
   scene.add(points);
 
   let mouseX = 0, mouseY = 0;
   window.addEventListener(
     'pointermove',
     (e) => {
-      mouseX = (e.clientX / window.innerWidth - 0.5) * 0.5;
-      mouseY = (e.clientY / window.innerHeight - 0.5) * 0.4;
+      mouseX = (e.clientX / window.innerWidth - 0.5) * 0.55;
+      mouseY = (e.clientY / window.innerHeight - 0.5) * 0.45;
     },
     { passive: true }
   );
@@ -189,9 +187,10 @@
     () => {
       const mobileNow = window.innerWidth < 768;
       camera.aspect = window.innerWidth / window.innerHeight;
-      camera.position.z = mobileNow ? 6.4 : 5.4;
+      camera.position.z = mobileNow ? 6.2 : 5.1;
       camera.updateProjectionMatrix();
-      points.position.x = mobileNow ? 0 : 1.35;
+      points.position.x = mobileNow ? 0 : 1.15;
+      material.size = mobileNow ? 0.145 : 0.16;
       renderer.setSize(window.innerWidth, window.innerHeight);
     },
     { passive: true }
@@ -202,23 +201,34 @@
     requestAnimationFrame(animate);
     const t = clock.getElapsedTime();
     const posAttr = geometry.attributes.position;
+    const colAttr = geometry.attributes.color;
     const arr = posAttr.array;
+    const colArr = colAttr.array;
 
-    // Smooth morphing + subtle floating sparkle
-    for (let i = 0; i < PARTICLE_COUNT; i++) {
+    for (let i = 0; i < TOTAL_COUNT; i++) {
       const idx = i * 3;
-      const tx = targetPositions[idx];
-      const ty = targetPositions[idx + 1] + Math.sin(t * 1.4 + i * 0.05) * 0.03;
+      const isDust = i >= SHAPE_COUNT;
+      const wave = Math.sin(t * (isDust ? 0.9 : 1.5) + i * 0.13);
+      const tx = targetPositions[idx] + (isDust ? Math.cos(t * 0.4 + i) * 0.18 : 0);
+      const ty = targetPositions[idx + 1] + wave * (isDust ? 0.15 : 0.035);
       const tz = targetPositions[idx + 2];
-      arr[idx] += (tx - arr[idx]) * 0.06;
-      arr[idx + 1] += (ty - arr[idx + 1]) * 0.06;
-      arr[idx + 2] += (tz - arr[idx + 2]) * 0.06;
+
+      arr[idx] += (tx - arr[idx]) * 0.065;
+      arr[idx + 1] += (ty - arr[idx + 1]) * 0.065;
+      arr[idx + 2] += (tz - arr[idx + 2]) * 0.065;
+
+      // Live sparkle twinkle pulse
+      const twinkle = 0.72 + 0.42 * Math.sin(t * 3.4 + i * 0.77);
+      colArr[idx] = Math.min(1, baseColors[idx] * twinkle);
+      colArr[idx + 1] = Math.min(1, baseColors[idx + 1] * twinkle);
+      colArr[idx + 2] = Math.min(1, baseColors[idx + 2] * twinkle);
     }
     posAttr.needsUpdate = true;
+    colAttr.needsUpdate = true;
 
-    const scrollFactor = window.scrollY * 0.0008;
-    points.rotation.y = t * 0.22 + mouseX * 0.6 + scrollFactor;
-    points.rotation.x = Math.sin(t * 0.18) * 0.14 - mouseY * 0.5;
+    const scrollFactor = window.scrollY * 0.0009;
+    points.rotation.y = t * 0.24 + mouseX * 0.65 + scrollFactor;
+    points.rotation.x = Math.sin(t * 0.2) * 0.14 - mouseY * 0.5;
 
     renderer.render(scene, camera);
   }
