@@ -30,3 +30,6 @@
 .shadow-\[0_0_20px_rgba\(212\,175\,55\,0\.2\)\]{box-shadow:0 0 20px rgba(212,175,55,.2)}
 @media (min-width:640px){.sm\:min-h-\[260px\]{min-height:260px}}
 @media (min-width:1024px){.lg\:order-1{order:1}.lg\:order-2{order:2}}
+.min-h-\[245px\]{min-height:245px}
+.text-\[\#040507\]{color:#040507}
+@media (min-width:640px){.sm\:min-h-\[280px\]{min-height:280px}}
