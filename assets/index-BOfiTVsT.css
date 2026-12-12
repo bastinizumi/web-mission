@@ -33,3 +33,6 @@
 .min-h-\[245px\]{min-height:245px}
 .text-\[\#040507\]{color:#040507}
 @media (min-width:640px){.sm\:min-h-\[280px\]{min-height:280px}}
+.min-h-\[195px\]{min-height:195px}
+.pb-3{padding-bottom:.75rem}
+@media (min-width:640px){.sm\:inline-flex{display:inline-flex}.sm\:min-h-\[260px\]{min-height:260px}}
